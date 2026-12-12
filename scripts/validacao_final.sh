@@ -46,7 +46,7 @@ INICIO_GIB=$(escrito_gib)
   done ) > "$OUT/disco.csv" &
 MONITOR=$!
 trap 'kill $MONITOR 2>/dev/null || true' EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT TERM HUP
 
 # Antes de cada etapa: limite de escrita no SSD e arrefecimento. Regista a temperatura de partida.
 etapa() {
@@ -58,19 +58,20 @@ etapa() {
 
 # Perfil de energia: o mesmo sysbench em power-saver e em performance (repõe o perfil no fim, mesmo com erro).
 fazer_energia() {
-  local p t r
-  trap 'powerprofilesctl set performance; kill $MONITOR 2>/dev/null || true' EXIT
+  local p t r original
+  original=$(perfil_energia)    # reposto no fim, mesmo com erro ou interrupção
+  trap "powerprofilesctl set $original; kill $MONITOR 2>/dev/null || true" EXIT
   for r in 1 2 3; do
     for p in power-saver performance; do
       powerprofilesctl set "$p"; sleep 5
       for t in 1 2; do
         etapa "energia $p t$t r$r"
-        echo "RESULT,$p,$r,energia,cpu_t${t}_evps,$(sysbench cpu --cpu-max-prime=20000 --threads=$t --time=30 run |
+        echo "RESULT,$p,$r,energia,cpu_t${t}_evps,$(sysbench cpu --cpu-max-prime=20000 --threads=$t --time="${DUR_ENERGIA:-30}" run |
           awk -F: '/events per second/{print $2+0}'),ev/s" | tee -a "$OUT/energia.log"
       done
     done
   done
-  powerprofilesctl set performance
+  powerprofilesctl set "$original"
 }
 
 # CPU e memória: as quatro configurações, uma repetição por volta, rodando a ordem em cada volta.

@@ -3,8 +3,41 @@
 Estado em 12/12/2026: preparada e ensaiada com ficheiros de dezenas de MiB. **A campanha completa não foi executada.**
 
 ```bash
-scripts/campanha_d.sh
+cd /home/f-horta/VCD && powerprofilesctl set performance && \
+  IOZONE64=1 systemd-inhibit --what=idle:sleep scripts/campanha_d.sh
 ```
+
+Plano aprovado: com `IOZONE64=1`, **366 GiB** de escrita, pico de 64 GiB de espaço (o script exige 74 GiB livres),
+cerca de 3 h 15 a 4 h.
+
+Acompanhar:
+
+```bash
+tail -F results/validacao/campanha_d/{progresso.log,energia.saida,cpu.saida,ram.log}
+```
+
+Interromper com um único Ctrl-C e esperar uns 20 s; confirmar `powerprofilesctl get` = `performance`. Retomar
+com o mesmo comando, incluindo `IOZONE64=1`. Entretanto não alterar o código, a imagem nem o kernel: a retoma
+é recusada se a configuração mudar. Uma operação interrompida é repetida por inteiro; a etapa de CPU e a de
+energia recomeçam do início (a tentativa anterior fica em `*-incompleto-*`).
+
+## O que fica registado
+
+| Ficheiro | Conteúdo |
+|---|---|
+| `comandos.tsv` | cada execução fio, IOzone e STREAM: comando completo (direto ou buffered, `fsync`, bloco, fila, jobs ou threads) e estado da cache |
+| `disco/*.log`, `json/` | resultados, MiB lidos e escritos no disco por operação, saída original |
+| `monitor.csv` | de 5 em 5 s: temperatura, frequências, contadores de throttling térmico, carga, perfil, corrente, disco |
+| `carga.log` | de minuto a minuto, os processos que mais CPU usam |
+| `ram-saida.log`, `cpu/` | `cpu.stat` (quota) de cada configuração |
+| `identidade` (em `estado/`) | versões do código, imagem, kernel, ferramentas e parâmetros |
+
+**Cache fria**: `sync`, `dd iflag=nocache` (fadvise DONTNEED) e, no fio, `--invalidate=1`; a operação só é aceite
+se pelo menos 95 % do ficheiro vier do disco. **Cache quente**: segunda passagem imediata (se retomada depois de
+uma interrupção, o ficheiro é lido antes); os MiB lidos do disco mostram quanto veio da cache.
+
+**Ficheiros reutilizados**: exigem preparação concluída, tamanho exato, blocos alocados, sem extensões por
+escrever e, na criação, pelo menos 98 % do tamanho escrito no disco.
 
 `PLANO=1 scripts/campanha_d.sh` mostra cada teste com volumes e duração sem escrever nada.
 
@@ -58,7 +91,8 @@ Os volumes de escrita são os pedidos aos programas; os de leitura em ensaios te
 | IOzone leitura 16 GiB | direto e buffered, leitura e releitura | 5 | 6 | 320 | 0 | fio contra IOzone | ficheiro lido do disco |
 | fio contra IOzone 2 GiB | 1 MiB, síncrono, fila 1, direto e buffered | 5 | 6 | 100 | 100 | fio contra IOzone | parâmetros iguais nos dois |
 | Leitura 64 GiB | nativo; direta, fria, segunda passagem, aleatória | 5 | 23 | 894 | 0 | influência da cache | ficheiro com mais do dobro da RAM |
-| **Total** | | | **~2 h 45** | **~1 980** | **302** | | |
+| **Total sem IOzone 64 GiB** | | | **~2 h 45** | **~1 980** | **302** | | |
+| IOzone 64 GiB (`IOZONE64=1`): ficheiro e leituras | direto e buffered | 3 | 17 | 768 | 64 | fio contra IOzone além da RAM | confirma o efeito da cache com outra ferramenta |
 
 Com arrefecimentos, contar com 3 a 3 h 30. O Geekbench fica de fora (`scripts/validacao_final.sh geekbench`; a
 versão gratuita publica os resultados online).
@@ -70,8 +104,8 @@ versão gratuita publica os resultados online).
 | A | tudo, 16 e 64 GiB por tempo | 6 h a 6 h 30 | ~3 TiB |
 | B | A sem 64 GiB | ~5 h | ~1,7 TiB |
 | C | energia, CPU/memória (120 s) e Geekbench | ~3 h 30 | ~2,5 GiB |
-| **D** | esta | 3 h a 3 h 30 | **302 GiB** |
-| D + `IOZONE64=1` | D com IOzone a 64 GiB | ~3 h 45 | 366 GiB |
+| D | a tabela de testes | 3 h a 3 h 30 | **302 GiB** |
+| **D + `IOZONE64=1`** (aprovada) | D com IOzone a 64 GiB | 3 h 15 a 4 h | **366 GiB** |
 
 ## Escritas: pedidas, observadas, NAND
 
@@ -91,9 +125,22 @@ disco escrever muito mais do que o previsto. O contador persiste entre relançam
 - As escritas repetidas têm 2 GiB: medem débito de curta duração. A escrita sustentada só tem n = 1 (preparação,
   com registo por segundo no nativo).
 - As escritas repetidas são reescritas de um ficheiro existente, sem alocação de blocos novos.
-- CPU e memória com 60 s em vez dos 600 s do projeto 1. Ponte: o `docker-2cpu-4g` histórico usa a mesma
-  configuração; se a média diferir mais de 3 %, repetir essa configuração com `P1_DURATION=600`.
+- CPU e memória com 60 s em vez dos 600 s do projeto 1 (ver abaixo).
 - IOzone só com escrita, leitura e acesso aleatório (`-i 0 1 2`); as restantes operações ficam por medir e não há
   IOzone no Docker.
 - O IOzone escreve um padrão constante e o fio dados aleatórios.
-- Não foram executados a etapa de energia nem os ficheiros com o tamanho real.
+- Os ficheiros com o tamanho real não foram testados; todas as etapas correram só em miniatura.
+
+## Comparar 60 s com os 600 s históricos
+
+A fazer depois da campanha, por métrica (CPU 1 thread, CPU 2 threads, memória), entre o `docker-2cpu-4g` novo e o
+histórico (n = 5 em cada):
+
+1. diferença das médias, em valor e em percentagem;
+2. intervalo de confiança a 95 % da diferença pelo método de Welch (variâncias diferentes);
+3. desvio-padrão e CV das duas séries, e os valores individuais.
+
+Leitura: intervalo que inclui zero — sem diferença detetável (não prova igualdade, com n = 5); intervalo que exclui
+zero mas diferença menor do que 2 desvios-padrão históricos — diferença dentro da variabilidade habitual; acima
+disso — investigar, repetindo com `P1_DURATION=600`. Como as séries são de dias diferentes, uma diferença não pode
+ser atribuída só à duração.

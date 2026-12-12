@@ -152,6 +152,13 @@ class CampanhaD(unittest.TestCase):
         escrita = int(re.search(r"TOTAL planeado: escrita (\d+) GiB", p.stdout).group(1))
         self.assertTrue(200 <= escrita <= 400, escrita)
 
+    def test_iozone64_cabe_no_limite_com_margem(self):
+        p = subprocess.run(["bash", self.SCRIPT], cwd=RAIZ, env={**os.environ, "PLANO": "1", "IOZONE64": "1"},
+                           capture_output=True, text=True, timeout=120)
+        escrita = int(re.search(r"TOTAL planeado: escrita (\d+) GiB", p.stdout).group(1))
+        self.assertEqual(escrita, 366)
+        self.assertLess(escrita * 1.1, 475)
+
     def test_recusa_operacao_sem_orcamento(self):
         p = self.correr('INICIO=$(setores); BASE_MIB=900; cabe 10 && echo sim || echo nao; '
                         'cabe 200 && echo sim || echo nao', MAX_MIB="1100", MARGEM_MIB="100")
