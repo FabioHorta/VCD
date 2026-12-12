@@ -33,7 +33,7 @@ def api(method, path):
     return json.loads(raw) if raw else None
 
 
-def containers(label=None, todos=False):
-    """Containers ativos (ou todos), filtrados por etiqueta. Como: endpoint /containers/json com `filters`."""
-    flt = json.dumps({"label": [label]} if label else {}, separators=(",", ":"))
+def containers(label, todos=False):
+    """Containers ativos (ou todos) com uma etiqueta (nome ou nome=valor). Como: endpoint /containers/json com `filters`."""
+    flt = json.dumps({"label": [label]}, separators=(",", ":"))
     return api("GET", f"/containers/json?all={str(todos).lower()}&filters={flt}")

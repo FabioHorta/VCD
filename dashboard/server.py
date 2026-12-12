@@ -158,7 +158,7 @@ def container_stats(c):
 
 
 def collector(root):
-    """Ciclo de recolha, numa thread própria: logs, host e containers a cada 2 s.
+    """Ciclo de recolha, numa thread própria: logs, host e containers do projeto a cada 2 s.
 
     Como: pede as métricas dos containers em paralelo (cada /stats demora ~1 s) e acorda os browsers (notify_all).
     """
@@ -170,7 +170,7 @@ def collector(root):
             new = scan_results(root)
         host = host_metrics()
         try:
-            containers, err = [r for r in pool.map(container_stats, docker_api.containers()) if r], None
+            containers, err = [r for r in pool.map(container_stats, docker_api.containers("vcd")) if r], None
         except (OSError, RuntimeError) as e:
             containers, err = [], f"{type(e).__name__}: {e}"
         with COND:
@@ -260,6 +260,8 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             if self.path == "/api/control/load":          # {"tipo": "cpu100", "seconds": 300}
                 control.start_load(body["tipo"], body["seconds"])
+            elif self.path == "/api/control/unload":        # {"tipo": "cpu100"}
+                control.stop_load(body["tipo"])
             elif self.path == "/api/control/suite":       # {"id": "cpuramp", "quick": false}
                 control.start_suite(body["id"], body["quick"])
             elif self.path == "/api/control/battery":

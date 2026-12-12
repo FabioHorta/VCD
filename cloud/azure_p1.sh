@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Azure Container Instances com os MESMOS recursos e testes das VMs do projeto 1:
 # 2 vCPU, 4 GB, 600 s de CPU/memória, 60 s de disco, 5 repetições, pausa de 5 s.
+# Pré-requisitos: `az login` e jq.
 # Uso: cloud/azure_p1.sh          (~2h45; custo estimado no fim)
 set -euo pipefail
 cd "$(dirname "$0")/.."

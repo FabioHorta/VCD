@@ -14,6 +14,8 @@ Uma pasta por suite e, dentro dela, uma por execução (`AAAAMMDD-HHMMSS`).
 | `azure/` | `cloud/azure_aci.sh` | Azure com 1, 2 e 4 vCPU, e custos |
 | `vm_project1.csv` | — | médias das VMs Proxmox e VMware, medidas no projeto 1 |
 
+As medições do painel (`ui/`, `consola/`) e os ensaios `RAPIDO=1` (`ensaios/`) ficam só no PC, fora do git.
+
 Ficheiros de cada execução:
 
 - `*.log`: saída completa, com uma linha por medição: `RESULT,config,rep,teste,métrica,valor,unidade`;

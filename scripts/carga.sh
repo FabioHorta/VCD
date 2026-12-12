@@ -2,7 +2,7 @@
 # Cargas de fundo: põe o PC sob stress enquanto se mede outra coisa. É o catálogo único, usado pelas
 # suites e pelos botões do painel.
 #   scripts/carga.sh <tipo> [segundos]     arranca em segundo plano (sem segundos: até parar)
-#   scripts/carga.sh parar                 pára as cargas desta execução
+#   scripts/carga.sh parar [tipo]          pára as cargas desta execução (todas ou só as do tipo)
 #   tipos: cpu50 cpu100 mem io sock net gpu gpu-nvidia gpu-intel all vizinho cpu-mem-io
 # Variáveis: MEM_PER_WORKER (4G, menos em PCs com pouca RAM)
 set -euo pipefail
@@ -27,7 +27,7 @@ declare -A STRESS=(
 
 # Arranca um container de carga: fundo <tipo> <args do docker run...>.
 # Como: a etiqueta vcd-carga diz ao painel que carga é; --rm apaga-o quando o tempo acaba.
-fundo() { local t=$1; shift; container -d --rm --label "vcd-carga=$t" --name "vcd-carga-$t-$VCD_RUN" "$@" >/dev/null; }
+fundo() { local t=$1; shift; container -d --rm --label "vcd-carga=${t%-servidor}" --name "vcd-carga-$t-$VCD_RUN" "$@" >/dev/null; }
 
 # Rede: 16 fluxos TCP entre dois containers. Como: iperf3 em ciclo; `timeout 0` não tem limite.
 carga_net() {
@@ -47,7 +47,7 @@ carga_gpu() {
 
 tipo=${1:-}; seg=${2:-0}
 case $tipo in
-  parar) docker ps -aq --filter "label=vcd=$VCD_RUN" --filter label=vcd-carga | xargs -r docker rm -f >/dev/null ;;
+  parar) docker ps -aq --filter "label=vcd=$VCD_RUN" --filter "label=vcd-carga${2:+=$2}" | xargs -r docker rm -f >/dev/null ;;
   net) carga_net "$seg" ;;
   gpu-nvidia|gpu-intel) carga_gpu "${tipo#gpu-}" "$seg" ;;
   gpu) if scripts/gpu_args.sh nvidia >/dev/null; then carga_gpu nvidia "$seg"; else carga_gpu intel "$seg"; fi ;;   # a dedicada, se existir
@@ -55,5 +55,5 @@ case $tipo in
     [[ -n $tipo && -n ${STRESS[$tipo]:-} ]] || { sed -n '4,6p' "$0" >&2; exit 2; }
     # shellcheck disable=SC2086
     fundo "$tipo" --entrypoint stress-ng "$BENCH_IMAGE" ${STRESS[$tipo]} --timeout "$seg"
-    [[ $tipo != all ]] || "$0" gpu "$seg" 2>/dev/null || echo "sem GPU: 'all' só com CPU, memória, disco e rede" ;;
+    [[ $tipo != all ]] || "$0" gpu "$seg" || echo "sem GPU: 'all' só com CPU, memória, disco e rede" ;;
 esac

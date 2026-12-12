@@ -17,8 +17,8 @@ fi
 RESULTADOS=${RESULTADOS:-results}
 
 # ------------------------------------------------------------------ requisitos
-# Resumo do conteúdo de bench/, gravado nas imagens ao construir. Como: sha256sum dos scripts copiados.
-versao_bench() { cat bench/*.sh | sha256sum | cut -c1-12; }
+# Resumo do conteúdo das imagens, gravado nelas ao construir. Como: sha256sum dos scripts e Dockerfiles.
+versao_bench() { cat bench/*.sh docker/Dockerfile* | sha256sum | cut -c1-12; }
 
 # Termina o script se não houver acesso ao Docker ou faltar a imagem, e avisa se ela estiver desatualizada:
 # exigir_imagem <imagem>. Como: `docker image inspect` lê a etiqueta vcd.bench posta pelo build_push.sh.
@@ -28,7 +28,7 @@ exigir_imagem() {
   docker image inspect "$1" >/dev/null 2>&1 ||
     { echo "ERRO: falta a imagem $1. Corra primeiro: scripts/build_push.sh"; exit 1; }
   [[ $(docker image inspect "$1" --format '{{index .Config.Labels "vcd.bench"}}') == "$(versao_bench)" ]] ||
-    echo "AVISO: a imagem $1 não tem a versão atual de bench/. Para a reconstruir: scripts/build_push.sh"
+    echo "AVISO: a imagem $1 não corresponde aos ficheiros atuais de bench/ e docker/. Para a reconstruir: scripts/build_push.sh"
 }
 
 # Termina se faltar um programa no host: exigir_programa <programa>. Como: `command -v` procura-o no PATH.
@@ -101,7 +101,7 @@ nova_execucao() {
 ambiente() {
   date -Is; uname -r
   echo "perfil=$(perfil_energia) corrente=$(corrente) bateria=$(bateria)%"
-  env | grep -E '^(REPS|DURATION|D|SUSTAIN|TESTS|CARGA|LIMIT_.*|P1_.*)=' | sort || true
+  env | grep -E '^(REPS|DURATION|D|SUSTAIN|TESTS|GPU_TESTS|CARGA|LOAD_LEVELS|DENSITY|SCALE_MAX|SHARES_CPUS|THREADS|FIO_SIZE|UDP_BW|LIMIT_.*|P1_.*)=' | sort || true
   docker image inspect "$BENCH_IMAGE" --format 'imagem {{.Id}} ({{.Size}} bytes)'
   docker version; docker info; lscpu; lscpu -e=CPU,CORE,MAXMHZ; free -h; df -hT .
 }

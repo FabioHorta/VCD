@@ -126,7 +126,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
   <div class="card stat"><div class="muted">CPU do host</div><span class="v" id="s-cpu">–</span><span class="u">%</span><div class="muted" id="s-load"></div></div>
   <div class="card stat"><div class="muted">Memória do host</div><span class="v" id="s-mem">–</span><span class="u">%</span><div class="muted" id="s-memgb"></div></div>
   <div class="card stat"><div class="muted">GPU NVIDIA</div><span class="v" id="s-gpu">–</span><span class="u">%</span><div class="muted" id="s-gpud"></div></div>
-  <div class="card stat"><div class="muted">Containers ativos</div><span class="v" id="s-cont">–</span><div class="muted" id="s-derr"></div></div>
+  <div class="card stat"><div class="muted">Containers do projeto</div><span class="v" id="s-cont">–</span><div class="muted" id="s-derr"></div></div>
   <div class="card stat"><div class="muted">Medições recolhidas</div><span class="v" id="s-n">0</span><div class="muted" id="s-last"></div></div>
   </div>
 
@@ -136,7 +136,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <svg id="live" width="100%" height="220"></svg>
   </div>
   <div class="card span5">
-    <h2>Containers em execução</h2>
+    <h2>Containers do projeto em execução</h2>
     <div id="containers"></div>
   </div>
 
@@ -314,10 +314,10 @@ function renderLive() {
   hit.onmouseleave = () => { xh.setAttribute('visibility', 'hidden'); hideTip(); };
 }
 
-// Tabela dos containers ativos, por CPU decrescente
+// Tabela dos containers ativos do projeto, por CPU decrescente
 function renderContainers(cs, err) {
   if (err) { $('containers').innerHTML = `<div class="empty">Sem acesso ao Docker (${esc(err)}).<br>Adicione o utilizador ao grupo <code>docker</code> e volte a iniciar sessão.</div>`; return; }
-  if (!cs.length) { $('containers').innerHTML = '<div class="empty">Nenhum container em execução.</div>'; return; }
+  if (!cs.length) { $('containers').innerHTML = '<div class="empty">Nenhum container do projeto em execução.</div>'; return; }
   const max = Math.max(100, ...cs.map(c => c.cpu_pct));
   $('containers').innerHTML = `<table><tr><th>Nome</th><th class="n">CPU %</th><th style="width:30%"></th><th class="n">Memória</th><th class="n">Rede rx/tx</th></tr>` +
     cs.sort((a, b) => b.cpu_pct - a.cpu_pct).map(c => `<tr title="${esc(c.image)} · ${esc(c.status)}"><td>${esc(c.name)}</td><td class="n">${fmt(c.cpu_pct, 0)}</td>
@@ -393,7 +393,7 @@ function renderControl(c) {
     return `<button class="btn ${on ? 'on' : ''}" data-a="${k}" ${c.available.includes(k) ? '' : 'disabled title="não disponível"'}>${on ? '■ ' : '▶ '}${esc(v)}</button>`;
   }).join('');
   $('loads').querySelectorAll('button').forEach(b => b.onclick = () =>
-    c.running.includes(b.dataset.a) ? post('/api/control/stop') : startLoad(b.dataset.a));
+    c.running.includes(b.dataset.a) ? post('/api/control/unload', { tipo: b.dataset.a }) : startLoad(b.dataset.a));
   const busy = c.suite_running;
   $('b-battery').disabled = $('b-bench').disabled = !!busy;
   $('suites').innerHTML = Object.entries(c.suites).map(([k, v]) =>

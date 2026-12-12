@@ -4,6 +4,7 @@
 # Uso: cloud/azure_aci.sh
 #      IMAGE=docker.io/<user>/vcd-bench:1.1 cloud/azure_aci.sh     com a própria imagem
 # Variáveis: REPS (3), DURATION (20), CONFIGS ("nome:vCPU:GB[:testes[:label]] ...") + as de azure_comum.sh
+# Os testes do projeto 1 têm script próprio: azure_p1.sh. O custo do servidor iperf3 também entra em costs.csv.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/comum.sh
@@ -20,7 +21,7 @@ trap 'aci_apagar "${CRIADOS[@]}"' EXIT   # mesmo com erro, não deixar container
 criar_grupo
 
 # Servidor iperf3 com IP público (o cliente corre noutro container group)
-SRV=vcd-iperf-$RANDOM
+SRV=vcd-iperf-$RANDOM; t_srv=$(date +%s)
 CRIADOS+=("$SRV")
 aci_criar "$SRV" 1 1.5 --ports 5201 --ip-address Public --environment-variables SERVER_MODE=1
 SRV_IP=$(az container show -g "$RG" -n "$SRV" --query ipAddress.ip -o tsv)
@@ -32,7 +33,7 @@ for cfg in $CONFIGS; do
   t0=$(date +%s)
   CRIADOS+=("$name")
   aci_criar "$name" "$cpu" "$mem" --environment-variables LABEL="${label:-$name}" \
-    TESTS="${tests:-cpu,p1,mem,ram,fileio,net,inet,stress}" REPS="$REPS" DURATION="$DURATION" \
+    TESTS="${tests:-cpu,mem,ram,fileio,net,inet,stress}" REPS="$REPS" DURATION="$DURATION" \
     THREADS="$cpu" IPERF_SERVER="$SRV_IP"
   until aci_terminou "$name"; do sleep 30; done
   custo "$name" $(( $(date +%s) - t0 )) "$cpu" "$mem" | tee -a "$OUT/costs.csv"
@@ -40,5 +41,6 @@ for cfg in $CONFIGS; do
   aci_descricao "$name" > "$OUT/$name.json"
   aci_apagar "$name"
 done
+custo iperf-servidor $(( $(date +%s) - t_srv )) 1 1.5 | tee -a "$OUT/costs.csv"
 resumir
 echo "Para apagar tudo no Azure: az group delete -n $RG -y"

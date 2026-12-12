@@ -41,7 +41,7 @@ curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER && newgrp docker
 
 # ferramentas para os testes nativos (nos containers já vêm na imagem)
-sudo apt install -y git sysbench fio iperf3 stress-ng jq curl python3
+sudo apt install -y git sysbench fio iperf3 stress-ng jq curl python3 iw
 
 # o projeto e as imagens (só ficam neste PC, nada é publicado)
 git clone https://github.com/FabioHorta/VCD.git && cd VCD

@@ -66,7 +66,7 @@ cfg_startup() {
   for r in $(seq 1 20); do
     for img in alpine:3.20 "$BENCH_IMAGE"; do
       t0=$(date +%s%N); container --rm --entrypoint true "$img"; t1=$(date +%s%N)
-      echo "RESULT,startup,$r,startup,${img%%:*}_run_ms,$(( (t1 - t0) / 1000000 )),ms"
+      echo "RESULT,startup$LABEL_SUFFIX,$r,startup,${img%%:*}_run_ms,$(( (t1 - t0) / 1000000 )),ms"
     done
   done
 }
@@ -82,9 +82,9 @@ cfg_stress_scale() {
         cpu --cpu-max-prime=20000 --threads=1 --time="$DURATION" run > "$tmp/$i" &
     done
     wait
-    awk -F: -v k="$k" '/events per second/{gsub(/ /,"",$2); s+=$2; n++}
-      END{printf "RESULT,scale-%02d,1,scale,aggregate_events_per_sec,%.2f,ev/s\n", k, s
-          printf "RESULT,scale-%02d,1,scale,per_container_events_per_sec,%.2f,ev/s\n", k, s/n}' "$tmp"/*
+    awk -F: -v k="$k" -v suf="$LABEL_SUFFIX" '/events per second/{gsub(/ /,"",$2); s+=$2; n++}
+      END{printf "RESULT,scale-%02d%s,1,scale,aggregate_events_per_sec,%.2f,ev/s\n", k, suf, s
+          printf "RESULT,scale-%02d%s,1,scale,per_container_events_per_sec,%.2f,ev/s\n", k, suf, s/n}' "$tmp"/*
     rm -rf "$tmp"
   done
 }
@@ -95,7 +95,7 @@ cfg_stress_noisy() {
   scripts/carga.sh vizinho
   correr docker-limited-noisy --cpus="$LIMIT_CPUS" --memory="$LIMIT_MEM" \
     -e TESTS=cpu,mem,fileio,net -e THREADS="$LIMIT_CPUS"
-  scripts/carga.sh parar
+  scripts/carga.sh parar vizinho      # sem parar a CARGA de fundo, se houver
 }
 
 # --- execução ---

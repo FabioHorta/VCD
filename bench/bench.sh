@@ -142,7 +142,8 @@ bench_net() {
   emit "$r" net udp_loss_pct  "$(jq -r '.end.sum.lost_percent' <<<"$j")" %
 }
 
-# --- testes do projeto 1 (VMs Proxmox/VMware): comandos, durações e ordem iguais aos de benchmarks_vcd.py
+# --- testes do projeto 1 (VMs Proxmox/VMware): comandos, durações e ordem iguais aos do script
+# usado nesse projeto (benchmarks_vcd.py, que não está neste repositório)
 #   CPU   sysbench cpu --cpu-max-prime=20000 --threads=1|2                      (P1_DURATION, 600 s)
 #   mem   sysbench memory --memory-block-size=1K --memory-total-size=100T --memory-oper=write --threads=2
 #   disco fio 128M, bs=1M, ioengine=sync, direct=1, iodepth=1, read e write      (P1_DISK_DURATION, 60 s)

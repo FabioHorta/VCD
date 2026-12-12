@@ -46,7 +46,7 @@ RUN = {"proc": None, "id": None, "started": None, "console": None, "ended": None
 
 def running_loads():
     """Cargas ativas. Como: a etiqueta vcd-carga, posta pelo carga.sh, diz o tipo de cada container."""
-    return sorted(c["Labels"]["vcd-carga"] for c in docker_api.containers("vcd-carga"))
+    return sorted({c["Labels"]["vcd-carga"] for c in docker_api.containers("vcd-carga")})
 
 
 @functools.cache
@@ -66,6 +66,20 @@ def start_load(tipo, seconds):
                        env=dict(os.environ, VCD_RUN=f"painel-{time.time_ns()}"))
     if r.returncode:
         raise RuntimeError(r.stderr.strip() or f"a carga {tipo} falhou")
+
+
+def remove(containers):
+    """Apaga containers à força. Como: DELETE na API do Docker, sem falhar se entretanto já terminaram."""
+    for c in containers:
+        try:
+            docker_api.api("DELETE", f"/containers/{c['Id']}?force=true")
+        except RuntimeError:      # removido pelo --rm
+            pass
+
+
+def stop_load(tipo):
+    """Desliga só uma carga. Como: remove os containers cuja etiqueta vcd-carga é este tipo."""
+    remove(docker_api.containers(f"vcd-carga={tipo}", todos=True))
 
 
 def start_script(sid, cmd, env):
@@ -113,11 +127,7 @@ def stop():
             p.wait(15)
         except subprocess.TimeoutExpired:
             os.killpg(p.pid, signal.SIGKILL)
-    for c in docker_api.containers("vcd", todos=True):
-        try:
-            docker_api.api("DELETE", f"/containers/{c['Id']}?force=true")
-        except RuntimeError:      # entretanto terminou e foi removido pelo --rm
-            pass
+    remove(docker_api.containers("vcd", todos=True))
 
 
 def status():
