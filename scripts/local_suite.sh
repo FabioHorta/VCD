@@ -82,7 +82,8 @@ cfg_stress_scale() {
     done
     wait
     awk -F: -v k="$k" -v suf="$LABEL_SUFFIX" '/events per second/{gsub(/ /,"",$2); s+=$2; n++}
-      END{printf "RESULT,scale-%02d%s,1,scale,aggregate_events_per_sec,%.2f,ev/s\n", k, suf, s
+      END{if (n != k) {printf "### ERRO: scale-%02d: só %d de %d containers deram resultado\n", k, n, k; exit}
+          printf "RESULT,scale-%02d%s,1,scale,aggregate_events_per_sec,%.2f,ev/s\n", k, suf, s
           printf "RESULT,scale-%02d%s,1,scale,per_container_events_per_sec,%.2f,ev/s\n", k, suf, s/n}' "$tmp"/*
     rm -rf "$tmp"
   done

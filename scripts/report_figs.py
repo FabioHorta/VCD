@@ -84,11 +84,11 @@ def save(fig, name):
 
 def fig_vms():
     """Mesmo teste do projeto 1, 2 vCPU/4 GB, relativo ao nativo medido agora (modo performance)."""
-    metr = [("cpu_t1_evps", "CPU 1 thr"), ("cpu_t2_evps", "CPU 2 thr"), ("mem_MiBps", "Memória"),
+    metr = [("cpu_t1_evps", "CPU 1 thr"), ("cpu_t2_evps", "CPU 2 thr"), ("mem_MiBps", "Mem. 1 KiB"),
             ("disk_read_MiBps", "Disco leit."), ("disk_write_MiBps", "Disco escr.")]
-    ser = [("VM Proxmox", "p1-proxmox"), ("VM VMware", "p1-vmware"),
+    ser = [("VM Proxmox", "p1-proxmox"), ("VM VMware*", "p1-vmware"),
            ("Container local", "p1-docker-2cpu-4g"), ("Container Azure", "p1-azure-2cpu-4g")]
-    fig, ax = plt.subplots(figsize=(3.5, 2.0))
+    fig, ax = plt.subplots(figsize=(3.5, 2.1))
     lab = dict(ser)
     key = {nome: metrica for metrica, nome in metr}
     bars(ax, [m[1] for m in metr], [s[0] for s in ser], C,
@@ -96,6 +96,8 @@ def fig_vms():
     ax.set_ylabel("% do nativo")
     ax.set_ylim(0, 225)
     ax.legend(ncol=2, frameon=False, loc="upper left")
+    ax.text(1, -0.14, "*VM sobre Windows; dispositivo do disco virtual não documentado", transform=ax.transAxes,
+            ha="right", fontsize=5)
     save(fig, "vms")
 
 
@@ -111,10 +113,10 @@ def fig_config():
     key = {m[2]: m[:2] for m in metr}
 
     def get(s, g):
-        """Valor relativo ao nativo, ou 0 se a configuração não mede essa métrica (ex.: disco na rede host)."""
+        """Valor relativo ao nativo; NaN (sem barra) se a configuração não mede a métrica: ausente não é zero."""
         t, m = key[g]
         k = (lab[s], t, m)
-        return rel(D[k], v("host", t, m)) if k in D else (0, 0)
+        return rel(D[k], v("host", t, m)) if k in D else (float("nan"), float("nan"))
     fig, ax = plt.subplots(figsize=(3.5, 1.9))
     bars(ax, groups, [s[0] for s in ser], C, get)
     ax.set_ylabel("% do nativo")

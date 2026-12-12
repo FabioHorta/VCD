@@ -103,7 +103,8 @@ dispositivos `/dev/nvidia*` e as bibliotecas do driver ao container. Foi assim q
   `LOC=francecentral` (ou `norwayeast`, `switzerlandnorth`, `germanywestcentral`).
 - Para usar a própria imagem: `docker login`, `DOCKERHUB_USER=<user> scripts/build_push.sh` e
   `DOCKERHUB_USER=<user> cloud/azure_aci.sh`.
-- Os preços estão em `cloud/azure_comum.sh` e devem ser confirmados para a região.
+- Os preços estão em `cloud/azure_comum.sh` (consultados a 12/12/2026) e devem ser confirmados para a região. Os
+  `costs.csv` já existentes foram calculados com os preços anteriores, cerca de 4 % mais altos.
 
 ## Painel ao vivo
 
@@ -134,6 +135,29 @@ cd report && docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -w /w texlive/tex
 As figuras usam as execuções de `results/<suite>/<data>/`; se houver duas com a mesma configuração, conta a mais
 recente. Os ensaios (`RAPIDO=1`) e as medições feitas no painel ficam em `results/ensaios` e `results/ui` e não entram.
 
+## Perfil de armazenamento
+
+`scripts/storage_suite.sh [pasta]` é um perfil **adicional** (não substitui o `fio` das suites): ficheiro de tamanho
+configurável, I/O direto e com cache em separado, sequencial e aleatório, percentis de latência, escrita persistente
+(`fdatasync`) e várias profundidades. Só cria e apaga ficheiros num diretório temporário dentro da pasta indicada;
+recusa dispositivos e `tmpfs`.
+
+```bash
+scripts/storage_suite.sh                              # 8 GiB, 5 repetições, em results/
+TAMANHO=16G FERRAMENTA=ambas scripts/storage_suite.sh /caminho/no/disco/a/medir
+```
+
+## Análise
+
+`python3 scripts/analise.py` recalcula as estatísticas a partir dos logs para `results/consolidado/` e gera
+[comparacao-resultados.md](comparacao-resultados.md). Com `--verificar`, só confirma que os `summary.csv` originais
+coincidem com o recálculo.
+
+## Configurações controladas do projeto 1
+
+Além de `docker-2cpu-4g` e `nativo`, `P1_CONFIGS` aceita `nativo-limitado` (quota de 2 CPUs e 4 GB por `systemd`),
+`nativo-cpuset` e `docker-cpuset` (CPUs de `CPUSET`, por omissão 1,3). Ainda não foram medidas.
+
 ## Adaptar a outro CPU
 
 Os valores por omissão são os do nosso Intel Core Ultra 7 155H (6 núcleos P, 8 E, 2 LP-E, 22 threads).
@@ -144,12 +168,14 @@ Ver a topologia com `lscpu -e=CPU,CORE,MAXMHZ` e ajustar:
 | `geekbench.sh` | `CPUSET=1,3` | dois CPUs de núcleos físicos **diferentes** |
 | `stress_suite.sh cpuset` | `P_CPU=1 E_CPU=12 LPE_CPU=20` | um CPU de cada tipo; os que não existirem são saltados |
 | `stress_suite.sh shares` | `SHARES_CPUS=2-5` | núcleos onde os dois containers competem |
-| `carga.sh` | `MEM_PER_WORKER=4G` | calculado a partir da RAM do PC (no máximo metade, em 4 workers) |
+| `carga.sh` | `MEM_TOTAL=4G` | memória **total** da carga (no máximo metade da RAM do PC, repartida por 4 workers) |
 
 ## Metodologia
 
 - 5 repetições por teste nas suites principais e 3 nas de stress, GPU e Azure, com média, desvio-padrão e CV.
-- O disco é medido com `O_DIRECT`, para não medir a cache do sistema.
+- O disco é medido com `O_DIRECT`, que contorna a page cache do sistema que corre o fio, mas não a cache do anfitrião
+  de uma VM nem a do dispositivo.
+- O `sysbench memory` (blocos de 1 MiB na suite, 1 KiB no `p1`) mede a cache; a largura de banda da RAM é o STREAM.
 - Comparar sempre com o nativo **da mesma execução**: a CPU varia 2 a 4 % entre dias.
 - As suites registam o ambiente e a carga das outras aplicações, e recusam medir num disco ligado em USB 2.0.
 - Uma execução perturbada é repetida inteira; ver [arquivo/](../arquivo/README.md).

@@ -112,7 +112,11 @@ nova_execucao() {
 ambiente() {
   date -Is; uname -r
   echo "perfil=$(perfil_energia) corrente=$(corrente) bateria=$(bateria)%"
-  env | grep -E '^(REPS|DURATION|D|SUSTAIN|TESTS|GPU_TESTS|CARGA|LOAD_LEVELS|DENSITY|SCALE_MAX|SHARES_CPUS|THREADS|FIO_SIZE|UDP_BW|LIMIT_.*|P1_.*)=' | sort || true
+  echo "governor=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>/dev/null)" \
+    "epp=$(cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference 2>/dev/null)" \
+    "no_turbo=$(cat /sys/devices/system/cpu/intel_pstate/no_turbo 2>/dev/null)"
+  grep -H . /sys/class/thermal/thermal_zone*/temp 2>/dev/null || true
+  env | grep -E '^(CPUSET|P1_CONFIGS|MEM_TOTAL|REPS|DURATION|D|SUSTAIN|TESTS|GPU_TESTS|CARGA|LOAD_LEVELS|DENSITY|SCALE_MAX|SHARES_CPUS|THREADS|FIO_SIZE|UDP_BW|LIMIT_.*|P1_.*)=' | sort || true
   docker image inspect "$BENCH_IMAGE" --format 'imagem {{.Id}} ({{.Size}} bytes)'
   docker version; docker info; lscpu; lscpu -e=CPU,CORE,MAXMHZ; free -h; df -hT .
 }

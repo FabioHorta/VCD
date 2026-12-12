@@ -19,9 +19,12 @@ Valores em percentagem do nativo, medidos no mesmo portátil:
 |---|:---:|:---:|:---:|:---:|
 | CPU, 1 thread | **99,9 %** | 95,4 % | 92,8 % | 77,0 % |
 | CPU, 2 threads | **100,1 %** | 95,4 % | 90,2 % | 38,8 % |
-| Memória | **101,9 %** | 85,5 % | 90,8 % | 79,8 % |
+| sysbench *memory*, 1 KiB (cache, não RAM) | **101,9 %** | 85,5 % | 90,8 % | 79,8 % |
 
-<sub>Todos com 2 CPUs e 4 GB, testes iguais aos do projeto 1. O disco e a discussão estão no relatório.</sub>
+<sub>Testes iguais aos do projeto 1. Container, VMs e Azure com 2 CPUs e 4 GB; o nativo sem limites (22 threads, 30 GiB).
+As VMs foram medidas no projeto 1, noutra data, e não foram remedidas: só a coluna do Docker compara o mesmo hardware
+e a mesma sessão. O disco e a discussão estão no relatório, em [docs/comparacao-resultados.md](docs/comparacao-resultados.md)
+(todas as tabelas) e em [docs/limitacoes-experimentais.md](docs/limitacoes-experimentais.md).</sub>
 
 ## Demonstração
 
@@ -112,7 +115,7 @@ Compara nativo, container com rede bridge e container com rede do host. Se o seg
 
 ### 5. Na cloud (opcional)
 
-Precisa de conta Azure e **gasta crédito** (a nossa campanha custou cerca de 0,50 USD). Não é preciso
+Precisa de conta Azure e **gasta crédito** (estimámos cerca de 0,50 USD para a nossa campanha). Não é preciso
 publicar nada: o Azure usa a imagem que já está no Docker Hub.
 
 ```bash
@@ -142,6 +145,8 @@ scripts/      uma suite por conjunto de testes
   net_lan.sh        rede entre dois PCs
   run_all.sh        tudo seguido
   summarize.py      logs -> summary.csv
+  analise.py        recalcula todas as estatísticas e tabelas a partir dos logs
+  storage_suite.sh  perfil de validação do disco (fio/IOzone, percentis de latência)
   report_figs.py    summary.csv -> figuras do relatório
   site.sh           instala o painel como serviço
   comum.sh          funções partilhadas (bgload.sh: regista as outras aplicações abertas)
@@ -149,9 +154,25 @@ cloud/        Azure Container Instances (testes e painel público)
 dashboard/    painel web ao vivo: server.py (dados), control.py (botões),
               docker_api.py (cliente Docker), index.html (página)
 results/      medições usadas no relatório
+tests/        testes automáticos (python3 -m unittest discover -s tests)
 arquivo/      execuções descartadas e o motivo
 report/       relatório em LaTeX (modelo IEEE)
 docs/         documentação detalhada e vídeo de demonstração
+```
+
+## Auditoria dos resultados
+
+| Documento | Conteúdo |
+|---|---|
+| [docs/auditoria-tecnica.md](docs/auditoria-tecnica.md) | problemas encontrados, gravidade, correções e perguntas prováveis na defesa |
+| [docs/validacao-cientifica.md](docs/validacao-cientifica.md) | comparação com documentação, artigos e a dissertação de base |
+| [docs/comparacao-resultados.md](docs/comparacao-resultados.md) | 16 tabelas geradas a partir dos logs |
+| [docs/limitacoes-experimentais.md](docs/limitacoes-experimentais.md) | o que estes dados não permitem concluir |
+| [docs/testes-a-repetir.md](docs/testes-a-repetir.md) | medições em falta e comandos exatos |
+
+```bash
+python3 scripts/analise.py                  # regenera estatísticas e tabelas
+python3 -m unittest discover -s tests       # testes, incluindo a integridade dos dados originais
 ```
 
 ## Base do trabalho

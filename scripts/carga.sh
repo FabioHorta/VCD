@@ -4,24 +4,25 @@
 #   scripts/carga.sh <tipo> [segundos]     arranca em segundo plano (sem segundos: até parar)
 #   scripts/carga.sh parar [tipo]          pára as cargas desta execução (todas ou só as do tipo)
 #   tipos: cpu50 cpu100 mem io sock net gpu gpu-nvidia gpu-intel all vizinho cpu-mem-io
-# Variáveis: MEM_PER_WORKER (4G, menos em PCs com pouca RAM)
+# Variáveis: MEM_TOTAL (4G, menos em PCs com pouca RAM): memória TOTAL das cargas mem, all e cpu-mem-io
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/comum.sh
 
-# Memória de cada um dos 4 workers: 4 GiB num PC com 32 GB, 1/8 da RAM nos outros.
-# Como: MemTotal de /proc/meminfo, para a carga nunca ocupar mais de metade da RAM.
-MEM_PER_WORKER=${MEM_PER_WORKER:-$(awk '/^MemTotal/{m = int($2 / 8192); print (m > 3800 ? 4096 : m) "M"}' /proc/meminfo)}
+# Memória TOTAL da carga (repartida pelos workers): no stress-ng >= 0.20 `--vm-bytes` é o total, não o
+# valor por worker. As medições publicadas usaram 4 GiB no total (1/8 da RAM em PCs com menos memória).
+# MEM_PER_WORKER é o nome antigo desta variável, aceite por compatibilidade.
+MEM_TOTAL=${MEM_TOTAL:-${MEM_PER_WORKER:-$(awk '/^MemTotal/{m = int($2 / 8192); print (m > 3800 ? 4096 : m) "M"}' /proc/meminfo)}}
 
 # tipo -> argumentos do stress-ng (0 = todos os CPUs)
 declare -A STRESS=(
   [cpu50]="--cpu 0 --cpu-load 50 --cpu-method matrixprod"
   [cpu100]="--cpu 0 --cpu-method matrixprod"
-  [mem]="--vm 4 --vm-bytes $MEM_PER_WORKER"
+  [mem]="--vm 4 --vm-bytes $MEM_TOTAL"
   [io]="--hdd 8 --hdd-bytes 2G --iomix 4"
   [sock]="--sock 8"
-  [all]="--cpu 0 --cpu-method matrixprod --vm 4 --vm-bytes $MEM_PER_WORKER --hdd 4 --hdd-bytes 2G --iomix 2 --sock 4"
-  [cpu-mem-io]="--cpu 0 --cpu-method matrixprod --vm 4 --vm-bytes $MEM_PER_WORKER --hdd 4 --hdd-bytes 2G"
+  [all]="--cpu 0 --cpu-method matrixprod --vm 4 --vm-bytes $MEM_TOTAL --hdd 4 --hdd-bytes 2G --iomix 2 --sock 4"
+  [cpu-mem-io]="--cpu 0 --cpu-method matrixprod --vm 4 --vm-bytes $MEM_TOTAL --hdd 4 --hdd-bytes 2G"
   [vizinho]="--cpu 0 --vm 2 --vm-bytes 1G --hdd 2 --hdd-bytes 1G"
 )
 

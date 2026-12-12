@@ -264,9 +264,11 @@ s_thermal() {
   local w=$((SUSTAIN / 10))
   container --rm -e BOGO="$BOGO" --entrypoint sh "$BENCH_IMAGE" -c "
     for i in \$(seq $w); do
-      stress-ng --cpu 0 --cpu-method matrixprod --timeout 10s --metrics-brief --yaml /tmp/y >/dev/null 2>&1
-      b=\$(awk \"\$BOGO\" /tmp/y)
+      stress-ng --cpu 0 --cpu-method matrixprod --timeout 10s --metrics-brief --yaml /tmp/y >/dev/null 2>&1 &
+      sleep 5   # a frequência lê-se a meio da janela, com a carga ligada (depois de parar não vale)
       mhz=\$(awk '/cpu MHz/{s+=\$4;n++} END{printf \"%.0f\", s/n}' /proc/cpuinfo)
+      wait
+      b=\$(awk \"\$BOGO\" /tmp/y)
       printf 'RESULT,t+%03ds,1,thermal,bogops,%s,bogo-ops/s\n' \$((i*10)) \$b
       printf 'RESULT,t+%03ds,1,thermal,avg_MHz,%s,MHz\n' \$((i*10)) \$mhz
     done"

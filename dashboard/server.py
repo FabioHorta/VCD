@@ -50,6 +50,8 @@ def scan_results(root):
         except OSError:
             continue
         rel = os.path.relpath(path, root)
+        if rel.startswith("consolidado" + os.sep):   # derivados das outras pastas: contariam duas vezes
+            continue
         off = OFFSETS.get(path, 0)
         if size < off:            # ficheiro recriado: reler do início, sem contar as medições duas vezes
             off = 0
@@ -254,8 +256,27 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
 
+    def pedido_local_json(self):
+        """O pedido vem da própria página do painel?
+
+        Como: exige Content-Type application/json (uma página de outro site precisaria de um preflight CORS,
+        que o servidor não aceita), Origin igual ao Host e, a escutar em loopback, um Host local (DNS rebinding).
+        """
+        host = self.headers.get("Host", "")
+        origin = self.headers.get("Origin")
+        if self.headers.get_content_type() != "application/json":
+            return False
+        if origin and origin.split("://", 1)[-1] != host:
+            return False
+        if self.server.server_address[0] in ("127.0.0.1", "::1"):
+            nome = host.rsplit(":", 1)[0].strip("[]")
+            return nome in ("localhost", "127.0.0.1", "::1")
+        return True
+
     def do_POST(self):
         """Ações dos botões do painel, em JSON; um erro volta como {"error": ...} para o site o mostrar."""
+        if not self.pedido_local_json():
+            return self._send(403, '{"error":"pedido recusado: origem não autorizada"}')
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             if self.path == "/api/control/load":          # {"tipo": "cpu100", "seconds": 300}

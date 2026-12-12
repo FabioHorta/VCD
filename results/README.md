@@ -13,13 +13,18 @@ Uma pasta por suite e, dentro dela, uma por execução (`AAAAMMDD-HHMMSS`).
 | `gpu/` | `scripts/gpu_suite.sh` | GPU Intel e NVIDIA |
 | `azure/` | `cloud/azure_aci.sh` | Azure com 1, 2 e 4 vCPU, e custos |
 | `vm_project1.csv` | — | médias das VMs Proxmox e VMware, medidas no projeto 1 |
+| `projeto1-anterior/` | (script do projeto 1) | medições brutas do nativo do projeto 1, acrescentadas na auditoria |
+| `consolidado/` | `scripts/analise.py` | estatísticas recalculadas, índices, verificações e somas SHA-256 dos originais |
+| `storage/` | `scripts/storage_suite.sh` | perfil de validação do disco (ainda sem execuções) |
 
 As medições do painel (`ui/`, `consola/`) e os ensaios `RAPIDO=1` (`ensaios/`) ficam só no PC, fora do git.
 
 Ficheiros de cada execução:
 
 - `*.log`: saída completa, com uma linha por medição: `RESULT,config,rep,teste,métrica,valor,unidade`;
-- `summary.csv`: média, desvio-padrão, coeficiente de variação (CV), mínimo e máximo de cada métrica;
+- `summary.csv`: média, desvio-padrão, coeficiente de variação (CV), mínimo e máximo de cada métrica. Os existentes
+  contam como repetições as linhas duplicadas de algumas execuções (ACI 1 vCPU: n = 6 em vez de 3); as médias são as
+  mesmas e o `n` correto está em `consolidado/estatisticas.csv`;
 - `environment.txt`: energia, versões e hardware no momento do teste;
 - `bgload.csv`: carga das outras aplicações abertas durante o teste;
 - `costs.csv` (Azure): duração e custo estimado.
