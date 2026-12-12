@@ -37,6 +37,18 @@ class Bench(unittest.TestCase):
     def test_dois_threads(self):
         self.assertEqual(len(self.medicoes(self.correr(THREADS="2"))), 4)
 
+    def test_regista_o_proprio_cgroup_e_os_cpus(self):
+        saida = self.correr(THREADS="1").stdout
+        proprio = Path("/sys/fs/cgroup" + Path("/proc/self/cgroup").read_text().strip().split("::")[-1], "memory.max")
+        if proprio.is_file():
+            self.assertIn(f"### cgroup_memory.max={proprio.read_text().strip()}", saida)
+        with open("/proc/self/status") as f:
+            permitidos = next(x.split()[1] for x in f if x.startswith("Cpus_allowed_list"))
+        p = subprocess.run(["taskset", "-c", permitidos.split(",")[0].split("-")[0], "bash", "-c",
+                            f'eval "$(sed -n \'/^cpus_usados()/,/^}}/p\' "{RAIZ}/bench/bench.sh")"; cpus_usados'],
+                           capture_output=True, text=True, timeout=30)
+        self.assertRegex(p.stdout, r"cpus_usados=cpu\d+:nucleo=\d+")
+
     def test_argumentos_invalidos(self):
         for nome, valor in (("REPS", "0"), ("REPS", "abc"), ("DURATION", "-1"), ("THREADS", "0")):
             p = self.correr(**{nome: valor})
@@ -55,6 +67,12 @@ class Armazenamento(unittest.TestCase):
         p = subprocess.run(["bash", self.SCRIPT, str(RAIZ)], env={**os.environ, "TAMANHO": "8X"},
                            capture_output=True, text=True, timeout=30)
         self.assertEqual(p.returncode, 2)
+
+    def test_atividade_fisica_do_disco(self):
+        p = subprocess.run(["bash", "-c", f'source "{self.SCRIPT}" "{RAIZ}" >/dev/null; fisico "100 200" "2148 4296" 1; '
+                            'echo; fisico "100 200" "2148 4296" 2; echo; [[ -n $(setores) ]] && echo ok'],
+                           env={**os.environ, "TAMANHO": "16M"}, capture_output=True, text=True, timeout=30)
+        self.assertEqual(p.stdout.split(), ["1.0", "2.0", "ok"], p.stderr)
 
     def test_parser_iozone(self):
         saida = ("\tChildren see throughput for  1 initial writers \t=  100.50 kB/sec\n"

@@ -28,7 +28,11 @@ obter_geekbench() {
 
 # Corre o Geekbench do host dentro de um container: em_container [limites do docker run].
 # Como: monta a pasta do Geekbench só de leitura, para ser exatamente o mesmo binário que no nativo.
-em_container() { container --rm "$@" -v "$GB_DIR":/gb:ro --entrypoint /gb/geekbench6 "$BENCH_IMAGE" --cpu; }
+# No fim escreve o cpu.stat do cgroup do container: nr_throttled e throttled_usec mostram se a quota atuou.
+em_container() {
+  container --rm "$@" -v "$GB_DIR":/gb:ro --entrypoint sh "$BENCH_IMAGE" -c \
+    '/gb/geekbench6 --cpu; rc=$?; echo "### cpu.stat $(tr "\n" " " </sys/fs/cgroup/cpu.stat)"; exit $rc'
+}
 
 # Uma execução na configuração pedida.
 # Como: --cpus=2 dá uma quota de tempo (cpu.max); --cpuset-cpus fixa as threads em 2 CPUs (cpuset.cpus).
@@ -45,9 +49,11 @@ correr() {
 obter_geekbench
 nova_execucao geekbench
 
-# repetições alternadas entre configurações para diluir a deriva térmica/turbo
+# repetições alternadas entre configurações, rodando a ordem em cada volta, para diluir a deriva térmica/turbo
+read -ra ORDEM <<<"$CONFIGS"
 for r in $(seq 1 "$REPS"); do
-  for c in $CONFIGS; do
+  k=$(( (r - 1) % ${#ORDEM[@]} ))
+  for c in "${ORDEM[@]:k}" "${ORDEM[@]:0:k}"; do
     echo "### $c rep $r $(date +%T)" | tee -a "$OUT/$c.log"
     correr "$c" 2>&1 | anonimizar >> "$OUT/$c.log"
     url=$(grep -oE 'https://browser\.geekbench\.com/v6/cpu/[0-9]+' "$OUT/$c.log" | tail -1 || true)

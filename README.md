@@ -74,7 +74,7 @@ gráficos, abrir outro terminal com `python3 dashboard/server.py` e ir a <http:/
 ### 3. Testes completos, num só PC
 
 > **Antes de medir:** ligar o portátil à corrente, correr `powerprofilesctl set performance`,
-> fechar as outras aplicações e não usar o PC. Em modo de poupança a CPU pode render metade.
+> fechar as outras aplicações e não usar o PC. Fora do perfil `performance` a CPU pode render bastante menos.
 
 | Comando | O que mede | Tempo |
 |---|---|---|

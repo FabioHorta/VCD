@@ -63,22 +63,44 @@ novo_tmp() {
   FIO_TMP+=("$TMP_FIO")
 }
 
+# Diretório do cgroup v2 deste processo (/sys/fs/cgroup se não se conseguir determinar).
+cgroup_proprio() {
+  local p; p=$(awk -F: '$1 == 0 {print $3}' /proc/self/cgroup 2>/dev/null)
+  [[ -n $p && -d /sys/fs/cgroup$p ]] && echo "/sys/fs/cgroup${p%/}" || echo /sys/fs/cgroup
+}
+
+# Com afinidade a poucos CPUs (até 8), regista o núcleo físico e a frequência máxima de cada um: num CPU
+# híbrido é o que distingue um P-core de um E-core.
+cpus_usados() {
+  local lista c d n=0 s="" parte
+  lista=$(awk '/^Cpus_allowed_list/{print $2}' /proc/self/status)
+  for parte in ${lista//,/ }; do
+    for c in $(seq "${parte%-*}" "${parte#*-}"); do
+      d=/sys/devices/system/cpu/cpu$c; n=$((n + 1)); (( n <= 8 )) || return 0
+      s+="cpu$c:nucleo=$(cat "$d/topology/core_id" 2>/dev/null):max_kHz=$(cat "$d/cpufreq/cpuinfo_max_freq" 2>/dev/null) "
+    done
+  done
+  echo "### cpus_usados=$s"
+}
+
 # Cabeçalho do log: CPU, memória, limites e versões, para cada resultado se poder interpretar sozinho.
 # Como: lê /proc (cpuinfo, meminfo) e os limites do próprio cgroup em /sys/fs/cgroup.
 info() {
   echo "### LABEL=$LABEL date=$(date -Is) kernel=$(uname -r)"
   echo "### cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | xargs) nproc=$(nproc)"
   echo "### mem_total_kb=$(awk '/MemTotal/{print $2}' /proc/meminfo)"
-  # limites cgroup v2 (dentro de containers)
-  [[ -f /sys/fs/cgroup/cpu.max ]]    && echo "### cgroup_cpu.max=$(cat /sys/fs/cgroup/cpu.max)"
-  [[ -f /sys/fs/cgroup/memory.max ]] && echo "### cgroup_memory.max=$(cat /sys/fs/cgroup/memory.max)"
-  [[ -f /sys/fs/cgroup/cpuset.cpus.effective ]] && echo "### cgroup_cpuset=$(cat /sys/fs/cgroup/cpuset.cpus.effective)"
+  # limites cgroup v2 do PRÓPRIO cgroup (num container é a raiz; no nativo é o scope ou a sessão)
+  local cg; cg=$(cgroup_proprio)
+  [[ -f $cg/cpu.max ]]    && echo "### cgroup_cpu.max=$(cat "$cg/cpu.max")"
+  [[ -f $cg/memory.max ]] && echo "### cgroup_memory.max=$(cat "$cg/memory.max")"
+  [[ -f $cg/cpuset.cpus.effective ]] && echo "### cgroup_cpuset=$(cat "$cg/cpuset.cpus.effective")"
   # cgroup v1 (ex.: Azure Container Instances)
   [[ -f /sys/fs/cgroup/cpu/cpu.cfs_quota_us ]] &&
     echo "### cgroup_v1_cpu.cfs=$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us) $(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us)"
   # afinidade efetiva e topologia visível
   echo "### cpus_allowed=$(awk '/^Cpus_allowed_list/{print $2}' /proc/self/status)"
   echo "### threads_por_core=$(cat /sys/devices/system/cpu/cpu0/topology/thread_siblings_list 2>/dev/null || echo desconhecido)"
+  cpus_usados
   echo "### fs=$(df -PT "$FIO_DIR" | awk 'NR==2{print $2" "$1}')"
   echo "### sysbench=$(sysbench --version) fio=$(fio --version) iperf3=$(iperf3 --version | head -1)"
 }
@@ -86,7 +108,7 @@ info() {
 # Contadores de throttling do próprio cgroup, no fim: mostra se a quota travou o teste.
 info_fim() {
   local f
-  for f in /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/cpu/cpu.stat; do
+  for f in "$(cgroup_proprio)/cpu.stat" /sys/fs/cgroup/cpu/cpu.stat; do
     [[ -f $f ]] && { echo "### cpu.stat $(grep -E '^(nr_|throttled)' "$f" | tr '\n' ' ')"; return; }
   done
 }

@@ -105,7 +105,7 @@ nova_execucao() {
   ambiente 2>&1 | anonimizar > "$OUT/environment.txt"
   scripts/bgload.sh "$OUT" $$ &
   [[ $(perfil_energia) == performance ]] ||
-    echo "AVISO: perfil de energia '$(perfil_energia)' em vez de 'performance' (a CPU pode render metade)"
+    echo "AVISO: perfil de energia '$(perfil_energia)' em vez de 'performance' (a CPU pode render menos)"
 }
 
 # Condições em que se mede: energia, parâmetros, versões e hardware. Como: comandos do sistema e do Docker.

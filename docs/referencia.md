@@ -80,8 +80,8 @@ scripts/gpu_suite.sh
 
 **Intel:** funciona sem mais configuração (`--device /dev/dri`).
 
-**NVIDIA:** o `nvidia-smi` tem de funcionar no host. Se falhar, falta o driver ou a GPU está desligada pelo
-modo de poupança de energia. Com Secure Boot é preciso o módulo assinado; no nosso caso (driver 595):
+**NVIDIA:** o `nvidia-smi` tem de funcionar no host. Se falhar, falta o driver ou a GPU está desativada
+no sistema. Com Secure Boot é preciso o módulo assinado; no nosso caso (driver 595):
 
 ```bash
 sudo apt install -y linux-modules-nvidia-595-open-generic && sudo reboot

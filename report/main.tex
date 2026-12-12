@@ -167,13 +167,12 @@ testes usam 1 ou 2 threads, mas o escalonador pode colocá-las em qualquer núcl
 A revisão dos dados do projeto~1 revelou problemas que impediam medir o custo real da
 virtualização, e que este trabalho corrige:
 \begin{itemize}
-\item \textbf{Modo de poupança de bateria:} o nativo correu em \emph{power-saver}, que
-limita a frequência do CPU: o débito foi cerca de metade do atual e, na série de 2 threads,
-saltou de 1545 para 2795~ev/s a meio, como quando o limite é levantado (o perfil não ficou
-registado nos logs). Esse modo deixou o portátil só na gráfica
-integrada; por isso a GPU não foi testada. Agora medimos no perfil
-\emph{performance}, à corrente e com bateria $\geq 80\%$, registando essas condições, e medimos as duas GPUs
-(Secção~\ref{sec:gpu}).
+\item \textbf{Perfil de energia e GPU:} o perfil de energia do projeto~1 não ficou
+registado. O nativo mediu cerca de metade do débito de CPU atual e, na série de 2 threads,
+saltou de 1545 para 2795~ev/s a meio; um modo de poupança de energia é uma explicação
+provável, mas não demonstrada. A GPU não foi testada no projeto~1. Agora medimos no perfil
+\emph{performance}, à corrente e com bateria $\geq 80\%$, registando essas condições, e
+medimos as duas GPUs (Secção~\ref{sec:gpu}).
 \item \textbf{Recursos desiguais:} as VMs tinham 2~vCPU e 4~GB, mas o nativo usava a
 máquina inteira. O container limitado tem agora os recursos das VMs; o nativo continua sem
 limites (o kit inclui as configurações \texttt{nativo-limitado} e \texttt{nativo-cpuset},
@@ -685,7 +684,7 @@ de endereços em dois níveis e as saídas para o hypervisor são explicações 
 medimos. Os valores de disco das VMs não são comparáveis; o container usa o mesmo SSD que o
 nativo.
 
-\textbf{Medir bem é a parte difícil.} O perfil de energia do projeto~1, o SSD externo em
+\textbf{Medir bem é a parte difícil.} A frequência reduzida do nativo no projeto~1, o SSD externo em
 USB~2.0 e um disco virtual de localização desconhecida podem inverter conclusões, e nenhum
 vem da tecnologia medida. Por isso os scripts registam o ambiente de cada execução.
 

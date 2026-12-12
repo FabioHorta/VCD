@@ -50,7 +50,8 @@ def scan_results(root):
         except OSError:
             continue
         rel = os.path.relpath(path, root)
-        if rel.startswith("consolidado" + os.sep):   # derivados das outras pastas: contariam duas vezes
+        # derivados das outras pastas (contariam duas vezes) e ensaios de validação, analisados à parte
+        if rel.startswith(("consolidado" + os.sep, "validacao" + os.sep)):
             continue
         off = OFFSETS.get(path, 0)
         if size < off:            # ficheiro recriado: reler do início, sem contar as medições duas vezes
