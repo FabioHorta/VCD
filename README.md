@@ -23,6 +23,15 @@ Valores em percentagem do nativo, medidos no mesmo portátil:
 
 <sub>Todos com 2 CPUs e 4 GB, testes iguais aos do projeto 1. O disco e a discussão estão no relatório.</sub>
 
+## Demonstração
+
+Um container no PC e outro no Azure (ambos com 2 CPUs e 4 GB) correm o mesmo teste ao mesmo tempo, e o painel do
+projeto desenha as medições dos dois em direto. Clicar na imagem para ver o vídeo (2 min, sem som).
+
+[![Vídeo: o mesmo teste no PC e no Azure](docs/demonstracao.jpg)](docs/demonstracao.mp4)
+
+<sub>Laranja: PC. Verde: Azure. É uma só repetição curta, para demonstração: os valores a considerar são os da tabela acima e os do relatório.</sub>
+
 ## Como repetir os testes
 
 | O que tem | O que pode correr | Onde está explicado |
@@ -142,7 +151,7 @@ dashboard/    painel web ao vivo: server.py (dados), control.py (botões),
 results/      medições usadas no relatório
 arquivo/      execuções descartadas e o motivo
 report/       relatório em LaTeX (modelo IEEE)
-docs/         documentação detalhada
+docs/         documentação detalhada e vídeo de demonstração
 ```
 
 ## Base do trabalho
