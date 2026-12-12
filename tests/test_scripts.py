@@ -1,6 +1,8 @@
 """Testes dos scripts e do painel, sem medições reais (o sysbench é substituído por um falso)."""
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -134,6 +136,37 @@ class Painel(unittest.TestCase):
     def test_a_propria_pagina_passa(self):
         origem = f"http://127.0.0.1:{self.porta}"
         self.assertNotEqual(self.codigo(**{"Content-Type": "application/json", "Origin": origem}), 403)
+
+
+class CampanhaD(unittest.TestCase):
+    """Salvaguarda de escritas de scripts/campanha_d.sh (o ensaio de interrupção escreve poucas dezenas de MiB)."""
+    SCRIPT = str(RAIZ / "scripts/campanha_d.sh")
+
+    def correr(self, comandos, **env):
+        return subprocess.run(["bash", "-c", f'source "{self.SCRIPT}"; {comandos}'], cwd=RAIZ,
+                              env={**os.environ, **env}, capture_output=True, text=True, timeout=60)
+
+    def test_plano_dentro_do_objetivo_de_escrita(self):
+        p = subprocess.run(["bash", self.SCRIPT], cwd=RAIZ, env={**os.environ, "PLANO": "1"},
+                           capture_output=True, text=True, timeout=120)
+        escrita = int(re.search(r"TOTAL planeado: escrita (\d+) GiB", p.stdout).group(1))
+        self.assertTrue(200 <= escrita <= 400, escrita)
+
+    def test_recusa_operacao_sem_orcamento(self):
+        p = self.correr('INICIO=$(setores); BASE_MIB=900; cabe 10 && echo sim || echo nao; '
+                        'cabe 200 && echo sim || echo nao', MAX_MIB="1100", MARGEM_MIB="100")
+        self.assertEqual(p.stdout.split(), ["sim", "nao"], p.stderr)
+
+    def test_interrompe_escrita_que_passa_o_orcamento(self):
+        if not shutil.which("fio"):
+            self.skipTest("sem fio")
+        with tempfile.TemporaryDirectory(dir=RAIZ / "results") as d:
+            p = self.correr(f'ESTADO={d}; INICIO=$(setores); vigiar -1 {d}/saida fio --name=t --filename={d}/f '
+                            '--size=400M --rw=write --bs=1M --direct=1 --rate=20m; echo NAO_PARADO',
+                            MAX_MIB="40", MARGEM_MIB="0")
+            self.assertIn("operação interrompida", p.stderr)
+            self.assertNotIn("NAO_PARADO", p.stdout)
+            self.assertLess(int((Path(d) / "escrito_MiB").read_text()), 400)
 
 
 if __name__ == "__main__":

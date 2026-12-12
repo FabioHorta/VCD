@@ -1,5 +1,7 @@
 # Testes a repetir
 
+
+A campanha recomendada, com escritas limitadas, está em [campanha-d.md](campanha-d.md).
 Nada disto foi executado na auditoria: as medições abaixo estão **em falta**. Por ordem de prioridade.
 
 ## Antes de qualquer repetição
