@@ -75,7 +75,7 @@ gráficos, abrir outro terminal com `python3 dashboard/server.py` e ir a <http:/
 Correm por qualquer ordem, um de cada vez; com `RAPIDO=1` à frente, qualquer um faz só um ensaio curto. Para os correr todos seguidos:
 
 ```bash
-RAPIDO=1 SKIP=geekbench scripts/run_all.sh    # tudo em versão curta, para ver funcionar (~45 min)
+RAPIDO=1 SKIP=geekbench scripts/run_all.sh    # tudo em versão curta, para ver funcionar (~1 h)
 scripts/run_all.sh                            # tudo a sério (~13 h)
 ```
 
