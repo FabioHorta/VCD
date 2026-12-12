@@ -1,0 +1,34 @@
+### LABEL=host date=2026-11-27T12:09:13+00:00 kernel=7.0.0-38-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728080
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 12:09:13
+RESULT,host,1,cpu,events_per_sec_t1,761.79,ev/s
+RESULT,host,1,cpu,events_per_sec_t22,12815.79,ev/s
+RESULT,host,1,mem,read_MiBps_t1,31773.76,MiB/s
+RESULT,host,1,mem,read_MiBps_t22,304653.39,MiB/s
+RESULT,host,1,mem,write_MiBps_t1,26177.01,MiB/s
+RESULT,host,1,mem,write_MiBps_t22,84186.95,MiB/s
+RESULT,host,1,mem,rnd4k_read_MiBps_t1,2660.01,MiB/s
+RESULT,host,1,fileio,seqread_MiBps,1008.5931253433228,MiB/s
+RESULT,host,1,fileio,seqread_iops,1008.593125,IOPS
+RESULT,host,1,fileio,seqread_lat_us,15810.14166064,us
+RESULT,host,1,fileio,seqwrite_MiBps,950.7394075393677,MiB/s
+RESULT,host,1,fileio,seqwrite_iops,950.739408,IOPS
+RESULT,host,1,fileio,seqwrite_lat_us,16733.785691067,us
+RESULT,host,1,fileio,randread_MiBps,219.4903917312622,MiB/s
+RESULT,host,1,fileio,randread_iops,56189.540523,IOPS
+RESULT,host,1,fileio,randread_lat_us,564.1219420770001,us
+RESULT,host,1,fileio,randwrite_MiBps,247.31986045837402,MiB/s
+RESULT,host,1,fileio,randwrite_iops,63313.884306,IOPS
+RESULT,host,1,fileio,randwrite_lat_us,497.535811109,us
+RESULT,host,1,net,tcp_Mbps,45108.44451697232,Mbit/s
+RESULT,host,1,net,tcp_retrans,0,count
+RESULT,host,1,net,tcp_rtt_us,36,us
+RESULT,host,1,net,tcp_rev_Mbps,46031.2912233778,Mbit/s
+RESULT,host,1,net,udp_jitter_ms,0.0011023300911439686,ms
+RESULT,host,1,net,udp_loss_pct,0.015714828250022919,%
+### stress: stress-ng não instalado, a saltar
+### rep 2/5 12:12:46
+RESULT,host,2,cpu,events_per_sec_t1,775.24,ev/s

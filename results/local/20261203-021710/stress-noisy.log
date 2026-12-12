@@ -1,0 +1,138 @@
+### LABEL=docker-limited-noisy date=2026-12-03T03:30:43+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 03:30:43
+RESULT,docker-limited-noisy,1,cpu,events_per_sec_t1,1035.63,ev/s
+RESULT,docker-limited-noisy,1,cpu,events_per_sec_t2,2422.08,ev/s
+RESULT,docker-limited-noisy,1,mem,read_MiBps_t1,48282.41,MiB/s
+RESULT,docker-limited-noisy,1,mem,read_MiBps_t2,87517.74,MiB/s
+RESULT,docker-limited-noisy,1,mem,write_MiBps_t1,18359.90,MiB/s
+RESULT,docker-limited-noisy,1,mem,write_MiBps_t2,20626.02,MiB/s
+RESULT,docker-limited-noisy,1,mem,rnd4k_read_MiBps_t1,2782.15,MiB/s
+RESULT,docker-limited-noisy,1,fileio,seqread_MiBps,982.0643482208252,MiB/s
+RESULT,docker-limited-noisy,1,fileio,seqread_iops,982.064349,IOPS
+RESULT,docker-limited-noisy,1,fileio,seqread_lat_us,16252.719900492999,us
+RESULT,docker-limited-noisy,1,fileio,seqwrite_MiBps,715.8546323776245,MiB/s
+RESULT,docker-limited-noisy,1,fileio,seqwrite_iops,715.854633,IOPS
+RESULT,docker-limited-noisy,1,fileio,seqwrite_lat_us,22262.078041283,us
+RESULT,docker-limited-noisy,1,fileio,randread_MiBps,69.55904579162598,MiB/s
+RESULT,docker-limited-noisy,1,fileio,randread_iops,17807.115731,IOPS
+RESULT,docker-limited-noisy,1,fileio,randread_lat_us,1778.973364192,us
+RESULT,docker-limited-noisy,1,fileio,randwrite_MiBps,40.23439407348633,MiB/s
+RESULT,docker-limited-noisy,1,fileio,randwrite_iops,10300.004994,IOPS
+RESULT,docker-limited-noisy,1,fileio,randwrite_lat_us,3096.114927763,us
+RESULT,docker-limited-noisy,1,net,tcp_Mbps,33584.935603605,Mbit/s
+RESULT,docker-limited-noisy,1,net,tcp_retrans,2235,count
+RESULT,docker-limited-noisy,1,net,tcp_rtt_us,55,us
+RESULT,docker-limited-noisy,1,net,tcp_rev_Mbps,32456.693483530005,Mbit/s
+RESULT,docker-limited-noisy,1,net,udp_jitter_ms,0.0195636725335951,ms
+RESULT,docker-limited-noisy,1,net,udp_loss_pct,7.4356969517951566,%
+### rep 2/5 03:34:22
+RESULT,docker-limited-noisy,2,cpu,events_per_sec_t1,1021.48,ev/s
+RESULT,docker-limited-noisy,2,cpu,events_per_sec_t2,2448.69,ev/s
+RESULT,docker-limited-noisy,2,mem,read_MiBps_t1,59176.21,MiB/s
+RESULT,docker-limited-noisy,2,mem,read_MiBps_t2,52150.62,MiB/s
+RESULT,docker-limited-noisy,2,mem,write_MiBps_t1,21004.09,MiB/s
+RESULT,docker-limited-noisy,2,mem,write_MiBps_t2,24031.25,MiB/s
+RESULT,docker-limited-noisy,2,mem,rnd4k_read_MiBps_t1,2157.26,MiB/s
+RESULT,docker-limited-noisy,2,fileio,seqread_MiBps,988.0101909637451,MiB/s
+RESULT,docker-limited-noisy,2,fileio,seqread_iops,988.010191,IOPS
+RESULT,docker-limited-noisy,2,fileio,seqread_lat_us,16155.126868989,us
+RESULT,docker-limited-noisy,2,fileio,seqwrite_MiBps,504.24193954467773,MiB/s
+RESULT,docker-limited-noisy,2,fileio,seqwrite_iops,504.241940,IOPS
+RESULT,docker-limited-noisy,2,fileio,seqwrite_lat_us,31649.491123416,us
+RESULT,docker-limited-noisy,2,fileio,randread_MiBps,116.90592956542969,MiB/s
+RESULT,docker-limited-noisy,2,fileio,randread_iops,29927.918020,IOPS
+RESULT,docker-limited-noisy,2,fileio,randread_lat_us,1062.016792573,us
+RESULT,docker-limited-noisy,2,fileio,randwrite_MiBps,45.047356605529785,MiB/s
+RESULT,docker-limited-noisy,2,fileio,randwrite_iops,11532.123394,IOPS
+RESULT,docker-limited-noisy,2,fileio,randwrite_lat_us,2760.586826467,us
+RESULT,docker-limited-noisy,2,net,tcp_Mbps,35316.38979497082,Mbit/s
+RESULT,docker-limited-noisy,2,net,tcp_retrans,2867,count
+RESULT,docker-limited-noisy,2,net,tcp_rtt_us,51,us
+RESULT,docker-limited-noisy,2,net,tcp_rev_Mbps,36556.592597822,Mbit/s
+RESULT,docker-limited-noisy,2,net,udp_jitter_ms,0.001534698842888404,ms
+RESULT,docker-limited-noisy,2,net,udp_loss_pct,6.6233654154134154,%
+### rep 3/5 03:38:01
+RESULT,docker-limited-noisy,3,cpu,events_per_sec_t1,1267.63,ev/s
+RESULT,docker-limited-noisy,3,cpu,events_per_sec_t2,2317.18,ev/s
+RESULT,docker-limited-noisy,3,mem,read_MiBps_t1,35657.77,MiB/s
+RESULT,docker-limited-noisy,3,mem,read_MiBps_t2,80205.87,MiB/s
+RESULT,docker-limited-noisy,3,mem,write_MiBps_t1,24253.10,MiB/s
+RESULT,docker-limited-noisy,3,mem,write_MiBps_t2,21945.26,MiB/s
+RESULT,docker-limited-noisy,3,mem,rnd4k_read_MiBps_t1,3023.09,MiB/s
+RESULT,docker-limited-noisy,3,fileio,seqread_MiBps,981.8636016845703,MiB/s
+RESULT,docker-limited-noisy,3,fileio,seqread_iops,981.863602,IOPS
+RESULT,docker-limited-noisy,3,fileio,seqread_lat_us,16258.399534143999,us
+RESULT,docker-limited-noisy,3,fileio,seqwrite_MiBps,677.2550191879272,MiB/s
+RESULT,docker-limited-noisy,3,fileio,seqwrite_iops,677.255019,IOPS
+RESULT,docker-limited-noisy,3,fileio,seqwrite_lat_us,23550.064657522,us
+RESULT,docker-limited-noisy,3,fileio,randread_MiBps,116.96410655975342,MiB/s
+RESULT,docker-limited-noisy,3,fileio,randread_iops,29942.811438,IOPS
+RESULT,docker-limited-noisy,3,fileio,randread_lat_us,1060.1203404639998,us
+RESULT,docker-limited-noisy,3,fileio,randwrite_MiBps,33.68798828125,MiB/s
+RESULT,docker-limited-noisy,3,fileio,randwrite_iops,8624.125175,IOPS
+RESULT,docker-limited-noisy,3,fileio,randwrite_lat_us,3700.983343195,us
+RESULT,docker-limited-noisy,3,net,tcp_Mbps,40829.69781320417,Mbit/s
+RESULT,docker-limited-noisy,3,net,tcp_retrans,0,count
+RESULT,docker-limited-noisy,3,net,tcp_rtt_us,22,us
+RESULT,docker-limited-noisy,3,net,tcp_rev_Mbps,36414.52703128773,Mbit/s
+RESULT,docker-limited-noisy,3,net,udp_jitter_ms,0.0017257422472718421,ms
+RESULT,docker-limited-noisy,3,net,udp_loss_pct,6.5205908518051743,%
+### rep 4/5 03:41:39
+RESULT,docker-limited-noisy,4,cpu,events_per_sec_t1,1356.54,ev/s
+RESULT,docker-limited-noisy,4,cpu,events_per_sec_t2,2038.79,ev/s
+RESULT,docker-limited-noisy,4,mem,read_MiBps_t1,55506.69,MiB/s
+RESULT,docker-limited-noisy,4,mem,read_MiBps_t2,89874.40,MiB/s
+RESULT,docker-limited-noisy,4,mem,write_MiBps_t1,22731.26,MiB/s
+RESULT,docker-limited-noisy,4,mem,write_MiBps_t2,40714.54,MiB/s
+RESULT,docker-limited-noisy,4,mem,rnd4k_read_MiBps_t1,2700.42,MiB/s
+RESULT,docker-limited-noisy,4,fileio,seqread_MiBps,985.262526512146,MiB/s
+RESULT,docker-limited-noisy,4,fileio,seqread_iops,985.262527,IOPS
+RESULT,docker-limited-noisy,4,fileio,seqread_lat_us,16204.220840533,us
+RESULT,docker-limited-noisy,4,fileio,seqwrite_MiBps,660.8070306777954,MiB/s
+RESULT,docker-limited-noisy,4,fileio,seqwrite_iops,660.807032,IOPS
+RESULT,docker-limited-noisy,4,fileio,seqwrite_lat_us,24136.864397446,us
+RESULT,docker-limited-noisy,4,fileio,randread_MiBps,89.16507244110107,MiB/s
+RESULT,docker-limited-noisy,4,fileio,randread_iops,22826.258687,IOPS
+RESULT,docker-limited-noisy,4,fileio,randread_lat_us,1389.725842558,us
+RESULT,docker-limited-noisy,4,fileio,randwrite_MiBps,36.218750953674316,MiB/s
+RESULT,docker-limited-noisy,4,fileio,randwrite_iops,9272.000400,IOPS
+RESULT,docker-limited-noisy,4,fileio,randwrite_lat_us,3438.064286895,us
+RESULT,docker-limited-noisy,4,net,tcp_Mbps,36643.47111012032,Mbit/s
+RESULT,docker-limited-noisy,4,net,tcp_retrans,2838,count
+RESULT,docker-limited-noisy,4,net,tcp_rtt_us,37,us
+RESULT,docker-limited-noisy,4,net,tcp_rev_Mbps,33466.030906445914,Mbit/s
+RESULT,docker-limited-noisy,4,net,udp_jitter_ms,0.000912310836335959,ms
+RESULT,docker-limited-noisy,4,net,udp_loss_pct,8.67230630584714,%
+### rep 5/5 03:45:16
+RESULT,docker-limited-noisy,5,cpu,events_per_sec_t1,755.16,ev/s
+RESULT,docker-limited-noisy,5,cpu,events_per_sec_t2,2278.53,ev/s
+RESULT,docker-limited-noisy,5,mem,read_MiBps_t1,28206.61,MiB/s
+RESULT,docker-limited-noisy,5,mem,read_MiBps_t2,95837.73,MiB/s
+RESULT,docker-limited-noisy,5,mem,write_MiBps_t1,22643.62,MiB/s
+RESULT,docker-limited-noisy,5,mem,write_MiBps_t2,40519.50,MiB/s
+RESULT,docker-limited-noisy,5,mem,rnd4k_read_MiBps_t1,2506.93,MiB/s
+RESULT,docker-limited-noisy,5,fileio,seqread_MiBps,988.3087682723999,MiB/s
+RESULT,docker-limited-noisy,5,fileio,seqread_iops,988.308768,IOPS
+RESULT,docker-limited-noisy,5,fileio,seqread_lat_us,16153.546970527,us
+RESULT,docker-limited-noisy,5,fileio,seqwrite_MiBps,626.8298768997192,MiB/s
+RESULT,docker-limited-noisy,5,fileio,seqwrite_iops,626.829878,IOPS
+RESULT,docker-limited-noisy,5,fileio,seqwrite_lat_us,25446.57615216,us
+RESULT,docker-limited-noisy,5,fileio,randread_MiBps,110.42338466644287,MiB/s
+RESULT,docker-limited-noisy,5,fileio,randread_iops,28268.386581,IOPS
+RESULT,docker-limited-noisy,5,fileio,randread_lat_us,1121.275461346,us
+RESULT,docker-limited-noisy,5,fileio,randwrite_MiBps,38.40638256072998,MiB/s
+RESULT,docker-limited-noisy,5,fileio,randwrite_iops,9832.033983,IOPS
+RESULT,docker-limited-noisy,5,fileio,randwrite_lat_us,3240.010288296,us
+RESULT,docker-limited-noisy,5,net,tcp_Mbps,39343.56425862018,Mbit/s
+RESULT,docker-limited-noisy,5,net,tcp_retrans,46,count
+RESULT,docker-limited-noisy,5,net,tcp_rtt_us,54,us
+RESULT,docker-limited-noisy,5,net,tcp_rev_Mbps,39417.9153513076,Mbit/s
+RESULT,docker-limited-noisy,5,net,udp_jitter_ms,0.00086393732498141532,ms
+RESULT,docker-limited-noisy,5,net,udp_loss_pct,9.27339227434502,%
+### done 2026-12-03T03:48:53+00:00

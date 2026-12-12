@@ -1,0 +1,8 @@
+label,test,metric,unit,n,mean,stdev,cv_pct,min,max
+p1-azure-2cpu-4g,projeto1,cpu_t1_evps,ev/s,5,1146.874,22.410,1.95,1114.050,1164.670
+p1-azure-2cpu-4g,projeto1,cpu_t2_evps,ev/s,5,1156.036,23.193,2.01,1142.630,1197.320
+p1-azure-2cpu-4g,projeto1,disk_read_MiBps,MiB/s,5,541.723,266.026,49.11,126.565,778.720
+p1-azure-2cpu-4g,projeto1,disk_read_lat_ms,ms,5,2.871,2.830,98.57,1.283,7.899
+p1-azure-2cpu-4g,projeto1,disk_write_MiBps,MiB/s,5,68.004,1.272,1.87,66.301,69.666
+p1-azure-2cpu-4g,projeto1,disk_write_lat_ms,ms,5,14.706,0.275,1.87,14.351,15.079
+p1-azure-2cpu-4g,projeto1,mem_MiBps,MiB/s,5,7645.422,89.841,1.18,7549.490,7785.720

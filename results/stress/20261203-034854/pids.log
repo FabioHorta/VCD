@@ -1,0 +1,13 @@
+RESULT,pids-none,1,pids,fork_bogops,37783.4,bogo-ops/s
+RESULT,pids-none,1,pids,limit_hits,0,count
+RESULT,pids-none,2,pids,fork_bogops,37201.2,bogo-ops/s
+RESULT,pids-none,2,pids,limit_hits,0,count
+RESULT,pids-none,3,pids,fork_bogops,35048.2,bogo-ops/s
+RESULT,pids-none,3,pids,limit_hits,0,count
+RESULT,pids-64,1,pids,fork_bogops,7243.58,bogo-ops/s
+RESULT,pids-64,1,pids,limit_hits,659785,count
+RESULT,pids-64,2,pids,fork_bogops,6481.35,bogo-ops/s
+RESULT,pids-64,2,pids,limit_hits,675940,count
+RESULT,pids-64,3,pids,fork_bogops,6372.33,bogo-ops/s
+RESULT,pids-64,3,pids,limit_hits,696774,count
+### done pids

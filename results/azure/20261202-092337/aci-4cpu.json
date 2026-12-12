@@ -1,0 +1,129 @@
+{
+  "confidentialComputeProperties": null,
+  "containerGroupProfile": null,
+  "containers": [
+    {
+      "command": null,
+      "configMap": {
+        "keyValuePairs": {}
+      },
+      "environmentVariables": [
+        {
+          "name": "LABEL",
+          "secureValue": null,
+          "value": "aci-4cpu"
+        },
+        {
+          "name": "TESTS",
+          "secureValue": null,
+          "value": "cpu,mem,ram,fileio,net,inet,stress"
+        },
+        {
+          "name": "REPS",
+          "secureValue": null,
+          "value": "3"
+        },
+        {
+          "name": "DURATION",
+          "secureValue": null,
+          "value": "20"
+        },
+        {
+          "name": "THREADS",
+          "secureValue": null,
+          "value": "4"
+        },
+        {
+          "name": "IPERF_SERVER",
+          "secureValue": null,
+          "value": "<ip-azure>"
+        },
+        {
+          "name": "FIO_SIZE",
+          "secureValue": null,
+          "value": "1G"
+        }
+      ],
+      "image": "docker.io/fabiohorta10/vcd-bench:1.1",
+      "instanceView": {
+        "currentState": {
+          "detailStatus": "Completed",
+          "exitCode": 0,
+          "finishTime": "2026-12-02T09:47:37.592000+00:00",
+          "startTime": "2026-12-02T09:25:13.930000+00:00",
+          "state": "Terminated"
+        },
+        "events": [
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-02T09:24:51+00:00",
+            "lastTimestamp": "2026-12-02T09:24:51+00:00",
+            "message": "pulling image \"docker.io/fabiohorta10/vcd-bench@sha256:0e99633b4ed20b1a180d8a21caf0b9554164bf83aef3fcc91a9db15764d94fd5\"",
+            "name": "Pulling",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-02T09:25:03+00:00",
+            "lastTimestamp": "2026-12-02T09:25:03+00:00",
+            "message": "Successfully pulled image \"docker.io/fabiohorta10/vcd-bench@sha256:0e99633b4ed20b1a180d8a21caf0b9554164bf83aef3fcc91a9db15764d94fd5\"",
+            "name": "Pulled",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-02T09:25:13+00:00",
+            "lastTimestamp": "2026-12-02T09:25:13+00:00",
+            "message": "Started container",
+            "name": "Started",
+            "type": "Normal"
+          }
+        ],
+        "previousState": null,
+        "restartCount": 0
+      },
+      "livenessProbe": null,
+      "name": "aci-4cpu",
+      "ports": [],
+      "readinessProbe": null,
+      "resources": {
+        "limits": null,
+        "requests": {
+          "cpu": 4.0,
+          "gpu": null,
+          "memoryInGb": 8.0
+        }
+      },
+      "securityContext": null,
+      "volumeMounts": null
+    }
+  ],
+  "diagnostics": null,
+  "dnsConfig": null,
+  "encryptionProperties": null,
+  "extensions": null,
+  "id": "/subscriptions/<removida>/resourceGroups/vcd-rg/providers/Microsoft.ContainerInstance/containerGroups/aci-4cpu",
+  "identity": null,
+  "imageRegistryCredentials": null,
+  "initContainers": [],
+  "instanceView": {
+    "events": [],
+    "state": "Succeeded"
+  },
+  "ipAddress": null,
+  "isCreatedFromStandbyPool": false,
+  "location": "spaincentral",
+  "name": "aci-4cpu",
+  "osType": "Linux",
+  "priority": null,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "vcd-rg",
+  "restartPolicy": "Never",
+  "sku": "Standard",
+  "standbyPoolProfile": null,
+  "subnetIds": null,
+  "tags": {},
+  "type": "Microsoft.ContainerInstance/containerGroups",
+  "volumes": null,
+  "zones": null
+}

@@ -1,0 +1,243 @@
+### LABEL=docker-volume date=2026-12-03T00:10:57+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728076
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 00:10:57
+RESULT,docker-volume,1,cpu,events_per_sec_t1,1484.52,ev/s
+RESULT,docker-volume,1,cpu,events_per_sec_t22,19585.38,ev/s
+RESULT,docker-volume,1,mem,read_MiBps_t1,59057.25,MiB/s
+RESULT,docker-volume,1,mem,read_MiBps_t22,579174.70,MiB/s
+RESULT,docker-volume,1,mem,write_MiBps_t1,50708.93,MiB/s
+RESULT,docker-volume,1,mem,write_MiBps_t22,138023.08,MiB/s
+RESULT,docker-volume,1,mem,rnd4k_read_MiBps_t1,5032.13,MiB/s
+RESULT,docker-volume,1,ram,stream_read_MBps_t1,19797.6,MB/s
+RESULT,docker-volume,1,ram,stream_write_MBps_t1,13198.4,MB/s
+RESULT,docker-volume,1,ram,stream_read_MBps_t22,64886.7,MB/s
+RESULT,docker-volume,1,ram,stream_write_MBps_t22,43257.8,MB/s
+RESULT,docker-volume,1,ram,verify_failed,0,count
+RESULT,docker-volume,1,fileio,seqread_MiBps,41.934691429138184,MiB/s
+RESULT,docker-volume,1,fileio,seqread_iops,41.934692,IOPS
+RESULT,docker-volume,1,fileio,seqread_lat_us,380989.741345433,us
+RESULT,docker-volume,1,fileio,seqwrite_MiBps,41.22479438781738,MiB/s
+RESULT,docker-volume,1,fileio,seqwrite_iops,41.224795,IOPS
+RESULT,docker-volume,1,fileio,seqwrite_lat_us,385323.668012078,us
+RESULT,docker-volume,1,fileio,randread_MiBps,27.764933586120605,MiB/s
+RESULT,docker-volume,1,fileio,randread_iops,7107.823044,IOPS
+RESULT,docker-volume,1,fileio,randread_lat_us,4498.641786233001,us
+RESULT,docker-volume,1,fileio,randwrite_MiBps,26.333065032958984,MiB/s
+RESULT,docker-volume,1,fileio,randwrite_iops,6741.264684,IOPS
+RESULT,docker-volume,1,fileio,randwrite_lat_us,4742.871525386,us
+RESULT,docker-volume,1,net,tcp_Mbps,81603.29522170973,Mbit/s
+RESULT,docker-volume,1,net,tcp_retrans,0,count
+RESULT,docker-volume,1,net,tcp_rtt_us,15,us
+RESULT,docker-volume,1,net,tcp_rev_Mbps,80540.87867544068,Mbit/s
+RESULT,docker-volume,1,net,udp_jitter_ms,0.000778178759714027,ms
+RESULT,docker-volume,1,net,udp_loss_pct,0,%
+RESULT,docker-volume,1,inet,download_Mbps,214.712,Mbit/s
+RESULT,docker-volume,1,inet,upload_Mbps,109.993,Mbit/s
+RESULT,docker-volume,1,inet,tcp_latency_ms,9.198,ms
+RESULT,docker-volume,1,inet,dns_ms,1.142,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-volume,1,stress,cpu_bogops,27965.867646,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-volume,1,stress,vm_bogops,67197.513139,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-volume,1,stress,hdd_bogops,1316.160401,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-volume,1,stress,switch_bogops,6681554.164590,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-volume,1,stress,sock_bogops,4682.803426,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-volume,1,stress,fork_bogops,35427.898296,bogo-ops/s
+### rep 2/5 00:18:05
+RESULT,docker-volume,2,cpu,events_per_sec_t1,1484.66,ev/s
+RESULT,docker-volume,2,cpu,events_per_sec_t22,19570.00,ev/s
+RESULT,docker-volume,2,mem,read_MiBps_t1,57709.38,MiB/s
+RESULT,docker-volume,2,mem,read_MiBps_t22,513791.92,MiB/s
+RESULT,docker-volume,2,mem,write_MiBps_t1,44525.76,MiB/s
+RESULT,docker-volume,2,mem,write_MiBps_t22,125798.73,MiB/s
+RESULT,docker-volume,2,mem,rnd4k_read_MiBps_t1,4965.02,MiB/s
+RESULT,docker-volume,2,ram,stream_read_MBps_t1,19877.9,MB/s
+RESULT,docker-volume,2,ram,stream_write_MBps_t1,13252,MB/s
+RESULT,docker-volume,2,ram,stream_read_MBps_t22,66904.2,MB/s
+RESULT,docker-volume,2,ram,stream_write_MBps_t22,44602.8,MB/s
+RESULT,docker-volume,2,ram,verify_failed,0,count
+RESULT,docker-volume,2,fileio,seqread_MiBps,41.99410533905029,MiB/s
+RESULT,docker-volume,2,fileio,seqread_iops,41.994106,IOPS
+RESULT,docker-volume,2,fileio,seqread_lat_us,380482.16935789504,us
+RESULT,docker-volume,2,fileio,seqwrite_MiBps,41.23306465148926,MiB/s
+RESULT,docker-volume,2,fileio,seqwrite_iops,41.233065,IOPS
+RESULT,docker-volume,2,fileio,seqwrite_lat_us,385742.839966666,us
+RESULT,docker-volume,2,fileio,randread_MiBps,27.769619941711426,MiB/s
+RESULT,docker-volume,2,fileio,randread_iops,7109.022744,IOPS
+RESULT,docker-volume,2,fileio,randread_lat_us,4497.803483842001,us
+RESULT,docker-volume,2,fileio,randwrite_MiBps,26.3410701751709,MiB/s
+RESULT,docker-volume,2,fileio,randwrite_iops,6743.314171,IOPS
+RESULT,docker-volume,2,fileio,randwrite_lat_us,4741.505492491,us
+RESULT,docker-volume,2,net,tcp_Mbps,77848.7166120163,Mbit/s
+RESULT,docker-volume,2,net,tcp_retrans,0,count
+RESULT,docker-volume,2,net,tcp_rtt_us,15,us
+RESULT,docker-volume,2,net,tcp_rev_Mbps,75646.25592446633,Mbit/s
+RESULT,docker-volume,2,net,udp_jitter_ms,0.0011810415717840208,ms
+RESULT,docker-volume,2,net,udp_loss_pct,0.00660256005578584,%
+RESULT,docker-volume,2,inet,download_Mbps,211.468,Mbit/s
+RESULT,docker-volume,2,inet,upload_Mbps,110.155,Mbit/s
+RESULT,docker-volume,2,inet,tcp_latency_ms,9.177,ms
+RESULT,docker-volume,2,inet,dns_ms,1.175,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-volume,2,stress,cpu_bogops,28574.066204,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-volume,2,stress,vm_bogops,78291.547733,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-volume,2,stress,hdd_bogops,1328.950299,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-volume,2,stress,switch_bogops,6930458.815882,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-volume,2,stress,sock_bogops,4832.495787,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-volume,2,stress,fork_bogops,36307.086259,bogo-ops/s
+### rep 3/5 00:25:10
+RESULT,docker-volume,3,cpu,events_per_sec_t1,1456.76,ev/s
+RESULT,docker-volume,3,cpu,events_per_sec_t22,19604.21,ev/s
+RESULT,docker-volume,3,mem,read_MiBps_t1,57782.09,MiB/s
+RESULT,docker-volume,3,mem,read_MiBps_t22,596292.72,MiB/s
+RESULT,docker-volume,3,mem,write_MiBps_t1,43867.68,MiB/s
+RESULT,docker-volume,3,mem,write_MiBps_t22,145051.13,MiB/s
+RESULT,docker-volume,3,mem,rnd4k_read_MiBps_t1,4610.97,MiB/s
+RESULT,docker-volume,3,ram,stream_read_MBps_t1,19859.8,MB/s
+RESULT,docker-volume,3,ram,stream_write_MBps_t1,13239.9,MB/s
+RESULT,docker-volume,3,ram,stream_read_MBps_t22,64152.7,MB/s
+RESULT,docker-volume,3,ram,stream_write_MBps_t22,42768.5,MB/s
+RESULT,docker-volume,3,ram,verify_failed,0,count
+RESULT,docker-volume,3,fileio,seqread_MiBps,41.96319007873535,MiB/s
+RESULT,docker-volume,3,fileio,seqread_iops,41.963190,IOPS
+RESULT,docker-volume,3,fileio,seqread_lat_us,380754.078442105,us
+RESULT,docker-volume,3,fileio,seqwrite_MiBps,40.866689682006836,MiB/s
+RESULT,docker-volume,3,fileio,seqwrite_iops,40.866690,IOPS
+RESULT,docker-volume,3,fileio,seqwrite_lat_us,389606.87059299496,us
+RESULT,docker-volume,3,fileio,randread_MiBps,27.7711820602417,MiB/s
+RESULT,docker-volume,3,fileio,randread_iops,7109.422644,IOPS
+RESULT,docker-volume,3,fileio,randread_lat_us,4497.420841861999,us
+RESULT,docker-volume,3,fileio,randwrite_MiBps,26.360206604003906,MiB/s
+RESULT,docker-volume,3,fileio,randwrite_iops,6748.212947,IOPS
+RESULT,docker-volume,3,fileio,randwrite_lat_us,4737.880658247,us
+RESULT,docker-volume,3,net,tcp_Mbps,78460.84922305016,Mbit/s
+RESULT,docker-volume,3,net,tcp_retrans,22,count
+RESULT,docker-volume,3,net,tcp_rtt_us,15,us
+RESULT,docker-volume,3,net,tcp_rev_Mbps,79736.63368883026,Mbit/s
+RESULT,docker-volume,3,net,udp_jitter_ms,0.0010259960807945659,ms
+RESULT,docker-volume,3,net,udp_loss_pct,0,%
+RESULT,docker-volume,3,inet,download_Mbps,207.733,Mbit/s
+RESULT,docker-volume,3,inet,upload_Mbps,110.051,Mbit/s
+RESULT,docker-volume,3,inet,tcp_latency_ms,9.751,ms
+RESULT,docker-volume,3,inet,dns_ms,1.203,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-volume,3,stress,cpu_bogops,28779.082064,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-volume,3,stress,vm_bogops,117740.250793,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-volume,3,stress,hdd_bogops,1320.299809,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-volume,3,stress,switch_bogops,6888322.464989,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-volume,3,stress,sock_bogops,4704.841950,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-volume,3,stress,fork_bogops,35826.347113,bogo-ops/s
+### rep 4/5 00:32:21
+RESULT,docker-volume,4,cpu,events_per_sec_t1,1468.00,ev/s
+RESULT,docker-volume,4,cpu,events_per_sec_t22,19586.24,ev/s
+RESULT,docker-volume,4,mem,read_MiBps_t1,58131.64,MiB/s
+RESULT,docker-volume,4,mem,read_MiBps_t22,557585.62,MiB/s
+RESULT,docker-volume,4,mem,write_MiBps_t1,50817.38,MiB/s
+RESULT,docker-volume,4,mem,write_MiBps_t22,139447.33,MiB/s
+RESULT,docker-volume,4,mem,rnd4k_read_MiBps_t1,5029.15,MiB/s
+RESULT,docker-volume,4,ram,stream_read_MBps_t1,19961.7,MB/s
+RESULT,docker-volume,4,ram,stream_write_MBps_t1,13307.8,MB/s
+RESULT,docker-volume,4,ram,stream_read_MBps_t22,65766.1,MB/s
+RESULT,docker-volume,4,ram,stream_write_MBps_t22,43844.1,MB/s
+RESULT,docker-volume,4,ram,verify_failed,0,count
+RESULT,docker-volume,4,fileio,seqread_MiBps,41.89175891876221,MiB/s
+RESULT,docker-volume,4,fileio,seqread_iops,41.891759,IOPS
+RESULT,docker-volume,4,fileio,seqread_lat_us,381401.30189214495,us
+RESULT,docker-volume,4,fileio,seqwrite_MiBps,41.2534704208374,MiB/s
+RESULT,docker-volume,4,fileio,seqwrite_iops,41.253471,IOPS
+RESULT,docker-volume,4,fileio,seqwrite_lat_us,385937.312520432,us
+RESULT,docker-volume,4,fileio,randread_MiBps,27.76883888244629,MiB/s
+RESULT,docker-volume,4,fileio,randread_iops,7108.822794,IOPS
+RESULT,docker-volume,4,fileio,randread_lat_us,4497.787240824,us
+RESULT,docker-volume,4,fileio,randwrite_MiBps,26.130380630493164,MiB/s
+RESULT,docker-volume,4,fileio,randwrite_iops,6689.377656,IOPS
+RESULT,docker-volume,4,fileio,randwrite_lat_us,4779.559358912001,us
+RESULT,docker-volume,4,net,tcp_Mbps,78262.6835862251,Mbit/s
+RESULT,docker-volume,4,net,tcp_retrans,0,count
+RESULT,docker-volume,4,net,tcp_rtt_us,15,us
+RESULT,docker-volume,4,net,tcp_rev_Mbps,78405.0557868686,Mbit/s
+RESULT,docker-volume,4,net,udp_jitter_ms,0.0019141747306120327,ms
+RESULT,docker-volume,4,net,udp_loss_pct,0,%
+RESULT,docker-volume,4,inet,download_Mbps,228.65,Mbit/s
+RESULT,docker-volume,4,inet,upload_Mbps,110.369,Mbit/s
+RESULT,docker-volume,4,inet,tcp_latency_ms,9.148,ms
+RESULT,docker-volume,4,inet,dns_ms,1.263,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-volume,4,stress,cpu_bogops,28801.119031,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-volume,4,stress,vm_bogops,145865.694915,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-volume,4,stress,hdd_bogops,1331.173783,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-volume,4,stress,switch_bogops,5574491.698638,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-volume,4,stress,sock_bogops,4794.537290,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-volume,4,stress,fork_bogops,35732.266370,bogo-ops/s
+### rep 5/5 00:39:25
+RESULT,docker-volume,5,cpu,events_per_sec_t1,1472.05,ev/s
+RESULT,docker-volume,5,cpu,events_per_sec_t22,19583.97,ev/s
+RESULT,docker-volume,5,mem,read_MiBps_t1,61966.74,MiB/s
+RESULT,docker-volume,5,mem,read_MiBps_t22,536399.31,MiB/s
+RESULT,docker-volume,5,mem,write_MiBps_t1,51095.67,MiB/s
+RESULT,docker-volume,5,mem,write_MiBps_t22,144943.71,MiB/s
+RESULT,docker-volume,5,mem,rnd4k_read_MiBps_t1,5028.80,MiB/s
+RESULT,docker-volume,5,ram,stream_read_MBps_t1,19934.6,MB/s
+RESULT,docker-volume,5,ram,stream_write_MBps_t1,13289.7,MB/s
+RESULT,docker-volume,5,ram,stream_read_MBps_t22,65074.5,MB/s
+RESULT,docker-volume,5,ram,stream_write_MBps_t22,43383,MB/s
+RESULT,docker-volume,5,ram,verify_failed,0,count
+RESULT,docker-volume,5,fileio,seqread_MiBps,41.981733322143555,MiB/s
+RESULT,docker-volume,5,fileio,seqread_iops,41.981734,IOPS
+RESULT,docker-volume,5,fileio,seqread_lat_us,380587.208853801,us
+RESULT,docker-volume,5,fileio,seqwrite_MiBps,41.22901725769043,MiB/s
+RESULT,docker-volume,5,fileio,seqwrite_iops,41.229017,IOPS
+RESULT,docker-volume,5,fileio,seqwrite_lat_us,385788.292134524,us
+RESULT,docker-volume,5,fileio,randread_MiBps,27.764933586120605,MiB/s
+RESULT,docker-volume,5,fileio,randread_iops,7107.823044,IOPS
+RESULT,docker-volume,5,fileio,randread_lat_us,4498.525464759,us
+RESULT,docker-volume,5,fileio,randwrite_MiBps,26.244609832763672,MiB/s
+RESULT,docker-volume,5,fileio,randwrite_iops,6718.620345,IOPS
+RESULT,docker-volume,5,fileio,randwrite_lat_us,4758.803848407,us
+RESULT,docker-volume,5,net,tcp_Mbps,81038.96239283483,Mbit/s
+RESULT,docker-volume,5,net,tcp_retrans,0,count
+RESULT,docker-volume,5,net,tcp_rtt_us,16,us
+RESULT,docker-volume,5,net,tcp_rev_Mbps,81742.85821657159,Mbit/s
+RESULT,docker-volume,5,net,udp_jitter_ms,0.0013354612211261432,ms
+RESULT,docker-volume,5,net,udp_loss_pct,0.021950756171695455,%
+RESULT,docker-volume,5,inet,download_Mbps,169.565,Mbit/s
+RESULT,docker-volume,5,inet,upload_Mbps,110.01,Mbit/s
+RESULT,docker-volume,5,inet,tcp_latency_ms,9.297,ms
+RESULT,docker-volume,5,inet,dns_ms,1.261,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-volume,5,stress,cpu_bogops,28714.406162,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-volume,5,stress,vm_bogops,131580.131481,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-volume,5,stress,hdd_bogops,1320.283720,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-volume,5,stress,switch_bogops,6383038.349810,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-volume,5,stress,sock_bogops,4734.542877,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-volume,5,stress,fork_bogops,36630.480391,bogo-ops/s
+### done 2026-12-03T00:46:30+00:00

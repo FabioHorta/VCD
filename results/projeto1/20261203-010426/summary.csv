@@ -1,0 +1,9 @@
+label,test,metric,unit,n,mean,stdev,cv_pct,min,max
+p1-agora-nativo,projeto1,disk_read_MiBps,MiB/s,5,688.748,0.953,0.14,687.677,689.839
+p1-agora-nativo,projeto1,disk_read_lat_ms,ms,5,1.451,0.002,0.14,1.449,1.453
+p1-agora-nativo,projeto1,disk_write_MiBps,MiB/s,5,757.101,2.090,0.28,754.171,759.187
+p1-agora-nativo,projeto1,disk_write_lat_ms,ms,5,1.320,0.004,0.27,1.316,1.325
+p1-docker-2cpu-4g,projeto1,disk_read_MiBps,MiB/s,5,689.256,0.855,0.12,688.755,690.772
+p1-docker-2cpu-4g,projeto1,disk_read_lat_ms,ms,5,1.450,0.002,0.14,1.447,1.451
+p1-docker-2cpu-4g,projeto1,disk_write_MiBps,MiB/s,5,769.185,6.043,0.79,761.804,777.354
+p1-docker-2cpu-4g,projeto1,disk_write_lat_ms,ms,5,1.299,0.010,0.79,1.286,1.312

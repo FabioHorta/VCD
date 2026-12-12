@@ -1,0 +1,130 @@
+### LABEL=aci-2cpu date=2026-12-02T01:42:28+00:00 kernel=6.1.158.2-microsoft-standard
+### cpu=AMD EPYC 7763 64-Core Processor nproc=2
+### mem_total_kb=4031584
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 01:42:28
+RESULT,aci-2cpu,1,cpu,events_per_sec_t1,1314.35,ev/s
+RESULT,aci-2cpu,1,cpu,events_per_sec_t2,1374.97,ev/s
+RESULT,aci-2cpu,1,mem,read_MiBps_t1,46597.94,MiB/s
+RESULT,aci-2cpu,1,mem,read_MiBps_t2,46658.02,MiB/s
+RESULT,aci-2cpu,1,mem,write_MiBps_t1,27305.12,MiB/s
+RESULT,aci-2cpu,1,mem,write_MiBps_t2,25298.78,MiB/s
+RESULT,aci-2cpu,1,mem,rnd4k_read_MiBps_t1,3445.03,MiB/s
+RESULT,aci-2cpu,1,ram,stream_read_MBps_t1,15013.7,MB/s
+RESULT,aci-2cpu,1,ram,stream_write_MBps_t1,10009.1,MB/s
+RESULT,aci-2cpu,1,ram,stream_read_MBps_t2,21666.5,MB/s
+RESULT,aci-2cpu,1,ram,stream_write_MBps_t2,14444.4,MB/s
+RESULT,aci-2cpu,1,ram,verify_failed,0,count
+RESULT,aci-2cpu,1,fileio,seqread_MiBps,733.3599634170532,MiB/s
+RESULT,aci-2cpu,1,fileio,seqread_iops,733.359964,IOPS
+RESULT,aci-2cpu,1,fileio,seqread_lat_us,21788.37749874,us
+RESULT,aci-2cpu,1,fileio,seqwrite_MiBps,94.55573177337646,MiB/s
+RESULT,aci-2cpu,1,fileio,seqwrite_iops,94.555732,IOPS
+RESULT,aci-2cpu,1,fileio,seqwrite_lat_us,169061.578388569,us
+RESULT,aci-2cpu,1,fileio,randread_MiBps,139.73891067504883,MiB/s
+RESULT,aci-2cpu,1,fileio,randread_iops,35773.161342,IOPS
+RESULT,aci-2cpu,1,fileio,randread_lat_us,884.4257016290001,us
+RESULT,aci-2cpu,1,fileio,randwrite_MiBps,2.142024040222168,MiB/s
+RESULT,aci-2cpu,1,fileio,randwrite_iops,548.358209,IOPS
+RESULT,aci-2cpu,1,fileio,randwrite_lat_us,58334.465633642,us
+RESULT,aci-2cpu,1,inet,download_Mbps,2419.07,Mbit/s
+RESULT,aci-2cpu,1,inet,upload_Mbps,450.189,Mbit/s
+RESULT,aci-2cpu,1,inet,tcp_latency_ms,1.894,ms
+RESULT,aci-2cpu,1,inet,dns_ms,3.834,ms
+### stress cpu (--cpu 2 --cpu-method matrixprod)
+RESULT,aci-2cpu,1,stress,cpu_bogops,948.712024,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,aci-2cpu,1,stress,vm_bogops,129405.160894,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,aci-2cpu,1,stress,hdd_bogops,2554.818016,bogo-ops/s
+### stress switch (--switch 2)
+RESULT,aci-2cpu,1,stress,switch_bogops,441024.724556,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,aci-2cpu,1,stress,sock_bogops,1196.782809,bogo-ops/s
+### stress fork (--fork 2)
+RESULT,aci-2cpu,1,stress,fork_bogops,4521.360456,bogo-ops/s
+### rep 2/3 01:48:22
+RESULT,aci-2cpu,2,cpu,events_per_sec_t1,1331.64,ev/s
+RESULT,aci-2cpu,2,cpu,events_per_sec_t2,1344.28,ev/s
+RESULT,aci-2cpu,2,mem,read_MiBps_t1,45728.90,MiB/s
+RESULT,aci-2cpu,2,mem,read_MiBps_t2,46996.11,MiB/s
+RESULT,aci-2cpu,2,mem,write_MiBps_t1,27468.36,MiB/s
+RESULT,aci-2cpu,2,mem,write_MiBps_t2,25584.03,MiB/s
+RESULT,aci-2cpu,2,mem,rnd4k_read_MiBps_t1,3488.67,MiB/s
+RESULT,aci-2cpu,2,ram,stream_read_MBps_t1,16355.4,MB/s
+RESULT,aci-2cpu,2,ram,stream_write_MBps_t1,10903.6,MB/s
+RESULT,aci-2cpu,2,ram,stream_read_MBps_t2,20467.5,MB/s
+RESULT,aci-2cpu,2,ram,stream_write_MBps_t2,13645,MB/s
+RESULT,aci-2cpu,2,ram,verify_failed,0,count
+RESULT,aci-2cpu,2,fileio,seqread_MiBps,787.371262550354,MiB/s
+RESULT,aci-2cpu,2,fileio,seqread_iops,787.371263,IOPS
+RESULT,aci-2cpu,2,fileio,seqread_lat_us,20297.314008825997,us
+RESULT,aci-2cpu,2,fileio,seqwrite_MiBps,95.43383502960205,MiB/s
+RESULT,aci-2cpu,2,fileio,seqwrite_iops,95.433835,IOPS
+RESULT,aci-2cpu,2,fileio,seqwrite_lat_us,167525.48430461902,us
+RESULT,aci-2cpu,2,fileio,randread_MiBps,149.36694526672363,MiB/s
+RESULT,aci-2cpu,2,fileio,randread_iops,38237.938103,IOPS
+RESULT,aci-2cpu,2,fileio,randread_lat_us,827.597422231,us
+RESULT,aci-2cpu,2,fileio,randwrite_MiBps,2.153447151184082,MiB/s
+RESULT,aci-2cpu,2,fileio,randwrite_iops,551.282690,IOPS
+RESULT,aci-2cpu,2,fileio,randwrite_lat_us,58024.454085478996,us
+RESULT,aci-2cpu,2,inet,download_Mbps,572.893,Mbit/s
+RESULT,aci-2cpu,2,inet,upload_Mbps,515.916,Mbit/s
+RESULT,aci-2cpu,2,inet,tcp_latency_ms,1.834,ms
+RESULT,aci-2cpu,2,inet,dns_ms,3.765,ms
+### stress cpu (--cpu 2 --cpu-method matrixprod)
+RESULT,aci-2cpu,2,stress,cpu_bogops,947.929450,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,aci-2cpu,2,stress,vm_bogops,129248.097487,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,aci-2cpu,2,stress,hdd_bogops,2602.960001,bogo-ops/s
+### stress switch (--switch 2)
+RESULT,aci-2cpu,2,stress,switch_bogops,444437.263833,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,aci-2cpu,2,stress,sock_bogops,1236.480617,bogo-ops/s
+### stress fork (--fork 2)
+RESULT,aci-2cpu,2,stress,fork_bogops,4475.551494,bogo-ops/s
+### rep 3/3 01:54:15
+RESULT,aci-2cpu,3,cpu,events_per_sec_t1,1328.07,ev/s
+RESULT,aci-2cpu,3,cpu,events_per_sec_t2,1384.16,ev/s
+RESULT,aci-2cpu,3,mem,read_MiBps_t1,46999.14,MiB/s
+RESULT,aci-2cpu,3,mem,read_MiBps_t2,47334.82,MiB/s
+RESULT,aci-2cpu,3,mem,write_MiBps_t1,26871.61,MiB/s
+RESULT,aci-2cpu,3,mem,write_MiBps_t2,25465.68,MiB/s
+RESULT,aci-2cpu,3,mem,rnd4k_read_MiBps_t1,3296.10,MiB/s
+RESULT,aci-2cpu,3,ram,stream_read_MBps_t1,14518.6,MB/s
+RESULT,aci-2cpu,3,ram,stream_write_MBps_t1,9679.07,MB/s
+RESULT,aci-2cpu,3,ram,stream_read_MBps_t2,22436.3,MB/s
+RESULT,aci-2cpu,3,ram,stream_write_MBps_t2,14957.5,MB/s
+RESULT,aci-2cpu,3,ram,verify_failed,0,count
+RESULT,aci-2cpu,3,fileio,seqread_MiBps,789.4105892181396,MiB/s
+RESULT,aci-2cpu,3,fileio,seqread_iops,789.410589,IOPS
+RESULT,aci-2cpu,3,fileio,seqread_lat_us,20240.277685143003,us
+RESULT,aci-2cpu,3,fileio,seqwrite_MiBps,95.18615818023682,MiB/s
+RESULT,aci-2cpu,3,fileio,seqwrite_iops,95.186158,IOPS
+RESULT,aci-2cpu,3,fileio,seqwrite_lat_us,167962.433747917,us
+RESULT,aci-2cpu,3,fileio,randread_MiBps,148.72361755371094,MiB/s
+RESULT,aci-2cpu,3,fileio,randread_iops,38073.246338,IOPS
+RESULT,aci-2cpu,3,fileio,randread_lat_us,830.72896629,us
+RESULT,aci-2cpu,3,fileio,randwrite_MiBps,2.1539926528930664,MiB/s
+RESULT,aci-2cpu,3,fileio,randwrite_iops,551.422319,IOPS
+RESULT,aci-2cpu,3,fileio,randwrite_lat_us,58013.26242307,us
+RESULT,aci-2cpu,3,inet,download_Mbps,2864.2,Mbit/s
+RESULT,aci-2cpu,3,inet,upload_Mbps,1323.36,Mbit/s
+RESULT,aci-2cpu,3,inet,tcp_latency_ms,1.847,ms
+RESULT,aci-2cpu,3,inet,dns_ms,3.849,ms
+### stress cpu (--cpu 2 --cpu-method matrixprod)
+RESULT,aci-2cpu,3,stress,cpu_bogops,939.234722,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,aci-2cpu,3,stress,vm_bogops,129472.480569,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,aci-2cpu,3,stress,hdd_bogops,2413.828539,bogo-ops/s
+### stress switch (--switch 2)
+RESULT,aci-2cpu,3,stress,switch_bogops,444017.116487,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,aci-2cpu,3,stress,sock_bogops,1218.627018,bogo-ops/s
+### stress fork (--fork 2)
+RESULT,aci-2cpu,3,stress,fork_bogops,4452.523275,bogo-ops/s
+### done 2026-12-02T02:00:10+00:00
+

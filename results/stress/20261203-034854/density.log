@@ -1,0 +1,10 @@
+RESULT,containers-010,1,density,total_start_s,1.48997,s
+RESULT,containers-010,1,density,start_ms_per_container,148.997,ms
+RESULT,containers-010,1,density,mem_MiB_per_container,9.70117,MiB
+RESULT,containers-050,1,density,total_start_s,7.41224,s
+RESULT,containers-050,1,density,start_ms_per_container,148.245,ms
+RESULT,containers-050,1,density,mem_MiB_per_container,5.43242,MiB
+RESULT,containers-100,1,density,total_start_s,14.8323,s
+RESULT,containers-100,1,density,start_ms_per_container,148.323,ms
+RESULT,containers-100,1,density,mem_MiB_per_container,4.61543,MiB
+### done density

@@ -1,0 +1,13 @@
+RESULT,streams-01,1,netpar,tcp_Mbps,80273.20089149027,Mbit/s
+RESULT,streams-01,2,netpar,tcp_Mbps,75973.59247117133,Mbit/s
+RESULT,streams-01,3,netpar,tcp_Mbps,81162.26661568547,Mbit/s
+RESULT,streams-04,1,netpar,tcp_Mbps,263904.8709436755,Mbit/s
+RESULT,streams-04,2,netpar,tcp_Mbps,263601.153979069,Mbit/s
+RESULT,streams-04,3,netpar,tcp_Mbps,258494.02318093023,Mbit/s
+RESULT,streams-08,1,netpar,tcp_Mbps,306160.0395285158,Mbit/s
+RESULT,streams-08,2,netpar,tcp_Mbps,307446.7750894942,Mbit/s
+RESULT,streams-08,3,netpar,tcp_Mbps,314386.62330759875,Mbit/s
+RESULT,streams-16,1,netpar,tcp_Mbps,472923.3605173962,Mbit/s
+RESULT,streams-16,2,netpar,tcp_Mbps,463046.15713212756,Mbit/s
+RESULT,streams-16,3,netpar,tcp_Mbps,464733.7443872981,Mbit/s
+### done netpar

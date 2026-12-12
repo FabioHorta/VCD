@@ -1,0 +1,742 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx,booktabs,url,cite,xcolor,adjustbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Desempenho Docker: Local, Azure e Máquinas Virtuais}
+
+\author{\IEEEauthorblockN{Fabio Horta, Daniel Almeida, Sofia Ferreira, Benedita Rodrigues}
+\IEEEauthorblockA{Departamento de Informática, Universidade da Beira Interior, Covilhã, Portugal\\
+\todo{\{a1, a2\}@ubi.pt}}}
+
+\maketitle
+
+\begin{abstract}
+Avaliamos o desempenho de containers Docker num portátil e no Azure Container Instances (ACI)
+e comparamo-lo com as máquinas virtuais (Proxmox e VMware) do projeto anterior, com os
+mesmos testes e recursos. Medimos CPU, memória, ficheiros, rede local e Wi-Fi, GPU e
+stress. O container fica a menos de 1\% do nativo; as VMs perdem 5--15\%. A rede bridge
+custa 6--8\% em memória, mas nada por Wi-Fi; os limites de cgroups são exatos, mas não
+protegem de vizinhos ruidosos. No ACI, 2~vCPU equivalem a um núcleo físico com SMT e a
+escrita em disco é 10$\times$ mais lenta, por 0,12~USD/hora.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Docker, containers, benchmarking, Azure Container Instances, virtualização, cgroups
+\end{IEEEkeywords}
+
+\section{Introdução}
+Os containers tornaram-se a unidade habitual de distribuição de software: a aplicação e as
+suas dependências viajam numa imagem que corre da mesma forma num portátil ou num serviço
+cloud. Ao contrário de uma máquina virtual (VM), um container não emula hardware nem
+arranca um kernel próprio; é um conjunto de processos do host isolados por
+\emph{namespaces} e limitados por \emph{cgroups}. A promessa é desempenho quase nativo.
+
+No projeto anterior medimos o custo da virtualização com Proxmox e VMware no mesmo
+portátil. Este trabalho responde a três perguntas complementares:
+(1)~quanto custa, em desempenho, correr o mesmo teste num container em vez de numa VM ou
+diretamente no host?
+(2)~que diferença fazem as opções do Docker (armazenamento, rede, limites de recursos) e
+como se comporta um container quando o sistema está sob stress?
+(3)~quanto vale, em desempenho e em dinheiro, o mesmo container num serviço cloud?
+
+As contribuições são:
+\begin{itemize}
+\item um kit reprodutível: imagem \texttt{fabiohorta10/vcd-bench} no Docker Hub, scripts
+de teste e um painel web que mostra os resultados e a carga do sistema em tempo real;
+\item a repetição exata dos testes do projeto 1 em container local, nativo e Azure,
+corrigindo as lacunas desse projeto (perfil de energia, GPU NVIDIA inativa, nativo sem
+limites de recursos, rede sem caminho comparável);
+\item a comparação de seis configurações Docker e de doze cenários de stress (carga de fundo,
+escalabilidade, isolamento, limites de cgroups, OOM, densidade, GPU);
+\item a medição da rede real, por Wi-Fi, entre duas máquinas físicas, como em~\cite{louro2018};
+\item a medição do ACI com 1, 2 e 4~vCPU, com custos.
+\end{itemize}
+
+\section{Background e Trabalhos Relacionados}
+\subsection{Containers e Docker}
+O Docker Engine~\cite{docker,dockerstart} cria containers a partir de imagens OCI em camadas.
+O isolamento é dado pelos namespaces do kernel (PID, rede, mount, UTS, IPC, utilizador) e os
+recursos são contabilizados e limitados pelo cgroup~v2 (\texttt{cpu.max} para
+\texttt{-{}-cpus}, \texttt{cpu.weight} para \texttt{-{}-cpu-shares}, \texttt{memory.max},
+\texttt{pids.max}, \texttt{io.max}). O sistema de ficheiros raiz do container é uma
+\emph{union} overlayfs: as camadas da imagem são só de leitura e as escritas vão para uma
+camada superior (\emph{copy-up}). No Docker~29 o armazenamento de imagens passou a ser
+gerido pelo containerd, cujo \emph{snapshotter} overlayfs substitui o antigo driver
+\texttt{overlay2}. Para dados persistentes o Docker oferece volumes (diretório gerido pelo
+Docker) e \emph{bind mounts} (diretório do host), ambos fora da union. Na rede, o modo
+\emph{bridge} liga cada container a uma bridge Linux por um par \texttt{veth} com NAT,
+e o modo \emph{host} partilha a pilha de rede do host~\cite{docker101}.
+
+\subsection{Containers na cloud}
+O Azure Container Instances corre um \emph{container group} a pedido, sem gerir VMs nem
+um cluster, e fatura por vCPU-segundo e GB-segundo. Internamente, cada grupo corre dentro
+de uma VM utilitária (isolamento por hypervisor entre clientes), o que significa que um
+container ACI é, na prática, um container dentro de uma VM.
+
+\subsection{Trabalhos relacionados}
+Felter et al.~\cite{felter2015} mostraram que o Docker iguala ou supera o KVM em quase
+todos os testes, com exceção do I/O sobre NAT e do antigo AUFS. Morabito et
+al.~\cite{morabito2015} chegaram a conclusões semelhantes comparando hypervisors com
+virtualização leve, com o I/O de disco e a rede como pontos fracos dos hypervisors.
+Louro~\cite{louro2018}, a base metodológica dos nossos dois projetos, comparou o Hyper-V
+com Failover Clustering e o Docker em modo Swarm em dois nós físicos, com IOzone
+(ficheiros), RAMspeed (memória), iPerf3 (rede, incluindo jitter UDP) e Geekbench~4 (CPU),
+e concluiu que o Docker supera o hypervisor nas quatro categorias. Os projetos~1 e~2
+reproduzem esse estudo com hardware e software atuais: o projeto~1 cobriu o lado dos
+hypervisors (Proxmox e VMware) e este cobre os containers, nas mesmas quatro categorias.
+Mantivemos as ferramentas do projeto~1 (sysbench, fio e iperf3), porque só os mesmos testes
+tornam os dois projetos comparáveis. O iperf3 é comum aos dois estudos, e o stress-ng
+\emph{stream} mede as mesmas operações que o RAMspeed (copy, scale, add, triad). Para a CPU
+corremos também o Geekbench~6, sucessor do usado em~\cite{louro2018}. Este trabalho
+atualiza as comparações para o Docker~29 com cgroup~v2 e kernel~7.0, acrescenta GPU
+e testes de stress, e inclui um serviço cloud de containers.
+
+\section{Metodologia}
+A Fig.~\ref{fig:arq} mostra a montagem experimental. A mesma imagem corre no portátil,
+em containers e diretamente no host, e no Azure, que a puxa do Docker Hub. Um painel web
+recolhe em tempo real as métricas do host e os resultados de todos os ambientes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{arquitetura}
+\caption{Montagem experimental: containers locais, execução nativa e ACI, todos a partir da mesma imagem.}
+\label{fig:arq}
+\end{figure}
+
+\subsection{Instalação e configuração do Docker}
+Instalámos a versão mais recente do Docker Engine (29.10.1) a partir do repositório
+oficial da Docker, e não do pacote \texttt{docker.io} do Ubuntu, que tem uma versão
+mais antiga:
+{\footnotesize
+\begin{verbatim}
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/\
+  ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+# /etc/apt/sources.list.d/docker.sources:
+#   URIs: https://download.docker.com/linux/ubuntu
+#   Suites: resolute   Components: stable
+sudo apt update && sudo apt install docker-ce \
+  docker-ce-cli containerd.io docker-buildx-plugin \
+  docker-compose-plugin
+sudo usermod -aG docker $USER   # docker sem sudo
+\end{verbatim}}
+\noindent O serviço arranca com o sistema (\texttt{systemctl enable docker}). Mantivemos a
+configuração por omissão, para medir o Docker tal como é distribuído: driver de cgroups
+\texttt{systemd} com cgroup~v2, runtime \texttt{runc}, logs \texttt{json-file} e o
+\emph{image store} do containerd. Para a GPU Intel basta passar
+\texttt{/dev/dri}; para a NVIDIA foi preciso o módulo do kernel assinado (Secure Boot) e
+montar no container os \emph{device nodes} e as bibliotecas do driver.
+
+\subsection{Imagem e scripts}
+Todos os testes correm a partir de uma única imagem (Ubuntu~26.04, 599~MB) com
+sysbench, fio, iperf3, stress-ng e curl, cujo ponto de entrada é o script
+\texttt{bench.sh}. O mesmo script corre no host (nativo), em containers locais e no ACI,
+pelo que os comandos são idênticos em todos os ambientes. Cada medição é emitida como uma
+linha uniforme \texttt{RESULT,config,rep,teste,}\allowbreak\texttt{métrica,valor,unidade}, o que permite tratar
+da mesma forma logs locais e logs da cloud. Reportamos a média e o desvio-padrão
+das repetições.
+
+O Dockerfile tem cinco instruções: \texttt{FROM ubuntu:26.04}, um \texttt{RUN apt-get
+install} das ferramentas, \texttt{COPY} do \texttt{bench.sh}, \texttt{EXPOSE 5201} e
+\texttt{ENTRYPOINT}. O comportamento é controlado por variáveis de ambiente (\texttt{TESTS},
+\texttt{REPS}, \texttt{DURATION}, \texttt{THREADS}, \texttt{IPERF\_SERVER}), o que permite
+usar a mesma imagem sem alterações no \texttt{docker run} local e no ACI. Com
+\texttt{SERVER\_MODE=1} a imagem arranca como servidor iperf3. Usámos Ubuntu~26.04,
+a mesma versão do host, para que o sysbench e o fio sejam as mesmas versões dentro e fora
+do container. Uma segunda imagem (\texttt{vcd-gpu}, 530~MB) acrescenta o clpeak e os
+\emph{runtimes} OpenCL da Intel e da NVIDIA. A imagem foi publicada no Docker Hub com
+\texttt{docker build}, \texttt{docker tag} e \texttt{docker push}.
+
+\subsection{Testes iguais ao projeto 1}
+Para comparar com as VMs, repetimos exatamente os testes do projeto 1: sysbench CPU
+(primos até 20000) com 1 e 2 threads durante 600~s; sysbench memory (blocos de 1~KiB,
+escrita, 2 threads) durante 600~s; fio com leitura e escrita sequenciais de blocos de
+1~MiB, \texttt{O\_DIRECT}, motor síncrono e profundidade 1, durante 60~s; 5 repetições
+de cada teste, 5~s de pausa e a mesma ordem. O container recebe os mesmos recursos que as
+VMs: \texttt{-{}-cpus=2 -{}-memory=4g}.
+
+\subsection{Lacunas do projeto 1 e correções}
+A revisão dos dados do projeto~1 revelou problemas que impediam medir o custo real da
+virtualização, e que este trabalho corrige:
+\begin{itemize}
+\item \textbf{Modo de poupança de bateria:} o nativo correu em \emph{power-saver}, que
+limita o CPU a metade da frequência e desliga a NVIDIA, deixando o portátil só na gráfica
+integrada; por isso a GPU não foi testada. Agora medimos no perfil
+\emph{performance}, à corrente e com bateria $\geq 80\%$, registando essas condições, e medimos as duas GPUs
+(Secção~\ref{sec:gpu}).
+\item \textbf{Recursos desiguais:} as VMs tinham 2~vCPU e 4~GB, mas o nativo usava a
+máquina inteira. O container limitado (\texttt{-{}-cpus=2 -{}-memory=4g}) e o nativo
+medido na mesma execução dão agora uma comparação justa.
+\item \textbf{Rede:} cada VM foi medida por um caminho diferente (bridge no Proxmox, NAT
+do VMware sobre Windows) e o nativo não foi medido. Agora todos usam o mesmo script e
+caminho, e medimos a rede real entre duas máquinas.
+\item \textbf{Carga de fundo:} no projeto~1 sabíamos que havia outras aplicações abertas
+durante o nativo, mas não medimos quanto pesavam. Agora um monitor regista a CPU dessas
+aplicações durante todas as execuções.
+\end{itemize}
+
+\subsection{Suite geral}
+A Tabela~\ref{tab:bench} resume a suite geral, que corre em todas as configurações
+com 5 repetições de 20~s (3 no ACI).
+
+\begin{table}[t]
+\centering
+\caption{Benchmarks da suite geral}
+\label{tab:bench}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Recurso & Ferramenta & Parâmetros \\ \midrule
+CPU & sysbench 1.0.20 & primos até 20000; 1 e $N$ threads \\
+CPU & Geekbench 6.7.2 & single e multi-core (como~\cite{louro2018}) \\
+Memória & sysbench & blocos 1~MiB, leitura/escrita \\
+RAM & stress-ng 0.20 & stream (largura de banda) + verificação \\
+Ficheiros & fio 3.41 & seq.\ 1M QD16; aleat.\ 4K QD32; O\_DIRECT \\
+Rede local & iperf3 3.20 & TCP 2 sentidos; UDP 1~Gbit/s \\
+Rede Wi-Fi & iperf3 3.20 & entre 2 máquinas; UDP 10~Mbit/s \\
+Internet & curl & Cloudflare: download, upload, latência, DNS \\
+Stress & stress-ng & cpu, vm, hdd, switch, sock, fork \\
+GPU & clpeak 1.1.5 & GFLOPS, GB/s, transferências, latência \\ \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Testes de stress}
+Os testes de stress dividem-se em dois grupos. No primeiro, medimos um container
+enquanto o sistema está sob carga: CPU a 50\% e 100\%, 16~GB de memória em uso, disco
+saturado, GPU NVIDIA em \emph{burn} e tudo em simultâneo. No segundo, exercitamos o próprio
+Docker: escalabilidade (1--16 containers), interferência (\emph{noisy neighbour}),
+\texttt{-{}-cpus}, \texttt{-{}-cpu-shares}, \texttt{-{}-cpuset-cpus}, limite de memória com
+OOM, \texttt{-{}-pids-limit} contra um fork storm, limites de I/O, débito de rede com vários
+fluxos, densidade (10/50/100 containers) e carga térmica sustentada.
+
+\subsection{Monitorização ao vivo e automação}
+Um painel web (Python, só biblioteca padrão) mostra em tempo real a CPU, a memória e a
+GPU do host, os containers ativos (Docker Engine API) e cada resultado à medida que chega,
+e lança cargas e suites com um botão; permitiu confirmar que cada carga saturava o recurso
+pretendido. A carga de fundo das aplicações abertas foi de 0,5--3,8\% de um núcleo. A
+Fig.~\ref{fig:painel} mostra o painel no fim da campanha (4205 medições).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{painel}
+\caption{Painel web ao vivo (instantâneo no fim dos testes, sistema em repouso): estado do
+host e da GPU, número de medições e comparação de CPU com 1 e $N$ threads entre nativo,
+Docker local, ACI e o sistema sob stress.}
+\label{fig:painel}
+\end{figure*}
+
+\section{Configuração Experimental}
+\subsection{Ambiente local}
+Portátil ASUS ROG Zephyrus G16 com Intel Core Ultra~7 155H (6 núcleos P com
+Hyper-Threading, 8 núcleos E e 2 núcleos LP-E: 22 threads), 32~GB de RAM (30~GiB utilizáveis), Intel Arc
+integrada e NVIDIA GeForce RTX 4060 Laptop (driver 595.99). O sistema (Ubuntu 26.04.1, kernel 7.0.0)
+está num SSD SanDisk Extreme externo, ligado por USB a 10~Gbit/s. Docker Engine 29.10.1 CE
+(containerd 2.4.2, runc 1.5.3), snapshotter overlayfs e cgroup~v2. Todos os testes
+correram ligados à corrente, com bateria $\geq 80\%$ e perfil de energia
+\emph{performance}.
+
+\subsection{Configurações Docker}
+\begin{itemize}
+\item \textbf{nativo}: o script corre diretamente no host;
+\item \textbf{docker-default}: rede bridge, ficheiros na camada overlayfs;
+\item \textbf{docker-volume}: ficheiros de teste num volume Docker;
+\item \textbf{docker-bind}: ficheiros de teste num bind mount;
+\item \textbf{docker-hostnet}: \texttt{-{}-network host};
+\item \textbf{docker-limited}: \texttt{-{}-cpus=2 -{}-memory=4g} (igual às VMs);
+\item \textbf{noisy}: docker-limited com um container vizinho a correr stress-ng
+(cpu, vm e hdd).
+\end{itemize}
+
+\subsection{Rede Wi-Fi entre duas máquinas}
+Para medir a rede real, como os nós D1--D2 de~\cite{louro2018}, um segundo computador
+(portátil Lenovo, Windows com Ubuntu no WSL2) corre o servidor iperf3. Os dois estão ligados
+por Wi-Fi ao hotspot de um telemóvel (2,4~GHz, canal~1; sinal $-36$~dBm no portátil); a rede
+eduroam da universidade não permite ligações diretas entre clientes. O portátil corre o
+cliente de três formas, alternadas em 5 repetições de 20~s: nativo, container em bridge
+(com NAT) e container com \texttt{-{}-network host}. Medimos TCP nos dois sentidos, o RTT
+e o jitter e a perda em UDP a 10~Mbit/s, abaixo da capacidade do canal.
+
+\subsection{Ambiente cloud}
+Usámos o ACI na região Spain Central com a subscrição Azure for Students (crédito de
+100~USD, sem cartão). O ACI puxa a imagem do Docker Hub (\texttt{vcd-bench:1.1}). Testámos
+três tamanhos: 1~vCPU/1,5~GB, 2~vCPU/4~GB (igual às VMs) e 4~vCPU/8~GB. Para a rede, um
+segundo container group com IP público corre o servidor iperf3. O \texttt{lscpu} dentro dos
+containers mostrou processadores AMD EPYC 7763 e 9V74 e um kernel
+\texttt{6.1-microsoft-standard}, confirmando que cada grupo corre numa VM utilitária em
+hardware heterogéneo.
+
+O deployment usa apenas a CLI do Azure, sem portal:
+{\footnotesize
+\begin{verbatim}
+az group create -n vcd-rg -l spaincentral
+az container create -g vcd-rg -n aci-2cpu \
+  --image docker.io/fabiohorta10/vcd-bench:1.1 \
+  --cpu 2 --memory 4 --restart-policy Never \
+  --environment-variables IPERF_SERVER=<IP> REPS=3
+az container logs -g vcd-rg -n aci-2cpu > aci.log
+\end{verbatim}}
+\noindent Um script cria o servidor iperf3, lança cada tamanho, espera pelo estado
+\texttt{Terminated}, recolhe os logs e apaga o grupo, mesmo em caso de erro. O
+\emph{restart policy} \texttt{Never} faz o grupo parar e deixar de faturar quando o teste
+acaba. A subscrição de estudante só permite cinco regiões europeias e 6~vCPU por região.
+
+\section{Resultados Experimentais}
+
+\subsection{Containers vs.\ máquinas virtuais}
+A Tabela~\ref{tab:p1} e a Fig.~\ref{fig:vms} comparam os testes do projeto 1, todos com
+2~vCPU e 4~GB.
+
+\begin{table}[t]
+\centering
+\caption{Testes do projeto 1 (2 vCPU/4 GB; média de 5 rep.)}
+\label{tab:p1}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & CPU 1T & CPU 2T & Mem. & Disco L & Disco E \\
+ & ev/s & ev/s & MiB/s & MiB/s & MiB/s \\ \midrule
+VM Proxmox    & 1421 & 2840 & 8187 & 691  & 502 \\
+VM VMware     & 1382 & 2686 & 8704 & 1485 & 1265 \\
+Container local & 1489 & 2978 & 9762 & 689 & 769 \\
+Nativo (agora) & 1489 & 2977 & 9581 & 689 & 757 \\
+Container ACI & 1147 & 1156 & 7645 & 542 & 68 \\ \midrule
+Nativo (proj.\ 1) & 775 & 1855 & 8803 & 573 & 662 \\ \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{vms}
+\caption{Testes do projeto 1 relativos ao nativo (100\%). Barras de erro: 1 desvio-padrão.}
+\label{fig:vms}
+\end{figure}
+
+\textbf{Correção do projeto 1.} No projeto 1 o nativo foi medido com o perfil de energia
+\emph{power-saver}, o que limitava a frequência do CPU: 775~ev/s contra 1489~ev/s agora
+em modo \emph{performance}. Por isso as VMs pareciam 83\% mais rápidas do que o host, um
+resultado impossível. Com o nativo medido corretamente, o custo real das VMs em CPU é de
+5\% (Proxmox) e 7--10\% (VMware), e em memória de 15\% e 9\%.
+
+\textbf{Container local = nativo.} O container fica a menos de 0,1\% do nativo em CPU e
+coincide com ele no disco (689~MiB/s em leitura, 769 vs.\ 757~MiB/s em escrita). Na memória
+fica 2\% acima, dentro do desvio-padrão (CV 4--6\%). O container não tem hypervisor nem
+kernel convidado, e o \texttt{-{}-cpus=2} (quota do cgroup) não tem custo mensurável quando
+o trabalho cabe na quota.
+
+\textbf{Disco das VMs.} O VMware mostra 216\% do nativo em leitura e 167\% em escrita.
+Como o SSD não passa de $\approx$1~GB/s, o valor não pode vir do disco: o
+\texttt{O\_DIRECT} só contorna a cache do kernel convidado, e o disco virtual do VMware é
+um ficheiro no host, muito provavelmente servido pela cache de páginas do host. Mede
+portanto memória e não o SSD. O Proxmox fica igual ao nativo em leitura, mas a escrita
+(66\%, CV 47\%) é instável.
+
+\textbf{ACI.} O container no Azure faz 77\% do nativo em 1~thread, mas apenas 39\% em
+2~threads: 1156 contra 1147~ev/s, ou seja, o segundo vCPU não acrescenta quase nada.
+(Teste de 600~s; a Tabela~\ref{tab:aci} é outra execução, com 20~s por teste.)
+No ACI um vCPU é uma thread de hardware, e 2~vCPU são as duas threads SMT do mesmo núcleo
+físico. Na escrita em disco o ACI faz 68~MiB/s com latência de 14,7~ms (9\% do local),
+porque o armazenamento é remoto, de rede. A leitura varia muito entre repetições
+(CV 49\%).
+
+\textbf{Rede.} No projeto 1 medimos o iperf3 entre a VM e o host. A Tabela~\ref{tab:rede}
+compara esses valores com os containers, sempre em TCP com um fluxo e dentro do mesmo
+portátil. O Proxmox chega a 75--77~Gbit/s, perto de um container em bridge
+(78--79~Gbit/s): o KVM trata o tráfego no kernel do host. O VMware Workstation, um
+hypervisor alojado em que a rede virtual passa pelos componentes do próprio VMware, fica-se
+por 1,7--5,3~Gbit/s, 15--45$\times$ menos. Os caminhos não são idênticos: o container fala com
+outro container e a VM com o host. Mesmo assim, ambos atravessam a pilha de rede do mesmo
+kernel uma vez em cada sentido. O jitter UDP local é de 1--3~$\mu$s em todos os modos,
+30--85$\times$ abaixo do medido por Louro~\cite{louro2018} entre containers em nós
+diferentes (0,085~ms): sem rede física não há jitter para medir, o que motivou o teste Wi-Fi.
+
+\begin{table}[t]
+\centering
+\caption{Rede local, TCP de um fluxo (Gbit/s) e jitter UDP}
+\label{tab:rede}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Envio & Receção & Jitter ($\mu$s) \\ \midrule
+Nativo (loopback) & 84,1 & 84,1 & 3 \\
+Container, rede host & 83,0 & 82,3 & 3 \\
+Container, bridge & 78,8 & 77,5 & 1 \\
+VM Proxmox $\leftrightarrow$ host (proj.\ 1) & 74,7 & 76,6 & -- \\
+VM VMware $\leftrightarrow$ host (proj.\ 1) & 1,7 & 5,3 & -- \\
+ACI entre container groups & 4,5 & 4,1 & -- \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CPU com Geekbench 6}
+\begin{table}[t]
+\centering
+\caption{Geekbench 6.7.2 (média de 3 rep.)}
+\label{tab:gb}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Single-core & Multi-core & Multi/nativo \\ \midrule
+Nativo & 2290 & 12\,842 & 100\% \\
+Container & 2295 & 12\,713 & 99,0\% \\
+Container \texttt{-{}-cpus=2} & 2325 & 2243 & 17,5\% \\
+Container \texttt{-{}-cpuset-cpus} (2) & 2206 & 3946 & 30,7\% \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Para cobrir cargas compostas (compressão, AES, SQLite, imagem), como em~\cite{louro2018},
+corremos o Geekbench~6 (Tabela~\ref{tab:gb}).
+O container sem limites fica igual ao nativo dentro do desvio-padrão (CV $<$2,5\%), tal
+como no sysbench. Com \texttt{-{}-cpus=2}, porém, o multi-core cai abaixo do single-core,
+enquanto fixar 2 núcleos P com \texttt{-{}-cpuset-cpus} dá 3946, 1,8$\times$ o single-core.
+O Geekbench deteta as 22 threads do host nos dois casos. A diferença está no mecanismo: a
+quota deixa as threads espalharem-se por todos os núcleos e suspende-as quando o tempo se
+esgota, o que, provavelmente, penaliza as cargas em que esperam umas pelas outras; o cpuset
+não suspende, só restringe os núcleos (aqui, só P). Louro obteve o container \emph{acima} do
+nativo (4677 contra 3665 no Linux nativo) e atribuiu-o às bibliotecas próprias do
+container. Como o host era Fedora e o container Ubuntu, a diferença deve vir de
+compiladores e bibliotecas diferentes e não do Docker: com o mesmo Ubuntu~26.04 dentro e
+fora do container, esse efeito desaparece.
+
+\subsection{Configurações Docker: disco e rede}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{config}
+\caption{Disco (fio) e rede (iperf3) por configuração Docker, relativos ao nativo.}
+\label{fig:config}
+\end{figure}
+
+A Fig.~\ref{fig:config} mostra que os três modos de armazenamento são indistinguíveis:
+1015~MiB/s em leitura sequencial, 950~MiB/s em escrita, $\approx$57\,700~IOPS em leitura
+aleatória 4K e $\approx$64\,500~IOPS em escrita aleatória, iguais ao nativo dentro de 1\%.
+Ao contrário do que relatava Felter et al.~\cite{felter2015} para o AUFS, o overlayfs não
+penaliza o I/O de um ficheiro já criado: o custo do \emph{copy-up} só existe na primeira
+escrita de um ficheiro que vem da imagem, o que um benchmark de I/O não exercita. A escolha
+entre volume e bind mount é uma questão de persistência e gestão, não de desempenho.
+
+Na rede (iperf3 entre dois containers ou entre container e host, TCP de um fluxo), o modo
+bridge atinge 78,8~Gbit/s contra 84,1~Gbit/s do nativo (94\%), e o modo host 83,0~Gbit/s
+(99\%). O custo de 6--8\% vem do par \texttt{veth} e da bridge. Com vários fluxos a rede
+virtual escala até 467~Gbit/s com 16 fluxos, porque o tráfego nunca sai da memória. O teste
+stress-ng \emph{sock} confirma o efeito: 86\% do nativo em bridge. Na internet, a ligação
+doméstica variou entre execuções (136--224~Mbit/s), mas dentro da mesma execução nativo e
+bridge coincidem (224 e 225~Mbit/s): o limite é a ligação e não o NAT do Docker.
+
+CPU, memória e RAM não dependem da configuração: as configurações sem limites ficam entre
+99,6\% e 100\% do nativo em CPU (19\,600~ev/s com 22 threads) e a largura de banda STREAM é igual
+(65~GB/s).
+
+\subsection{Rede real: Wi-Fi entre duas máquinas}
+\begin{table}[t]
+\centering
+\caption{Rede Wi-Fi entre o portátil e outro PC (5 rep.; RTT TCP sob carga)}
+\label{tab:wifi}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cliente & Envio & Receção & RTT & Jitter & Perda \\
+(portátil) & Mbit/s & Mbit/s & ms & ms & \% \\ \midrule
+nativo & 24,7$\pm$3,0 & 26,6$\pm$3,8 & 43 & 1,11 & 0 \\
+container, bridge & 23,8$\pm$3,8 & 27,0$\pm$4,9 & 67 & 1,14 & 0 \\
+container, host & 26,4$\pm$2,1 & 30,0$\pm$1,2 & 49 & 0,78 & 0 \\ \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+A Tabela~\ref{tab:wifi} mostra a rede quando o tráfego sai do portátil. As três
+configurações ficam entre 24 e 30~Mbit/s e as diferenças estão dentro do desvio-padrão
+(CV de 4--18\%): o custo de 6--8\% da bridge, visível a 80~Gbit/s em memória, desaparece
+quando o gargalo é o Wi-Fi. A única diferença consistente é o RTT TCP sob carga, maior em
+bridge (67 contra 43~ms), com mais retransmissões, o que sugere filas adicionais no
+caminho veth/NAT. Não houve perdas UDP e o jitter foi de 0,8--1,1~ms, cerca de 10$\times$ o
+medido por Louro~\cite{louro2018} entre containers (0,085~ms), por causa do Wi-Fi de 2,4~GHz.
+
+\subsection{Desempenho sob carga}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{carga}
+\caption{Container medido enquanto o sistema está sob cada carga, relativo a repouso.}
+\label{fig:carga}
+\end{figure}
+
+A Fig.~\ref{fig:carga} mostra o container a correr a suite enquanto outro container carrega
+o sistema. Com o CPU a 50\% ou 100\%, a CPU disponível cai para 52--55\% e a rede para
+31--45\%, porque o iperf3 também precisa de CPU. A carga de memória (16~GB) quase não afeta
+a CPU (97\%), mas retira 21\% à largura de banda de memória. A carga de disco não afeta a
+CPU nem a rede, mas reduz a escrita aleatória a 7\%: o SSD é um recurso partilhado sem
+qualquer isolamento por omissão.
+
+O caso mais interessante é a GPU: com a NVIDIA a 100\% (70~W, 67~$^\circ$C), a CPU do
+container cai para 67\%, apesar de a GPU não usar núcleos do CPU. O portátil partilha um
+orçamento de potência e de temperatura entre CPU e GPU, e reduz a frequência do CPU quando a
+GPU consome. Com todas as cargas em simultâneo, a CPU desce para 34\%, a rede para 27\% e o
+disco para 6\%.
+
+\subsection{Escalabilidade}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{escala}
+\caption{Débito agregado de $K$ containers sysbench de 1 thread em simultâneo.}
+\label{fig:escala}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{cpu_escala}
+\caption{(a) stress-ng com $N$ workers num container; (b) débito com \texttt{-{}-cpus},
+em escala logarítmica (a tracejado, proporcional à quota).}
+\label{fig:cpuescala}
+\end{figure}
+
+Com até 8 containers o débito agregado é quase linear (94\% do ideal com 8,
+Fig.~\ref{fig:escala}). Com 16 containers atinge 19\,245~ev/s, 81\% do ideal, e cada
+container perde 19\%. Acima de 12 containers, alguns partilham um núcleo P com outro container ou correm em núcleos E,
+mais lentos. O teste \texttt{-{}-cpuset-cpus} confirma a diferença: um núcleo E vale 95\% de
+um núcleo P em stress-ng e um núcleo LP-E apenas 64\%. Com stress-ng e um número crescente de
+workers (Fig.~\ref{fig:cpuescala}a), o débito cresce quase linearmente até 8 workers (94\% do
+ideal) e, a partir daí, cada worker extra rende cada vez menos. O débito total atinge o máximo com 16 workers (28\,427~bogo-ops/s) e desce com 22,
+porque as threads SMT e os núcleos LP-E acrescentam menos do que custam em potência. Na
+carga térmica sustentada (180~s a 100\%, Fig.~\ref{fig:termica}a), o débito desce 6\% nos
+primeiros 50~s, enquanto o turbo esgota a margem térmica, e estabiliza com a frequência
+média entre 1,8 e 2,4~GHz.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{termica}
+\caption{(a) Container com o CPU a 100\% durante 180~s; (b) temperatura da NVIDIA em
+\emph{burn} no host, em container e com a Intel Arc também em \emph{burn}.}
+\label{fig:termica}
+\end{figure}
+
+\subsection{Isolamento: noisy neighbour}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{isolamento}
+\caption{Container vítima (\texttt{-{}-cpus=2}) com um vizinho ruidoso, relativo a sem vizinho.}
+\label{fig:isol}
+\end{figure}
+
+A Fig.~\ref{fig:isol} mostra um container limitado a 2~CPUs ao lado de um vizinho sem
+limites. Um vizinho de CPU retira à vítima 23\% de CPU, 61\% de memória e 70\% de rede.
+Um vizinho de rede (\emph{sock}) tem um efeito parecido (24\% de CPU, 50\% de rede). Um
+vizinho de memória custa 9\% de CPU, e um vizinho de disco quase nada (2\%), com
+7\% de perda nos IOPS. O \texttt{-{}-cpus} é um teto e não uma reserva: limita o que o
+container pode usar, mas não lhe garante esses recursos quando outro container os
+consome. Na suite geral, com um vizinho combinado (cpu+vm+hdd), a vítima perdeu 23--27\% de
+CPU, 53\% de rede TCP (com 7,7\% de perda de pacotes UDP) e 85\% da escrita aleatória.
+Para isolar a sério é preciso limitar também os vizinhos, fixar núcleos
+(\texttt{-{}-cpuset-cpus}) ou usar \texttt{-{}-cpu-shares}.
+
+\subsection{Limites de recursos (cgroup v2)}
+\begin{table}[t]
+\centering
+\caption{Limites do Docker sob stress}
+\label{tab:limites}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.43\columnwidth}p{0.53\columnwidth}@{}}
+\toprule
+Limite & Resultado \\ \midrule
+\texttt{-{}-cpus} 0,5 / 1 / 2 / 4 / 8 & 846/1577/2921/5826/11\,262 bogo-ops/s \\
+\texttt{-{}-cpu-shares} 1024 vs.\ 512 & 2,77 vs.\ 1,33 núcleos usados (2,09$\times$) \\
+\texttt{-{}-memory=512m} & 256/448~MiB: OK; 640~MiB: 218 OOM kills \\
+\texttt{-{}-pids-limit=64} & fork storm: 6\,699 vs.\ 36\,678 bogo-ops/s \\
+\texttt{-{}-device-*-bps} 50M & fio leitura/escrita: 49,98 / 49,98~MiB/s \\
+\texttt{-{}-device-*-bps} 200M & fio leitura/escrita: 200,7 / 200,7~MiB/s \\ \bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:limites} mostra que todos os limites são aplicados com exatidão. O débito
+com \texttt{-{}-cpus} é proporcional à quota (1460~bogo-ops/s por CPU com 2 CPUs, 1408 com 8,
+onde já entram núcleos E). Com \texttt{-{}-cpu-shares} a proporção medida é 2,09:1 (esperado
+2:1), mas só em contenção: sem competição, um container com 512 usa tudo. No limite de
+memória, alocar 640~MiB num container de 512~MiB sem swap faz o kernel matar o processo
+218 vezes por execução, enquanto o resto do sistema não é afetado. O limite de PIDs travou
+o fork storm em 677\,000 tentativas recusadas, reduzindo o débito a 18\%. Os limites de I/O
+são exatos ao décimo de MiB/s.
+
+\subsection{Arranque e densidade}
+Um \texttt{docker run -{}-rm} completo (criar, arrancar, executar \texttt{true} e remover) demora
+232~ms com alpine (12~MB) e 228~ms com a nossa imagem (599~MB): o tamanho da imagem não
+importa depois de estar em cache, porque as camadas são montadas e não copiadas. Uma VM do
+projeto 1 demorava dezenas de segundos a arrancar. A Tabela~\ref{tab:densidade} mostra o
+teste de densidade: arrancar 10, 50 e 100 containers \texttt{alpine} em repouso. O tempo
+por container mantém-se em 148~ms, ou seja, o arranque escala linearmente sem degradação.
+A memória por container desce de 9,7 para 4,6~MiB, porque o custo fixo do
+\texttt{containerd-shim} e das estruturas do kernel se dilui e as páginas das camadas da
+imagem são partilhadas entre todos. Uma VM com a mesma função reserva pelo menos os 4~GB
+configurados, cerca de 900$\times$ mais.
+
+\begin{table}[t]
+\centering
+\caption{Densidade: containers em repouso}
+\label{tab:densidade}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Containers & 10 & 50 & 100 \\ \midrule
+Arranque total (s) & 1,49 & 7,41 & 14,83 \\
+Arranque por container (ms) & 149 & 148 & 148 \\
+RAM por container (MiB) & 9,7 & 5,4 & 4,6 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GPU em containers}\label{sec:gpu}
+\begin{table}[t]
+\centering
+\caption{GPU com clpeak (OpenCL; média de 3 rep.)}
+\label{tab:gpu}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & SP & Mem. & H$\to$D & Lançam. \\
+ & GFLOPS & GB/s & GB/s & $\mu$s \\ \midrule
+NVIDIA nativo & 15\,601 & 246,4 & 7,75 & 5,9 \\
+NVIDIA container & 15\,597 & 246,4 & 7,75 & 5,8 \\
+NVIDIA container + stress CPU & 15\,437 & 246,4 & 5,73 & 6,5 \\ \midrule
+Intel Arc nativo & 3\,157 & 91,1 & 20,9 & 56 \\
+Intel Arc container & 3\,157 & 91,1 & 21,7 & 56 \\
+Intel Arc container + stress CPU & 2\,959 & 81,5 & 15,8 & 71 \\ \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+As duas GPUs foram passadas ao container: a Intel com \texttt{-{}-device /dev/dri} e a NVIDIA
+com os \emph{device nodes} \texttt{/dev/nvidia*} e as bibliotecas do driver do host montadas
+no container (o que o \texttt{nvidia-container-toolkit} automatiza). A
+Tabela~\ref{tab:gpu} mostra que o cálculo na GPU dentro do container é igual ao nativo
+(diferenças abaixo de 0,1\%), porque o container acede ao mesmo driver sem qualquer camada
+intermédia. Com o CPU sob stress, o cálculo na NVIDIA perde só 1\%, mas as transferências
+host$\to$GPU perdem 26\%: dependem do CPU e da memória do host. A Intel Arc partilha a
+memória e o orçamento de potência com o CPU e perde 6\% no cálculo e 11\% na largura de
+banda. Em \emph{burn} contínuo de 120~s (Fig.~\ref{fig:termica}b) a NVIDIA manteve 100\% de
+utilização a $\approx$70~W, com a mesma curva de temperatura no host e no container
+(67--68~$^\circ$C em média, 69~$^\circ$C no fim). Com as duas GPUs em \emph{burn}
+em simultâneo, partilham o sistema de arrefecimento e a NVIDIA sobe para 76~$^\circ$C e
+74~W. Mesmo assim manteve o relógio (2595--2610~MHz) e o débito: em 120~s de cálculo
+sustentado o clpeak mediu 15\,490--15\,580~GFLOPS em ambos os ambientes, sem
+\emph{throttling}.
+
+\subsection{Cloud e custos}
+\begin{table}[t]
+\centering
+\caption{Azure Container Instances (Spain Central, 3 rep.)}
+\label{tab:aci}
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & 1 vCPU & 2 vCPU & 4 vCPU & Local lim. \\ \midrule
+CPU 1 thread (ev/s) & 1120 & 1325 & 1276 & 1488 \\
+CPU $N$ threads (ev/s) & -- & 1368 & 2804 & 2984 \\
+STREAM 1T (GB/s) & 14,2 & 15,3 & 13,6 & 20,0 \\
+Leit.\ seq.\ (MiB/s) & 772 & 770 & 788 & 1015 \\
+Escr.\ seq.\ (MiB/s) & 93 & 95 & 97 & 949 \\
+Escr.\ aleat.\ 4K (IOPS) & 528 & 550 & 552 & 64\,549 \\
+Rede entre grupos (Gbit/s) & 4,3 & 4,5 & 5,0 & 78,6 \\
+Internet download (Mbit/s) & 1761 & 1952 & 1888 & 136 \\
+Custo (USD/hora) & 0,057 & 0,119 & 0,238 & -- \\ \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+A Tabela~\ref{tab:aci} resume o ACI. A CPU por thread é 75--90\% da local e varia entre
+execuções porque o hardware varia (EPYC 7763 e 9V74). A escala com vCPUs confirma o SMT:
+2~vCPU dão 1,03$\times$ uma thread, e 4~vCPU dão 2,2$\times$ (dois núcleos físicos).
+O disco é o ponto mais fraco: a escrita sequencial fica em $\approx$95~MiB/s e a escrita
+aleatória em $\approx$550~IOPS, 117$\times$ menos do que o SSD local, porque o
+armazenamento do container é remoto. A rede entre dois
+container groups atinge 4,3--5,0~Gbit/s com RTT de $\approx$3~ms, e o acesso à internet
+1,8--1,9~Gbit/s com 2~ms de latência, 8--14$\times$ a ligação doméstica do portátil.
+O teste UDP não foi possível porque o ACI só expõe cada porta num protocolo.
+
+O custo, aos preços de referência \emph{pay-as-you-go}, é linear nos recursos: 0,057,
+0,119 e 0,238~USD/hora. O tamanho com melhor CPU por dólar é 1~vCPU
+($\approx$19\,700~ev/s por USD/hora); 2 e 4~vCPU dão $\approx$11\,500--11\,800, porque
+o segundo vCPU de cada núcleo é apenas a thread SMT irmã e custa o mesmo que o primeiro. Toda a campanha cloud (incluindo 2,7~horas dos testes do
+projeto 1) custou $\approx$0,50~USD, descontados do crédito Azure for Students.
+
+\section{Discussão}
+\textbf{Onde está o custo da virtualização.} Os resultados confirmam e atualizam
+Felter et al.~\cite{felter2015}: um container não tem custo de CPU nem de memória, porque
+os processos correm diretamente no kernel do host e o cgroup apenas contabiliza o tempo
+consumido. As VMs pagam 5--15\% pela tradução de endereços em dois níveis e pelas saídas
+para o hypervisor. No disco, as VMs dependem da cache do host; o container usa o mesmo SSD, sem camadas.
+
+\textbf{Medir bem é a parte difícil.} O perfil de energia do projeto~1, o SSD externo em
+USB~2.0 e a cache do host nas VMs teriam invertido conclusões, e nenhum vem da tecnologia
+medida. Por isso os scripts registam o ambiente de cada execução.
+
+\textbf{Um container não é uma VM pequena.} O \texttt{-{}-cpus=2} reproduz a quota de uma VM
+de 2~vCPU, mas não o seu isolamento. Uma VM tem memória reservada e núcleos virtuais
+próprios, enquanto o container partilha a cache, o barramento de memória, a pilha de rede
+e o disco com todos os outros. A quota também não equivale a ter 2~CPUs: no
+Geekbench multi-core rende 43\% menos do que 2 núcleos P fixos com \texttt{-{}-cpuset-cpus}.
+Em produção, isto aconselha limites em todos os containers,
+\texttt{-{}-cpuset-cpus} para cargas sensíveis e \texttt{io.max} para o disco.
+
+\textbf{Comparação com a dissertação de base.} Os resultados confirmam as conclusões de
+Louro~\cite{louro2018}: o container supera o hypervisor em CPU, memória, ficheiros e rede,
+e o seu ponto fraco é o isolamento, que ele deixou para trabalho futuro e que aqui medimos
+(vizinho ruidoso). O ACI corresponde ao seu caso ``Docker nested'' (um container dentro de
+uma VM): em ambos o container perde desempenho face ao container nativo, mas no ACI a perda
+vem sobretudo do hardware atribuído (um núcleo SMT e disco remoto), não da camada de
+virtualização. Os tempos de migração de~\cite{louro2018} não se aplicam: não usamos um cluster.
+
+\textbf{Escolher o tamanho no ACI.} Como 2~vCPU são um núcleo com SMT, uma aplicação
+de CPU com duas threads corre quase tão depressa em 1~vCPU como em 2, a metade do preço.
+Para cargas de disco, nenhum tamanho do ACI se aproxima de um SSD local, e o armazenamento
+deve ir para um serviço próprio (Azure Files, base de dados gerida).
+
+\section{Ameaças à Validade}
+O portátil tem turbo e núcleos híbridos, pelo que a CPU varia 2--4\% entre dias; por isso
+as comparações são feitas dentro da mesma execução. Uma primeira execução foi descartada
+porque o SSD externo arrancou ligado em USB~2.0 (480~Mbit/s, $\approx$40~MiB/s): todos os
+testes de disco foram repetidos com o SSD a 10~Gbit/s, com uma verificação automática da
+velocidade no início do script. Pelo mesmo critério repetimos uma execução do Geekbench
+(perfil de energia alterado a meio) e uma do Wi-Fi (falhas intermitentes do servidor). As VMs do projeto 1 foram medidas noutra data, com a mesma
+máquina mas outra versão do sistema convidado, e o VMware correu sobre Windows, não sobre
+Ubuntu. O sysbench cpu mede apenas aritmética inteira, o que o Geekbench compensa em
+parte. O teste Wi-Fi depende do sinal e da ocupação do canal, que variam de minuto para
+minuto; por isso as configurações alternam em cada repetição e o script regista o sinal
+e o ping antes de começar. No ACI não se controla o hardware atribuído,
+e os preços usados são de referência e devem ser confirmados para a região.
+
+\section{Conclusões}
+Um container Docker local tem desempenho nativo: as diferenças em CPU, memória, disco e GPU
+ficam abaixo de 1\%, enquanto as VMs do projeto 1 custam 5--10\% em CPU e até 15\% em
+memória. Também é muito mais leve: arranca em 230~ms e ocupa 5~MiB de RAM. Das opções do
+Docker, só a rede bridge tem custo mensurável (6--8\% face ao nativo), e só em memória:
+numa rede Wi-Fi real a diferença desaparece. O armazenamento em overlayfs, volume ou bind mount é indiferente para o desempenho. Estes
+resultados confirmam, com hardware e software de 2026, as conclusões de
+Louro~\cite{louro2018}.
+
+O ponto fraco dos containers é o isolamento: os limites de cgroups são exatos, mas um
+vizinho ruidoso retira até 25\% de CPU e 70\% de rede a um container limitado, e a
+quota \texttt{-{}-cpus} pode penalizar programas multi-thread. No Azure, o mesmo container corre dentro de uma VM em hardware
+partilhado: 2~vCPU equivalem a um núcleo físico e o disco é 10--100$\times$ mais lento, em
+troca de melhor rede e de cêntimos por hora.
+
+Como trabalho futuro, propõe-se repetir a comparação com Kubernetes gerido (AKS) e
+Azure Files.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{9}
+\bibitem{docker} Docker, [Online]. Available: \url{https://www.docker.com/}. [Accessed: Oct. 26, 2025].
+\bibitem{dockerstart} ``Get Started with Docker Today,'' [Online]. Available: \url{https://www.docker.com/get-started/}. [Accessed: Sep. 26, 2025].
+\bibitem{docker101} ``Short Workshop -- Docker 101,'' [Online]. Available: \url{https://hackmd.io/@UBI/By9J2raC0}. [Accessed: Oct. 26, 2025].
+\bibitem{louro2018} A. Louro, ``Comparação do Desempenho de Infraestruturas Virtualizadas de Elevada Disponibilidade Usando Hypervisors Nativos ou Containers,'' M.Sc. dissertation, Dept. Eng. Informática, Univ. Beira Interior, Covilhã, Portugal, 2018. [Online]. Available: \url{https://ubibliorum.ubi.pt/handle/10400.6/9837}.
+\bibitem{felter2015} W. Felter, A. Ferreira, R. Rajamony, and J. Rubio, ``An updated performance comparison of virtual machines and Linux containers,'' in \emph{Proc. IEEE ISPASS}, 2015, pp. 171--172.
+\bibitem{morabito2015} R. Morabito, J. Kjällman, and M. Komu, ``Hypervisors vs. lightweight virtualization: A performance comparison,'' in \emph{Proc. IEEE IC2E}, 2015, pp. 386--393.
+\end{thebibliography}
+
+\end{document}

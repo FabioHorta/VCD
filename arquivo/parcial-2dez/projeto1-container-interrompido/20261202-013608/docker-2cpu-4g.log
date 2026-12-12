@@ -1,0 +1,8 @@
+### LABEL=p1-docker-2cpu-4g date=2026-12-02T01:36:08+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728068
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1/5 01:36:09

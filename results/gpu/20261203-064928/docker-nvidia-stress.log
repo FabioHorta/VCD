@@ -1,0 +1,26 @@
+### gpu: plataforma 0 dispositivo 0: NVIDIA GeForce RTX 4060 Laptop GPU [nvidia]
+### gpu peak nvidia rep 1 11:01:32
+RESULT,docker-gpu@stress,1,gpu,nvidia_h2d_GBps,6.62,GB/s
+RESULT,docker-gpu@stress,1,gpu,nvidia_d2h_GBps,5.71,GB/s
+RESULT,docker-gpu@stress,1,gpu,nvidia_launch_latency_us,6.63,us
+RESULT,docker-gpu@stress,1,gpu,nvidia_dp_GFLOPS,250.42,GFLOPS
+RESULT,docker-gpu@stress,1,gpu,nvidia_sp_GFLOPS,15466.7,GFLOPS
+RESULT,docker-gpu@stress,1,gpu,nvidia_mem_GBps,246.41,GB/s
+RESULT,docker-gpu@stress,1,gpu,nvidia_int_GIOPS,7892.5,GIOPS
+### gpu peak nvidia rep 2 11:02:28
+RESULT,docker-gpu@stress,2,gpu,nvidia_h2d_GBps,4.74,GB/s
+RESULT,docker-gpu@stress,2,gpu,nvidia_d2h_GBps,4.43,GB/s
+RESULT,docker-gpu@stress,2,gpu,nvidia_launch_latency_us,6.27,us
+RESULT,docker-gpu@stress,2,gpu,nvidia_dp_GFLOPS,250.11,GFLOPS
+RESULT,docker-gpu@stress,2,gpu,nvidia_sp_GFLOPS,15359.4,GFLOPS
+RESULT,docker-gpu@stress,2,gpu,nvidia_mem_GBps,246.42,GB/s
+RESULT,docker-gpu@stress,2,gpu,nvidia_int_GIOPS,7780.58,GIOPS
+### gpu peak nvidia rep 3 11:03:22
+RESULT,docker-gpu@stress,3,gpu,nvidia_h2d_GBps,5.83,GB/s
+RESULT,docker-gpu@stress,3,gpu,nvidia_d2h_GBps,5.59,GB/s
+RESULT,docker-gpu@stress,3,gpu,nvidia_launch_latency_us,6.47,us
+RESULT,docker-gpu@stress,3,gpu,nvidia_dp_GFLOPS,250.3,GFLOPS
+RESULT,docker-gpu@stress,3,gpu,nvidia_sp_GFLOPS,15486,GFLOPS
+RESULT,docker-gpu@stress,3,gpu,nvidia_mem_GBps,246.4,GB/s
+RESULT,docker-gpu@stress,3,gpu,nvidia_int_GIOPS,7795.96,GIOPS
+### done gpu 2026-12-03T11:04:16+00:00

@@ -1,0 +1,3 @@
+# só a pasta bench/ entra nas imagens
+*
+!bench/

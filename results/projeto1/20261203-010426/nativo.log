@@ -1,0 +1,36 @@
+### LABEL=p1-agora-nativo date=2026-12-03T01:15:21+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### disco_leitura rep 1/5 01:15:22
+RESULT,p1-agora-nativo,1,projeto1,disk_read_MiBps,689.8385019302368,MiB/s
+RESULT,p1-agora-nativo,1,projeto1,disk_read_lat_ms,1.448847471383,ms
+### disco_leitura rep 2/5 01:16:27
+RESULT,p1-agora-nativo,2,projeto1,disk_read_MiBps,689.3436880111694,MiB/s
+RESULT,p1-agora-nativo,2,projeto1,disk_read_lat_ms,1.4499330671389998,ms
+### disco_leitura rep 3/5 01:17:33
+RESULT,p1-agora-nativo,3,projeto1,disk_read_MiBps,689.0551815032959,MiB/s
+RESULT,p1-agora-nativo,3,projeto1,disk_read_lat_ms,1.450590297262,ms
+### disco_leitura rep 4/5 01:18:38
+RESULT,p1-agora-nativo,4,projeto1,disk_read_MiBps,687.8270721435547,MiB/s
+RESULT,p1-agora-nativo,4,projeto1,disk_read_lat_ms,1.453108735577,ms
+### disco_leitura rep 5/5 01:19:43
+RESULT,p1-agora-nativo,5,projeto1,disk_read_MiBps,687.677077293396,MiB/s
+RESULT,p1-agora-nativo,5,projeto1,disk_read_lat_ms,1.453432076366,ms
+### disco_escrita rep 1/5 01:20:49
+RESULT,p1-agora-nativo,1,projeto1,disk_write_MiBps,759.1873464584351,MiB/s
+RESULT,p1-agora-nativo,1,projeto1,disk_write_lat_ms,1.31624009589,ms
+### disco_escrita rep 2/5 01:21:54
+RESULT,p1-agora-nativo,2,projeto1,disk_write_MiBps,754.1707630157471,MiB/s
+RESULT,p1-agora-nativo,2,projeto1,disk_write_lat_ms,1.325013070032,ms
+### disco_escrita rep 3/5 01:22:59
+RESULT,p1-agora-nativo,3,projeto1,disk_write_MiBps,756.0040664672852,MiB/s
+RESULT,p1-agora-nativo,3,projeto1,disk_write_lat_ms,1.321795285443,ms
+### disco_escrita rep 4/5 01:24:05
+RESULT,p1-agora-nativo,4,projeto1,disk_write_MiBps,757.2207126617432,MiB/s
+RESULT,p1-agora-nativo,4,projeto1,disk_write_lat_ms,1.319750356275,ms
+### disco_escrita rep 5/5 01:25:10
+RESULT,p1-agora-nativo,5,projeto1,disk_write_MiBps,758.9206838607788,MiB/s
+RESULT,p1-agora-nativo,5,projeto1,disk_write_lat_ms,1.316823631918,ms
+### done 2026-12-03T01:26:15+00:00

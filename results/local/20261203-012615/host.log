@@ -1,0 +1,131 @@
+### LABEL=host date=2026-12-03T01:26:16+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 01:26:16
+RESULT,host,1,fileio,seqread_MiBps,1015.5375690460205,MiB/s
+RESULT,host,1,fileio,seqread_iops,1015.537570,IOPS
+RESULT,host,1,fileio,seqread_lat_us,15723.86635721,us
+RESULT,host,1,fileio,seqwrite_MiBps,969.3806190490723,MiB/s
+RESULT,host,1,fileio,seqwrite_iops,969.380619,IOPS
+RESULT,host,1,fileio,seqwrite_lat_us,16440.050868553,us
+RESULT,host,1,fileio,randread_MiBps,224.49229049682617,MiB/s
+RESULT,host,1,fileio,randread_iops,57470.026499,IOPS
+RESULT,host,1,fileio,randread_lat_us,554.058279196,us
+RESULT,host,1,fileio,randwrite_MiBps,252.59947872161865,MiB/s
+RESULT,host,1,fileio,randwrite_iops,64665.466727,IOPS
+RESULT,host,1,fileio,randwrite_lat_us,490.816036248,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,1,stress,cpu_bogops,29757.776912,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,1,stress,vm_bogops,145970.179109,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,1,stress,hdd_bogops,26402.805152,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,1,stress,switch_bogops,6426691.753156,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,1,stress,sock_bogops,5638.292122,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,1,stress,fork_bogops,36425.039706,bogo-ops/s
+### rep 2/5 01:29:39
+RESULT,host,2,fileio,seqread_MiBps,1015.1378889083862,MiB/s
+RESULT,host,2,fileio,seqread_iops,1015.137890,IOPS
+RESULT,host,2,fileio,seqread_lat_us,15728.250587479999,us
+RESULT,host,2,fileio,seqwrite_MiBps,944.844123840332,MiB/s
+RESULT,host,2,fileio,seqwrite_iops,944.844125,IOPS
+RESULT,host,2,fileio,seqwrite_lat_us,16864.309433217,us
+RESULT,host,2,fileio,randread_MiBps,226.52949333190918,MiB/s
+RESULT,host,2,fileio,randread_iops,57991.550422,IOPS
+RESULT,host,2,fileio,randread_lat_us,549.077722493,us
+RESULT,host,2,fileio,randwrite_MiBps,253.77422523498535,MiB/s
+RESULT,host,2,fileio,randwrite_iops,64966.201690,IOPS
+RESULT,host,2,fileio,randwrite_lat_us,488.511464069,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,2,stress,cpu_bogops,28837.395071,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,2,stress,vm_bogops,145970.600363,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,2,stress,hdd_bogops,22758.103316,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,2,stress,switch_bogops,6346416.225546,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,2,stress,sock_bogops,5731.426573,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,2,stress,fork_bogops,36430.634645,bogo-ops/s
+### rep 3/5 01:33:02
+RESULT,host,3,fileio,seqread_MiBps,1015.3884582519531,MiB/s
+RESULT,host,3,fileio,seqread_iops,1015.388459,IOPS
+RESULT,host,3,fileio,seqread_lat_us,15722.667178861,us
+RESULT,host,3,fileio,seqwrite_MiBps,940.3976812362671,MiB/s
+RESULT,host,3,fileio,seqwrite_iops,940.397682,IOPS
+RESULT,host,3,fileio,seqwrite_lat_us,16946.729700631997,us
+RESULT,host,3,fileio,randread_MiBps,225.89866542816162,MiB/s
+RESULT,host,3,fileio,randread_iops,57830.058497,IOPS
+RESULT,host,3,fileio,randread_lat_us,550.8600425569999,us
+RESULT,host,3,fileio,randwrite_MiBps,252.04677200317383,MiB/s
+RESULT,host,3,fileio,randwrite_iops,64523.973801,IOPS
+RESULT,host,3,fileio,randwrite_lat_us,492.167156234,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,3,stress,cpu_bogops,28925.736630,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,3,stress,vm_bogops,145960.065472,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,3,stress,hdd_bogops,22363.697786,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,3,stress,switch_bogops,6145103.925595,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,3,stress,sock_bogops,5582.827011,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,3,stress,fork_bogops,36379.093027,bogo-ops/s
+### rep 4/5 01:36:26
+RESULT,host,4,fileio,seqread_MiBps,1015.2378091812134,MiB/s
+RESULT,host,4,fileio,seqread_iops,1015.237810,IOPS
+RESULT,host,4,fileio,seqread_lat_us,15727.914782589,us
+RESULT,host,4,fileio,seqwrite_MiBps,942.6958427429199,MiB/s
+RESULT,host,4,fileio,seqwrite_iops,942.695843,IOPS
+RESULT,host,4,fileio,seqwrite_lat_us,16902.775281626,us
+RESULT,host,4,fileio,randread_MiBps,225.9629201889038,MiB/s
+RESULT,host,4,fileio,randread_iops,57846.507675,IOPS
+RESULT,host,4,fileio,randread_lat_us,550.385237111,us
+RESULT,host,4,fileio,randwrite_MiBps,250.56129932403564,MiB/s
+RESULT,host,4,fileio,randwrite_iops,64143.692815,IOPS
+RESULT,host,4,fileio,randwrite_lat_us,494.87123328599995,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,4,stress,cpu_bogops,28809.559375,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,4,stress,vm_bogops,145969.511973,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,4,stress,hdd_bogops,20272.132004,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,4,stress,switch_bogops,5734269.055953,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,4,stress,sock_bogops,5691.449823,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,4,stress,fork_bogops,36388.947719,bogo-ops/s
+### rep 5/5 01:39:50
+RESULT,host,5,fileio,seqread_MiBps,1011.2410068511963,MiB/s
+RESULT,host,5,fileio,seqread_iops,1011.241007,IOPS
+RESULT,host,5,fileio,seqread_lat_us,15790.302071884,us
+RESULT,host,5,fileio,seqwrite_MiBps,943.6422681808472,MiB/s
+RESULT,host,5,fileio,seqwrite_iops,943.642268,IOPS
+RESULT,host,5,fileio,seqwrite_lat_us,16888.251565680002,us
+RESULT,host,5,fileio,randread_MiBps,225.20241165161133,MiB/s
+RESULT,host,5,fileio,randread_iops,57651.817409,IOPS
+RESULT,host,5,fileio,randread_lat_us,552.3533793800001,us
+RESULT,host,5,fileio,randwrite_MiBps,249.7679796218872,MiB/s
+RESULT,host,5,fileio,randwrite_iops,63940.602970,IOPS
+RESULT,host,5,fileio,randwrite_lat_us,496.655921395,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,5,stress,cpu_bogops,28399.752473,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,5,stress,vm_bogops,145920.852406,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,5,stress,hdd_bogops,25997.534050,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,5,stress,switch_bogops,6333309.755626,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,5,stress,sock_bogops,5705.967802,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,5,stress,fork_bogops,35832.332488,bogo-ops/s
+### done 2026-12-03T01:43:13+00:00

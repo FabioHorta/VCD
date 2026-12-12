@@ -1,0 +1,65 @@
+### LABEL=lan-nativo-srvwsl date=2026-12-11T12:17:02+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:17:03
+RESULT,lan-nativo-srvwsl,1,net,tcp_Mbps,24.791154961258414,Mbit/s
+RESULT,lan-nativo-srvwsl,1,net,tcp_retrans,5,count
+RESULT,lan-nativo-srvwsl,1,net,tcp_rtt_us,31004,us
+RESULT,lan-nativo-srvwsl,1,net,tcp_rev_Mbps,23.381969313573947,Mbit/s
+RESULT,lan-nativo-srvwsl,1,net,udp_jitter_ms,1.1308347699258725,ms
+RESULT,lan-nativo-srvwsl,1,net,udp_loss_pct,0,%
+### done 2026-12-11T12:18:07+00:00
+### LABEL=lan-nativo-srvwsl date=2026-12-11T12:20:12+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:20:12
+RESULT,lan-nativo-srvwsl,2,net,tcp_Mbps,25.933823534922556,Mbit/s
+RESULT,lan-nativo-srvwsl,2,net,tcp_retrans,8,count
+RESULT,lan-nativo-srvwsl,2,net,tcp_rtt_us,34566,us
+RESULT,lan-nativo-srvwsl,2,net,tcp_rev_Mbps,24.48290916072345,Mbit/s
+RESULT,lan-nativo-srvwsl,2,net,udp_jitter_ms,null,ms
+RESULT,lan-nativo-srvwsl,2,net,udp_loss_pct,null,%
+### done 2026-12-11T12:20:58+00:00
+### LABEL=lan-nativo-srvwsl date=2026-12-11T12:22:44+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:22:44
+RESULT,lan-nativo-srvwsl,3,net,tcp_Mbps,19.794801774672454,Mbit/s
+RESULT,lan-nativo-srvwsl,3,net,tcp_retrans,7,count
+RESULT,lan-nativo-srvwsl,3,net,tcp_rtt_us,39119,us
+RESULT,lan-nativo-srvwsl,3,net,tcp_rev_Mbps,21.232567337897,Mbit/s
+RESULT,lan-nativo-srvwsl,3,net,udp_jitter_ms,0.949178833895488,ms
+RESULT,lan-nativo-srvwsl,3,net,udp_loss_pct,0,%
+### done 2026-12-11T12:23:47+00:00
+### LABEL=lan-nativo-srvwsl date=2026-12-11T12:25:30+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:25:30
+RESULT,lan-nativo-srvwsl,4,net,tcp_Mbps,26.329063332011938,Mbit/s
+RESULT,lan-nativo-srvwsl,4,net,tcp_retrans,2,count
+RESULT,lan-nativo-srvwsl,4,net,tcp_rtt_us,39103,us
+RESULT,lan-nativo-srvwsl,4,net,tcp_rev_Mbps,23.329562036040564,Mbit/s
+RESULT,lan-nativo-srvwsl,4,net,udp_jitter_ms,0.599353028674395,ms
+RESULT,lan-nativo-srvwsl,4,net,udp_loss_pct,0,%
+### done 2026-12-11T12:26:34+00:00
+### LABEL=lan-nativo-srvwsl date=2026-12-11T12:28:59+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:28:59
+RESULT,lan-nativo-srvwsl,5,net,tcp_Mbps,28.577150707974205,Mbit/s
+RESULT,lan-nativo-srvwsl,5,net,tcp_retrans,0,count
+RESULT,lan-nativo-srvwsl,5,net,tcp_rtt_us,41750,us
+RESULT,lan-nativo-srvwsl,5,net,tcp_rev_Mbps,28.62463488775409,Mbit/s
+RESULT,lan-nativo-srvwsl,5,net,udp_jitter_ms,0.432865446888368,ms
+RESULT,lan-nativo-srvwsl,5,net,udp_loss_pct,0,%
+### done 2026-12-11T12:30:02+00:00

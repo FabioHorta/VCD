@@ -1,0 +1,5 @@
+2026-12-03T01:04:26+00:00
+perfil de energia: performance
+AC: 1
+P1_TESTS=disco_leitura disco_escrita REPS=5 P1_DURATION=600 P1_DISK_DURATION=60 P1_PAUSE=5 CONFIGS=docker-2cpu-4g nativo
+imagem sha256:e9c19a6718a96bf998bb0ee7a3cd7104802282ae6d288b59b45a2116033dc8ce

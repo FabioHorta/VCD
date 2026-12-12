@@ -1,0 +1,67 @@
+### LABEL=p1-azure-2cpu-4g date=2026-12-02T01:42:22+00:00 kernel=6.1.158.2-microsoft-standard
+### cpu=AMD EPYC 9V74 80-Core Processor nproc=2
+### mem_total_kb=4031584
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1/5 01:42:25
+RESULT,p1-azure-2cpu-4g,1,projeto1,cpu_t1_evps,1160.82,ev/s
+### cpu_1_thread rep 2/5 01:52:30
+RESULT,p1-azure-2cpu-4g,2,projeto1,cpu_t1_evps,1114.05,ev/s
+### cpu_1_thread rep 3/5 02:02:35
+RESULT,p1-azure-2cpu-4g,3,projeto1,cpu_t1_evps,1164.67,ev/s
+### cpu_1_thread rep 4/5 02:12:40
+RESULT,p1-azure-2cpu-4g,4,projeto1,cpu_t1_evps,1161.9,ev/s
+### cpu_1_thread rep 5/5 02:22:45
+RESULT,p1-azure-2cpu-4g,5,projeto1,cpu_t1_evps,1132.93,ev/s
+### cpu_2_threads rep 1/5 02:32:50
+RESULT,p1-azure-2cpu-4g,1,projeto1,cpu_t2_evps,1142.63,ev/s
+### cpu_2_threads rep 2/5 02:42:55
+RESULT,p1-azure-2cpu-4g,2,projeto1,cpu_t2_evps,1149.11,ev/s
+### cpu_2_threads rep 3/5 02:53:00
+RESULT,p1-azure-2cpu-4g,3,projeto1,cpu_t2_evps,1145.36,ev/s
+### cpu_2_threads rep 4/5 03:03:05
+RESULT,p1-azure-2cpu-4g,4,projeto1,cpu_t2_evps,1197.32,ev/s
+### cpu_2_threads rep 5/5 03:13:10
+RESULT,p1-azure-2cpu-4g,5,projeto1,cpu_t2_evps,1145.76,ev/s
+### memoria rep 1/5 03:23:15
+RESULT,p1-azure-2cpu-4g,1,projeto1,mem_MiBps,7549.49,MiB/s
+### memoria rep 2/5 03:33:20
+RESULT,p1-azure-2cpu-4g,2,projeto1,mem_MiBps,7601.08,MiB/s
+### memoria rep 3/5 03:43:25
+RESULT,p1-azure-2cpu-4g,3,projeto1,mem_MiBps,7672.18,MiB/s
+### memoria rep 4/5 03:53:30
+RESULT,p1-azure-2cpu-4g,4,projeto1,mem_MiBps,7618.64,MiB/s
+### memoria rep 5/5 04:03:35
+RESULT,p1-azure-2cpu-4g,5,projeto1,mem_MiBps,7785.72,MiB/s
+### disco_leitura rep 1/5 04:13:40
+RESULT,p1-azure-2cpu-4g,1,projeto1,disk_read_MiBps,769.6627340316772,MiB/s
+RESULT,p1-azure-2cpu-4g,1,projeto1,disk_read_lat_ms,1.2978524233909998,ms
+### disco_leitura rep 2/5 04:14:45
+RESULT,p1-azure-2cpu-4g,2,projeto1,disk_read_MiBps,778.7203540802002,MiB/s
+RESULT,p1-azure-2cpu-4g,2,projeto1,disk_read_lat_ms,1.282568802136,ms
+### disco_leitura rep 3/5 04:15:51
+RESULT,p1-azure-2cpu-4g,3,projeto1,disk_read_MiBps,126.56455707550049,MiB/s
+RESULT,p1-azure-2cpu-4g,3,projeto1,disk_read_lat_ms,7.8989236698709995,ms
+### disco_leitura rep 4/5 04:16:56
+RESULT,p1-azure-2cpu-4g,4,projeto1,disk_read_MiBps,542.9075880050659,MiB/s
+RESULT,p1-azure-2cpu-4g,4,projeto1,disk_read_lat_ms,1.84031993551,ms
+### disco_leitura rep 5/5 04:18:01
+RESULT,p1-azure-2cpu-4g,5,projeto1,disk_read_MiBps,490.7591028213501,MiB/s
+RESULT,p1-azure-2cpu-4g,5,projeto1,disk_read_lat_ms,2.036136782328,ms
+### disco_escrita rep 1/5 04:19:07
+RESULT,p1-azure-2cpu-4g,1,projeto1,disk_write_MiBps,66.30137825012207,MiB/s
+RESULT,p1-azure-2cpu-4g,1,projeto1,disk_write_lat_ms,15.079105866365001,ms
+### disco_escrita rep 2/5 04:20:12
+RESULT,p1-azure-2cpu-4g,2,projeto1,disk_write_MiBps,67.46084594726562,MiB/s
+RESULT,p1-azure-2cpu-4g,2,projeto1,disk_write_lat_ms,14.82007329958,ms
+### disco_escrita rep 3/5 04:21:18
+RESULT,p1-azure-2cpu-4g,3,projeto1,disk_write_MiBps,67.87993907928467,MiB/s
+RESULT,p1-azure-2cpu-4g,3,projeto1,disk_write_lat_ms,14.728617091088001,ms
+### disco_escrita rep 4/5 04:22:23
+RESULT,p1-azure-2cpu-4g,4,projeto1,disk_write_MiBps,68.71437549591064,MiB/s
+RESULT,p1-azure-2cpu-4g,4,projeto1,disk_write_lat_ms,14.549800492602,ms
+### disco_escrita rep 5/5 04:23:28
+RESULT,p1-azure-2cpu-4g,5,projeto1,disk_write_MiBps,69.66550540924072,MiB/s
+RESULT,p1-azure-2cpu-4g,5,projeto1,disk_write_lat_ms,14.351138100479,ms
+### done 2026-12-02T04:24:33+00:00
+

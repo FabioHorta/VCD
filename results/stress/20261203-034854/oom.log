@@ -1,0 +1,19 @@
+RESULT,alloc-256M,1,oom,oom_kills,0,count
+RESULT,alloc-256M,1,oom,bogops,97154.5,bogo-ops/s
+RESULT,alloc-256M,2,oom,oom_kills,0,count
+RESULT,alloc-256M,2,oom,bogops,97164.2,bogo-ops/s
+RESULT,alloc-256M,3,oom,oom_kills,0,count
+RESULT,alloc-256M,3,oom,bogops,97141.3,bogo-ops/s
+RESULT,alloc-448M,1,oom,oom_kills,0,count
+RESULT,alloc-448M,1,oom,bogops,167597,bogo-ops/s
+RESULT,alloc-448M,2,oom,oom_kills,0,count
+RESULT,alloc-448M,2,oom,bogops,161977,bogo-ops/s
+RESULT,alloc-448M,3,oom,oom_kills,0,count
+RESULT,alloc-448M,3,oom,bogops,168501,bogo-ops/s
+RESULT,alloc-640M,1,oom,oom_kills,255,count
+RESULT,alloc-640M,1,oom,bogops,0,bogo-ops/s
+RESULT,alloc-640M,2,oom,oom_kills,145,count
+RESULT,alloc-640M,2,oom,bogops,0,bogo-ops/s
+RESULT,alloc-640M,3,oom,oom_kills,255,count
+RESULT,alloc-640M,3,oom,bogops,0,bogo-ops/s
+### done oom

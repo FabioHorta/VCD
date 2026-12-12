@@ -1,0 +1,77 @@
+### LABEL=lan-hostnet-srvwsl date=2026-12-11T12:19:02+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:19:02
+RESULT,lan-hostnet-srvwsl,1,net,tcp_Mbps,26.43193878170893,Mbit/s
+RESULT,lan-hostnet-srvwsl,1,net,tcp_retrans,7,count
+RESULT,lan-hostnet-srvwsl,1,net,tcp_rtt_us,51609,us
+RESULT,lan-hostnet-srvwsl,1,net,tcp_rev_Mbps,27.73333482658588,Mbit/s
+RESULT,lan-hostnet-srvwsl,1,net,udp_jitter_ms,0.66232834647875682,ms
+RESULT,lan-hostnet-srvwsl,1,net,udp_loss_pct,0,%
+### done 2026-12-11T12:20:07+00:00
+### LABEL=lan-hostnet-srvwsl date=2026-12-11T12:21:53+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:21:53
+RESULT,lan-hostnet-srvwsl,2,net,tcp_Mbps,28.634100590538218,Mbit/s
+RESULT,lan-hostnet-srvwsl,2,net,tcp_retrans,2,count
+RESULT,lan-hostnet-srvwsl,2,net,tcp_rtt_us,41267,us
+RESULT,lan-hostnet-srvwsl,2,net,tcp_rev_Mbps,19.187884506957893,Mbit/s
+RESULT,lan-hostnet-srvwsl,2,net,udp_jitter_ms,null,ms
+RESULT,lan-hostnet-srvwsl,2,net,udp_loss_pct,null,%
+### done 2026-12-11T12:22:39+00:00
+### LABEL=lan-hostnet-srvwsl date=2026-12-11T12:24:21+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:24:21
+RESULT,lan-hostnet-srvwsl,3,net,tcp_Mbps,23.248829800233473,Mbit/s
+RESULT,lan-hostnet-srvwsl,3,net,tcp_retrans,14,count
+RESULT,lan-hostnet-srvwsl,3,net,tcp_rtt_us,35457,us
+RESULT,lan-hostnet-srvwsl,3,net,tcp_rev_Mbps,25.321794932753246,Mbit/s
+RESULT,lan-hostnet-srvwsl,3,net,udp_jitter_ms,0.48331713478878463,ms
+RESULT,lan-hostnet-srvwsl,3,net,udp_loss_pct,0,%
+### done 2026-12-11T12:25:25+00:00
+### LABEL=lan-hostnet-srvwsl date=2026-12-11T12:27:50+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:27:50
+RESULT,lan-hostnet-srvwsl,4,net,tcp_Mbps,29.35986172018461,Mbit/s
+RESULT,lan-hostnet-srvwsl,4,net,tcp_retrans,0,count
+RESULT,lan-hostnet-srvwsl,4,net,tcp_rtt_us,48642,us
+RESULT,lan-hostnet-srvwsl,4,net,tcp_rev_Mbps,25.68872480886032,Mbit/s
+RESULT,lan-hostnet-srvwsl,4,net,udp_jitter_ms,0.93790608699014277,ms
+RESULT,lan-hostnet-srvwsl,4,net,udp_loss_pct,0,%
+### done 2026-12-11T12:28:54+00:00
+### LABEL=lan-hostnet-srvwsl date=2026-12-11T12:31:18+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:31:18
+jq: error (at <stdin>:11): null (null) and number (1E+6) cannot be divided
+RESULT,lan-hostnet-srvwsl,5,net,tcp_Mbps,,Mbit/s
+RESULT,lan-hostnet-srvwsl,5,net,tcp_retrans,null,count
+jq: error (at <stdin>:11): Cannot iterate over null (null)
+RESULT,lan-hostnet-srvwsl,5,net,tcp_rtt_us,,us
+RESULT,lan-hostnet-srvwsl,5,net,tcp_rev_Mbps,20.131530827697105,Mbit/s
+RESULT,lan-hostnet-srvwsl,5,net,udp_jitter_ms,1.43631966493686,ms
+RESULT,lan-hostnet-srvwsl,5,net,udp_loss_pct,0,%
+### done 2026-12-11T12:32:00+00:00

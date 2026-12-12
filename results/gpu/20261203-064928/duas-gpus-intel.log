@@ -1,0 +1,27 @@
+### gpu: plataforma 0 dispositivo 0: Intel(R) Arc(TM) Graphics [intel]
+### gpu burn intel: 3 processos, 120s
+RESULT,duas-gpus-intel-burn-t+0005s,1,gpuburn,clock_MHz,1300,MHz
+RESULT,duas-gpus-intel-burn-t+0010s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0015s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0020s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0025s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0030s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0035s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0040s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0045s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0050s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0055s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0060s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0065s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0071s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0076s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0081s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0086s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0091s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0096s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0101s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0106s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0111s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0116s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,duas-gpus-intel-burn-t+0121s,1,gpuburn,clock_MHz,2250,MHz
+### done gpu 2026-12-03T07:21:48+00:00

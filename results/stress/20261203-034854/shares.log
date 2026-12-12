@@ -1,0 +1,10 @@
+RESULT,shares-1024,1,shares,cpu_cores_used,2.719,cores
+RESULT,shares-512,1,shares,cpu_cores_used,1.401,cores
+RESULT,shares-ratio,1,shares,ratio_1024_over_512,1.940,x
+RESULT,shares-1024,2,shares,cpu_cores_used,2.755,cores
+RESULT,shares-512,2,shares,cpu_cores_used,1.328,cores
+RESULT,shares-ratio,2,shares,ratio_1024_over_512,2.075,x
+RESULT,shares-1024,3,shares,cpu_cores_used,2.827,cores
+RESULT,shares-512,3,shares,cpu_cores_used,1.259,cores
+RESULT,shares-ratio,3,shares,ratio_1024_over_512,2.246,x
+### done shares

@@ -1,0 +1,10 @@
+RESULT,core-P,1,cpuset,bogops_1worker,3350.18,bogo-ops/s
+RESULT,core-P,2,cpuset,bogops_1worker,3353.91,bogo-ops/s
+RESULT,core-P,3,cpuset,bogops_1worker,3352.51,bogo-ops/s
+RESULT,core-E,1,cpuset,bogops_1worker,3182.31,bogo-ops/s
+RESULT,core-E,2,cpuset,bogops_1worker,3195.34,bogo-ops/s
+RESULT,core-E,3,cpuset,bogops_1worker,3159.02,bogo-ops/s
+RESULT,core-LPE,1,cpuset,bogops_1worker,2134.21,bogo-ops/s
+RESULT,core-LPE,2,cpuset,bogops_1worker,2142.19,bogo-ops/s
+RESULT,core-LPE,3,cpuset,bogops_1worker,2134.47,bogo-ops/s
+### done cpuset

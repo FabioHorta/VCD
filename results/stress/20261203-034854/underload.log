@@ -1,0 +1,610 @@
+### carga de fundo: idle (nenhuma)
+### LABEL=carga-idle date=2026-12-03T03:48:57+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 03:48:57
+RESULT,carga-idle,1,cpu,events_per_sec_t1,1427.59,ev/s
+RESULT,carga-idle,1,cpu,events_per_sec_t22,19556.14,ev/s
+RESULT,carga-idle,1,mem,read_MiBps_t1,62737.46,MiB/s
+RESULT,carga-idle,1,mem,read_MiBps_t22,565032.93,MiB/s
+RESULT,carga-idle,1,mem,write_MiBps_t1,44520.45,MiB/s
+RESULT,carga-idle,1,mem,write_MiBps_t22,147686.43,MiB/s
+RESULT,carga-idle,1,mem,rnd4k_read_MiBps_t1,4610.80,MiB/s
+RESULT,carga-idle,1,fileio,seqread_MiBps,1015.1172075271606,MiB/s
+RESULT,carga-idle,1,fileio,seqread_iops,1015.117208,IOPS
+RESULT,carga-idle,1,fileio,seqread_lat_us,15729.716757987,us
+RESULT,carga-idle,1,fileio,seqwrite_MiBps,928.0053272247314,MiB/s
+RESULT,carga-idle,1,fileio,seqwrite_iops,928.005328,IOPS
+RESULT,carga-idle,1,fileio,seqwrite_lat_us,17172.982869671,us
+RESULT,carga-idle,1,fileio,randread_MiBps,225.84718227386475,MiB/s
+RESULT,carga-idle,1,fileio,randread_iops,57816.878875,IOPS
+RESULT,carga-idle,1,fileio,randread_lat_us,550.548407565,us
+RESULT,carga-idle,1,fileio,randwrite_MiBps,252.0537691116333,MiB/s
+RESULT,carga-idle,1,fileio,randwrite_iops,64525.764949,IOPS
+RESULT,carga-idle,1,fileio,randwrite_lat_us,491.83413344300004,us
+RESULT,carga-idle,1,net,tcp_Mbps,78899.09362789417,Mbit/s
+RESULT,carga-idle,1,net,tcp_retrans,0,count
+RESULT,carga-idle,1,net,tcp_rtt_us,16,us
+RESULT,carga-idle,1,net,tcp_rev_Mbps,80147.87169758444,Mbit/s
+RESULT,carga-idle,1,net,udp_jitter_ms,0.0018655216505081658,ms
+RESULT,carga-idle,1,net,udp_loss_pct,0,%
+### rep 2/3 03:51:36
+RESULT,carga-idle,2,cpu,events_per_sec_t1,1488.97,ev/s
+RESULT,carga-idle,2,cpu,events_per_sec_t22,19583.87,ev/s
+RESULT,carga-idle,2,mem,read_MiBps_t1,62779.12,MiB/s
+RESULT,carga-idle,2,mem,read_MiBps_t22,542660.15,MiB/s
+RESULT,carga-idle,2,mem,write_MiBps_t1,51331.01,MiB/s
+RESULT,carga-idle,2,mem,write_MiBps_t22,146623.83,MiB/s
+RESULT,carga-idle,2,mem,rnd4k_read_MiBps_t1,4635.27,MiB/s
+RESULT,carga-idle,2,fileio,seqread_MiBps,1015.1182146072388,MiB/s
+RESULT,carga-idle,2,fileio,seqread_iops,1015.118215,IOPS
+RESULT,carga-idle,2,fileio,seqread_lat_us,15725.200343786999,us
+RESULT,carga-idle,2,fileio,seqwrite_MiBps,966.4335660934448,MiB/s
+RESULT,carga-idle,2,fileio,seqwrite_iops,966.433566,IOPS
+RESULT,carga-idle,2,fileio,seqwrite_lat_us,16493.353258494,us
+RESULT,carga-idle,2,fileio,randread_MiBps,224.8113145828247,MiB/s
+RESULT,carga-idle,2,fileio,randread_iops,57551.696554,IOPS
+RESULT,carga-idle,2,fileio,randread_lat_us,553.3688977639999,us
+RESULT,carga-idle,2,fileio,randwrite_MiBps,253.79636096954346,MiB/s
+RESULT,carga-idle,2,fileio,randwrite_iops,64971.868542,IOPS
+RESULT,carga-idle,2,fileio,randwrite_lat_us,488.58805862099996,us
+RESULT,carga-idle,2,net,tcp_Mbps,77994.20703273891,Mbit/s
+RESULT,carga-idle,2,net,tcp_retrans,0,count
+RESULT,carga-idle,2,net,tcp_rtt_us,15,us
+RESULT,carga-idle,2,net,tcp_rev_Mbps,78891.76145622834,Mbit/s
+RESULT,carga-idle,2,net,udp_jitter_ms,0.0010737310464056145,ms
+RESULT,carga-idle,2,net,udp_loss_pct,0,%
+### rep 3/3 03:54:14
+RESULT,carga-idle,3,cpu,events_per_sec_t1,1483.00,ev/s
+RESULT,carga-idle,3,cpu,events_per_sec_t22,19604.32,ev/s
+RESULT,carga-idle,3,mem,read_MiBps_t1,57652.24,MiB/s
+RESULT,carga-idle,3,mem,read_MiBps_t22,603925.58,MiB/s
+RESULT,carga-idle,3,mem,write_MiBps_t1,51324.24,MiB/s
+RESULT,carga-idle,3,mem,write_MiBps_t22,138141.26,MiB/s
+RESULT,carga-idle,3,mem,rnd4k_read_MiBps_t1,4489.39,MiB/s
+RESULT,carga-idle,3,fileio,seqread_MiBps,1010.1225357055664,MiB/s
+RESULT,carga-idle,3,fileio,seqread_iops,1010.122536,IOPS
+RESULT,carga-idle,3,fileio,seqread_lat_us,15806.248277558001,us
+RESULT,carga-idle,3,fileio,seqwrite_MiBps,963.6387844085693,MiB/s
+RESULT,carga-idle,3,fileio,seqwrite_iops,963.638785,IOPS
+RESULT,carga-idle,3,fileio,seqwrite_lat_us,16535.646961852,us
+RESULT,carga-idle,3,fileio,randread_MiBps,224.5868501663208,MiB/s
+RESULT,carga-idle,3,fileio,randread_iops,57494.233718,IOPS
+RESULT,carga-idle,3,fileio,randread_lat_us,553.960830949,us
+RESULT,carga-idle,3,fileio,randwrite_MiBps,253.74349975585938,MiB/s
+RESULT,carga-idle,3,fileio,randwrite_iops,64958.336111,IOPS
+RESULT,carga-idle,3,fileio,randwrite_lat_us,488.762543577,us
+RESULT,carga-idle,3,net,tcp_Mbps,77988.99390773148,Mbit/s
+RESULT,carga-idle,3,net,tcp_retrans,0,count
+RESULT,carga-idle,3,net,tcp_rtt_us,18,us
+RESULT,carga-idle,3,net,tcp_rev_Mbps,80486.19993789763,Mbit/s
+RESULT,carga-idle,3,net,udp_jitter_ms,0.0014228107974689512,ms
+RESULT,carga-idle,3,net,udp_loss_pct,0.017220396362558069,%
+### done 2026-12-03T03:56:53+00:00
+### carga de fundo: cpu50 (--cpu 0 --cpu-load 50 --cpu-method matrixprod)
+### LABEL=carga-cpu50 date=2026-12-03T03:57:01+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 03:57:02
+RESULT,carga-cpu50,1,cpu,events_per_sec_t1,1239.26,ev/s
+RESULT,carga-cpu50,1,cpu,events_per_sec_t22,11181.68,ev/s
+RESULT,carga-cpu50,1,mem,read_MiBps_t1,44779.52,MiB/s
+RESULT,carga-cpu50,1,mem,read_MiBps_t22,296446.88,MiB/s
+RESULT,carga-cpu50,1,mem,write_MiBps_t1,45196.48,MiB/s
+RESULT,carga-cpu50,1,mem,write_MiBps_t22,57842.01,MiB/s
+RESULT,carga-cpu50,1,mem,rnd4k_read_MiBps_t1,2916.54,MiB/s
+RESULT,carga-cpu50,1,fileio,seqread_MiBps,1015.1838035583496,MiB/s
+RESULT,carga-cpu50,1,fileio,seqread_iops,1015.183804,IOPS
+RESULT,carga-cpu50,1,fileio,seqread_lat_us,15720.540516597,us
+RESULT,carga-cpu50,1,fileio,seqwrite_MiBps,964.5045280456543,MiB/s
+RESULT,carga-cpu50,1,fileio,seqwrite_iops,964.504529,IOPS
+RESULT,carga-cpu50,1,fileio,seqwrite_lat_us,16506.052820203,us
+RESULT,carga-cpu50,1,fileio,randread_MiBps,218.12738513946533,MiB/s
+RESULT,carga-cpu50,1,fileio,randread_iops,55840.610626,IOPS
+RESULT,carga-cpu50,1,fileio,randread_lat_us,566.266242565,us
+RESULT,carga-cpu50,1,fileio,randwrite_MiBps,234.19637775421143,MiB/s
+RESULT,carga-cpu50,1,fileio,randwrite_iops,59954.272764,IOPS
+RESULT,carga-cpu50,1,fileio,randwrite_lat_us,523.43823485,us
+RESULT,carga-cpu50,1,net,tcp_Mbps,32830.3603492379,Mbit/s
+RESULT,carga-cpu50,1,net,tcp_retrans,1,count
+RESULT,carga-cpu50,1,net,tcp_rtt_us,41,us
+RESULT,carga-cpu50,1,net,tcp_rev_Mbps,38402.016523367885,Mbit/s
+RESULT,carga-cpu50,1,net,udp_jitter_ms,0.0016089264817116843,ms
+RESULT,carga-cpu50,1,net,udp_loss_pct,0.24603627529188815,%
+### rep 2/3 03:59:43
+RESULT,carga-cpu50,2,cpu,events_per_sec_t1,1121.48,ev/s
+RESULT,carga-cpu50,2,cpu,events_per_sec_t22,10972.99,ev/s
+RESULT,carga-cpu50,2,mem,read_MiBps_t1,54316.69,MiB/s
+RESULT,carga-cpu50,2,mem,read_MiBps_t22,292402.32,MiB/s
+RESULT,carga-cpu50,2,mem,write_MiBps_t1,28307.67,MiB/s
+RESULT,carga-cpu50,2,mem,write_MiBps_t22,64955.02,MiB/s
+RESULT,carga-cpu50,2,mem,rnd4k_read_MiBps_t1,4041.60,MiB/s
+RESULT,carga-cpu50,2,fileio,seqread_MiBps,1014.6510381698608,MiB/s
+RESULT,carga-cpu50,2,fileio,seqread_iops,1014.651039,IOPS
+RESULT,carga-cpu50,2,fileio,seqread_lat_us,15728.759477553001,us
+RESULT,carga-cpu50,2,fileio,seqwrite_MiBps,966.9019708633423,MiB/s
+RESULT,carga-cpu50,2,fileio,seqwrite_iops,966.901971,IOPS
+RESULT,carga-cpu50,2,fileio,seqwrite_lat_us,16468.555590123,us
+RESULT,carga-cpu50,2,fileio,randread_MiBps,218.98435878753662,MiB/s
+RESULT,carga-cpu50,2,fileio,randread_iops,56059.996000,IOPS
+RESULT,carga-cpu50,2,fileio,randread_lat_us,564.604184095,us
+RESULT,carga-cpu50,2,fileio,randwrite_MiBps,238.1463623046875,MiB/s
+RESULT,carga-cpu50,2,fileio,randwrite_iops,60965.468969,IOPS
+RESULT,carga-cpu50,2,fileio,randwrite_lat_us,514.996892463,us
+RESULT,carga-cpu50,2,net,tcp_Mbps,35259.93968788812,Mbit/s
+RESULT,carga-cpu50,2,net,tcp_retrans,23,count
+RESULT,carga-cpu50,2,net,tcp_rtt_us,45,us
+RESULT,carga-cpu50,2,net,tcp_rev_Mbps,43720.32003946542,Mbit/s
+RESULT,carga-cpu50,2,net,udp_jitter_ms,0.0022929608155813413,ms
+RESULT,carga-cpu50,2,net,udp_loss_pct,0.549452246692089,%
+### rep 3/3 04:02:24
+RESULT,carga-cpu50,3,cpu,events_per_sec_t1,1241.84,ev/s
+RESULT,carga-cpu50,3,cpu,events_per_sec_t22,10304.37,ev/s
+RESULT,carga-cpu50,3,mem,read_MiBps_t1,54004.82,MiB/s
+RESULT,carga-cpu50,3,mem,read_MiBps_t22,242183.12,MiB/s
+RESULT,carga-cpu50,3,mem,write_MiBps_t1,20240.26,MiB/s
+RESULT,carga-cpu50,3,mem,write_MiBps_t22,68775.92,MiB/s
+RESULT,carga-cpu50,3,mem,rnd4k_read_MiBps_t1,3375.54,MiB/s
+RESULT,carga-cpu50,3,fileio,seqread_MiBps,1015.1172075271606,MiB/s
+RESULT,carga-cpu50,3,fileio,seqread_iops,1015.117208,IOPS
+RESULT,carga-cpu50,3,fileio,seqread_lat_us,15721.703822476,us
+RESULT,carga-cpu50,3,fileio,seqwrite_MiBps,967.1683530807495,MiB/s
+RESULT,carga-cpu50,3,fileio,seqwrite_iops,967.168354,IOPS
+RESULT,carga-cpu50,3,fileio,seqwrite_lat_us,16459.314914205,us
+RESULT,carga-cpu50,3,fileio,randread_MiBps,216.1931390762329,MiB/s
+RESULT,carga-cpu50,3,fileio,randread_iops,55345.443637,IOPS
+RESULT,carga-cpu50,3,fileio,randread_lat_us,570.68009375,us
+RESULT,carga-cpu50,3,fileio,randwrite_MiBps,235.7821969985962,MiB/s
+RESULT,carga-cpu50,3,fileio,randwrite_iops,60360.242650,IOPS
+RESULT,carga-cpu50,3,fileio,randwrite_lat_us,519.9234770649999,us
+RESULT,carga-cpu50,3,net,tcp_Mbps,37728.19958192011,Mbit/s
+RESULT,carga-cpu50,3,net,tcp_retrans,618,count
+RESULT,carga-cpu50,3,net,tcp_rtt_us,48,us
+RESULT,carga-cpu50,3,net,tcp_rev_Mbps,41109.216572714126,Mbit/s
+RESULT,carga-cpu50,3,net,udp_jitter_ms,0.00768495953798122,ms
+RESULT,carga-cpu50,3,net,udp_loss_pct,0.54004670674220479,%
+### done 2026-12-03T04:05:08+00:00
+### carga de fundo: cpu100 (--cpu 0 --cpu-method matrixprod)
+### LABEL=carga-cpu100 date=2026-12-03T04:05:17+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 04:05:17
+RESULT,carga-cpu100,1,cpu,events_per_sec_t1,1334.93,ev/s
+RESULT,carga-cpu100,1,cpu,events_per_sec_t22,9907.98,ev/s
+RESULT,carga-cpu100,1,mem,read_MiBps_t1,22427.80,MiB/s
+RESULT,carga-cpu100,1,mem,read_MiBps_t22,124529.26,MiB/s
+RESULT,carga-cpu100,1,mem,write_MiBps_t1,2711.72,MiB/s
+RESULT,carga-cpu100,1,mem,write_MiBps_t22,58639.22,MiB/s
+RESULT,carga-cpu100,1,mem,rnd4k_read_MiBps_t1,2515.40,MiB/s
+RESULT,carga-cpu100,1,fileio,seqread_MiBps,1014.7842292785645,MiB/s
+RESULT,carga-cpu100,1,fileio,seqread_iops,1014.784230,IOPS
+RESULT,carga-cpu100,1,fileio,seqread_lat_us,15716.694285602,us
+RESULT,carga-cpu100,1,fileio,seqwrite_MiBps,965.7766828536987,MiB/s
+RESULT,carga-cpu100,1,fileio,seqwrite_iops,965.776683,IOPS
+RESULT,carga-cpu100,1,fileio,seqwrite_lat_us,16465.382946088,us
+RESULT,carga-cpu100,1,fileio,randread_MiBps,186.20737743377686,MiB/s
+RESULT,carga-cpu100,1,fileio,randread_iops,47669.088727,IOPS
+RESULT,carga-cpu100,1,fileio,randread_lat_us,651.858268229,us
+RESULT,carga-cpu100,1,fileio,randwrite_MiBps,144.67027473449707,MiB/s
+RESULT,carga-cpu100,1,fileio,randwrite_iops,37035.590509,IOPS
+RESULT,carga-cpu100,1,fileio,randwrite_lat_us,837.8259418079999,us
+RESULT,carga-cpu100,1,net,tcp_Mbps,21680.094359241833,Mbit/s
+RESULT,carga-cpu100,1,net,tcp_retrans,1269,count
+RESULT,carga-cpu100,1,net,tcp_rtt_us,93,us
+RESULT,carga-cpu100,1,net,tcp_rev_Mbps,21079.95853798145,Mbit/s
+RESULT,carga-cpu100,1,net,udp_jitter_ms,0.00076981484519423162,ms
+RESULT,carga-cpu100,1,net,udp_loss_pct,8.4546688763713469,%
+### rep 2/3 04:08:14
+RESULT,carga-cpu100,2,cpu,events_per_sec_t1,1340.24,ev/s
+RESULT,carga-cpu100,2,cpu,events_per_sec_t22,9996.43,ev/s
+RESULT,carga-cpu100,2,mem,read_MiBps_t1,19636.33,MiB/s
+RESULT,carga-cpu100,2,mem,read_MiBps_t22,204006.44,MiB/s
+RESULT,carga-cpu100,2,mem,write_MiBps_t1,13182.76,MiB/s
+RESULT,carga-cpu100,2,mem,write_MiBps_t22,50144.91,MiB/s
+RESULT,carga-cpu100,2,mem,rnd4k_read_MiBps_t1,2696.09,MiB/s
+RESULT,carga-cpu100,2,fileio,seqread_MiBps,1014.3846559524536,MiB/s
+RESULT,carga-cpu100,2,fileio,seqread_iops,1014.384656,IOPS
+RESULT,carga-cpu100,2,fileio,seqread_lat_us,15724.856194065002,us
+RESULT,carga-cpu100,2,fileio,seqwrite_MiBps,951.7976026535034,MiB/s
+RESULT,carga-cpu100,2,fileio,seqwrite_iops,951.797603,IOPS
+RESULT,carga-cpu100,2,fileio,seqwrite_lat_us,16722.234911374002,us
+RESULT,carga-cpu100,2,fileio,randread_MiBps,155.13050651550293,MiB/s
+RESULT,carga-cpu100,2,fileio,randread_iops,39713.409757,IOPS
+RESULT,carga-cpu100,2,fileio,randread_lat_us,781.5871950469999,us
+RESULT,carga-cpu100,2,fileio,randwrite_MiBps,159.35239696502686,MiB/s
+RESULT,carga-cpu100,2,fileio,randwrite_iops,40794.213719,IOPS
+RESULT,carga-cpu100,2,fileio,randwrite_lat_us,761.141232784,us
+RESULT,carga-cpu100,2,net,tcp_Mbps,30327.128641943,Mbit/s
+RESULT,carga-cpu100,2,net,tcp_retrans,1625,count
+RESULT,carga-cpu100,2,net,tcp_rtt_us,67,us
+RESULT,carga-cpu100,2,net,tcp_rev_Mbps,23012.58479248977,Mbit/s
+RESULT,carga-cpu100,2,net,udp_jitter_ms,0.00113411791802754,ms
+RESULT,carga-cpu100,2,net,udp_loss_pct,7.43781685286153,%
+### rep 3/3 04:11:04
+RESULT,carga-cpu100,3,cpu,events_per_sec_t1,1339.61,ev/s
+RESULT,carga-cpu100,3,cpu,events_per_sec_t22,10681.95,ev/s
+RESULT,carga-cpu100,3,mem,read_MiBps_t1,33526.70,MiB/s
+RESULT,carga-cpu100,3,mem,read_MiBps_t22,147455.53,MiB/s
+RESULT,carga-cpu100,3,mem,write_MiBps_t1,17854.32,MiB/s
+RESULT,carga-cpu100,3,mem,write_MiBps_t22,55504.38,MiB/s
+RESULT,carga-cpu100,3,mem,rnd4k_read_MiBps_t1,2682.41,MiB/s
+RESULT,carga-cpu100,3,fileio,seqread_MiBps,1014.8518142700195,MiB/s
+RESULT,carga-cpu100,3,fileio,seqread_iops,1014.851815,IOPS
+RESULT,carga-cpu100,3,fileio,seqread_lat_us,15715.426677189,us
+RESULT,carga-cpu100,3,fileio,seqwrite_MiBps,965.5792274475098,MiB/s
+RESULT,carga-cpu100,3,fileio,seqwrite_iops,965.579228,IOPS
+RESULT,carga-cpu100,3,fileio,seqwrite_lat_us,16470.747668206997,us
+RESULT,carga-cpu100,3,fileio,randread_MiBps,155.6531639099121,MiB/s
+RESULT,carga-cpu100,3,fileio,randread_iops,39847.210186,IOPS
+RESULT,carga-cpu100,3,fileio,randread_lat_us,779.093411754,us
+RESULT,carga-cpu100,3,fileio,randwrite_MiBps,146.46992206573486,MiB/s
+RESULT,carga-cpu100,3,fileio,randwrite_iops,37496.300247,IOPS
+RESULT,carga-cpu100,3,fileio,randwrite_lat_us,827.517873896,us
+RESULT,carga-cpu100,3,net,tcp_Mbps,21534.487159720666,Mbit/s
+RESULT,carga-cpu100,3,net,tcp_retrans,0,count
+RESULT,carga-cpu100,3,net,tcp_rtt_us,100,us
+RESULT,carga-cpu100,3,net,tcp_rev_Mbps,29813.16564826735,Mbit/s
+RESULT,carga-cpu100,3,net,udp_jitter_ms,0.0013197103432524143,ms
+RESULT,carga-cpu100,3,net,udp_loss_pct,6.0121724074181158,%
+### done 2026-12-03T04:13:50+00:00
+### carga de fundo: mem (--vm 4 --vm-bytes 4G)
+### LABEL=carga-mem date=2026-12-03T04:13:58+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 04:13:58
+RESULT,carga-mem,1,cpu,events_per_sec_t1,1428.93,ev/s
+RESULT,carga-mem,1,cpu,events_per_sec_t22,18593.29,ev/s
+RESULT,carga-mem,1,mem,read_MiBps_t1,48948.20,MiB/s
+RESULT,carga-mem,1,mem,read_MiBps_t22,423137.58,MiB/s
+RESULT,carga-mem,1,mem,write_MiBps_t1,45892.41,MiB/s
+RESULT,carga-mem,1,mem,write_MiBps_t22,101459.23,MiB/s
+RESULT,carga-mem,1,mem,rnd4k_read_MiBps_t1,4540.71,MiB/s
+RESULT,carga-mem,1,fileio,seqread_MiBps,1014.7842292785645,MiB/s
+RESULT,carga-mem,1,fileio,seqread_iops,1014.784230,IOPS
+RESULT,carga-mem,1,fileio,seqread_lat_us,15735.741896509,us
+RESULT,carga-mem,1,fileio,seqwrite_MiBps,935.797534942627,MiB/s
+RESULT,carga-mem,1,fileio,seqwrite_iops,935.797536,IOPS
+RESULT,carga-mem,1,fileio,seqwrite_lat_us,17037.801469859998,us
+RESULT,carga-mem,1,fileio,randread_MiBps,222.80077075958252,MiB/s
+RESULT,carga-mem,1,fileio,randread_iops,57036.997533,IOPS
+RESULT,carga-mem,1,fileio,randread_lat_us,557.844005536,us
+RESULT,carga-mem,1,fileio,randwrite_MiBps,246.32498455047607,MiB/s
+RESULT,carga-mem,1,fileio,randwrite_iops,63059.196054,IOPS
+RESULT,carga-mem,1,fileio,randwrite_lat_us,503.363039245,us
+RESULT,carga-mem,1,net,tcp_Mbps,71026.60236558256,Mbit/s
+RESULT,carga-mem,1,net,tcp_retrans,90,count
+RESULT,carga-mem,1,net,tcp_rtt_us,14,us
+RESULT,carga-mem,1,net,tcp_rev_Mbps,71898.01647486872,Mbit/s
+RESULT,carga-mem,1,net,udp_jitter_ms,0.0015881168275537645,ms
+RESULT,carga-mem,1,net,udp_loss_pct,0,%
+### rep 2/3 04:16:38
+RESULT,carga-mem,2,cpu,events_per_sec_t1,1341.72,ev/s
+RESULT,carga-mem,2,cpu,events_per_sec_t22,19305.32,ev/s
+RESULT,carga-mem,2,mem,read_MiBps_t1,56707.33,MiB/s
+RESULT,carga-mem,2,mem,read_MiBps_t22,464112.72,MiB/s
+RESULT,carga-mem,2,mem,write_MiBps_t1,46494.05,MiB/s
+RESULT,carga-mem,2,mem,write_MiBps_t22,107675.28,MiB/s
+RESULT,carga-mem,2,mem,rnd4k_read_MiBps_t1,4823.28,MiB/s
+RESULT,carga-mem,2,fileio,seqread_MiBps,1014.7842292785645,MiB/s
+RESULT,carga-mem,2,fileio,seqread_iops,1014.784230,IOPS
+RESULT,carga-mem,2,fileio,seqread_lat_us,15735.400625870001,us
+RESULT,carga-mem,2,fileio,seqwrite_MiBps,964.5045280456543,MiB/s
+RESULT,carga-mem,2,fileio,seqwrite_iops,964.504529,IOPS
+RESULT,carga-mem,2,fileio,seqwrite_lat_us,16525.699757785,us
+RESULT,carga-mem,2,fileio,randread_MiBps,221.59434127807617,MiB/s
+RESULT,carga-mem,2,fileio,randread_iops,56728.151457,IOPS
+RESULT,carga-mem,2,fileio,randread_lat_us,561.416549211,us
+RESULT,carga-mem,2,fileio,randwrite_MiBps,250.33278942108154,MiB/s
+RESULT,carga-mem,2,fileio,randwrite_iops,64085.194320,IOPS
+RESULT,carga-mem,2,fileio,randwrite_lat_us,495.00030115299995,us
+RESULT,carga-mem,2,net,tcp_Mbps,71242.82000587547,Mbit/s
+RESULT,carga-mem,2,net,tcp_retrans,44,count
+RESULT,carga-mem,2,net,tcp_rtt_us,15,us
+RESULT,carga-mem,2,net,tcp_rev_Mbps,70134.9861195568,Mbit/s
+RESULT,carga-mem,2,net,udp_jitter_ms,0.0015833363458969867,ms
+RESULT,carga-mem,2,net,udp_loss_pct,0,%
+### rep 3/3 04:19:17
+RESULT,carga-mem,3,cpu,events_per_sec_t1,1343.69,ev/s
+RESULT,carga-mem,3,cpu,events_per_sec_t22,19268.63,ev/s
+RESULT,carga-mem,3,mem,read_MiBps_t1,60725.12,MiB/s
+RESULT,carga-mem,3,mem,read_MiBps_t22,459492.80,MiB/s
+RESULT,carga-mem,3,mem,write_MiBps_t1,46232.62,MiB/s
+RESULT,carga-mem,3,mem,write_MiBps_t22,120803.45,MiB/s
+RESULT,carga-mem,3,mem,rnd4k_read_MiBps_t1,4872.19,MiB/s
+RESULT,carga-mem,3,fileio,seqread_MiBps,1014.984016418457,MiB/s
+RESULT,carga-mem,3,fileio,seqread_iops,1014.984017,IOPS
+RESULT,carga-mem,3,fileio,seqread_lat_us,15732.331699495,us
+RESULT,carga-mem,3,fileio,seqwrite_MiBps,962.3734674453735,MiB/s
+RESULT,carga-mem,3,fileio,seqwrite_iops,962.373468,IOPS
+RESULT,carga-mem,3,fileio,seqwrite_lat_us,16558.97029818,us
+RESULT,carga-mem,3,fileio,randread_MiBps,222.7317657470703,MiB/s
+RESULT,carga-mem,3,fileio,randread_iops,57019.332045,IOPS
+RESULT,carga-mem,3,fileio,randread_lat_us,558.5437706179999,us
+RESULT,carga-mem,3,fileio,randwrite_MiBps,250.27159595489502,MiB/s
+RESULT,carga-mem,3,fileio,randwrite_iops,64069.528698,IOPS
+RESULT,carga-mem,3,fileio,randwrite_lat_us,494.990549736,us
+RESULT,carga-mem,3,net,tcp_Mbps,72131.8222547937,Mbit/s
+RESULT,carga-mem,3,net,tcp_retrans,0,count
+RESULT,carga-mem,3,net,tcp_rtt_us,16,us
+RESULT,carga-mem,3,net,tcp_rev_Mbps,71578.2480372379,Mbit/s
+RESULT,carga-mem,3,net,udp_jitter_ms,0.0012590027672513293,ms
+RESULT,carga-mem,3,net,udp_loss_pct,0.00030888531783140882,%
+### done 2026-12-03T04:21:56+00:00
+### carga de fundo: io (--hdd 8 --hdd-bytes 2G --iomix 4)
+### LABEL=carga-io date=2026-12-03T04:25:16+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 04:25:16
+RESULT,carga-io,1,cpu,events_per_sec_t1,1460.89,ev/s
+RESULT,carga-io,1,cpu,events_per_sec_t22,19414.02,ev/s
+RESULT,carga-io,1,mem,read_MiBps_t1,61315.92,MiB/s
+RESULT,carga-io,1,mem,read_MiBps_t22,491320.06,MiB/s
+RESULT,carga-io,1,mem,write_MiBps_t1,48266.05,MiB/s
+RESULT,carga-io,1,mem,write_MiBps_t22,134407.02,MiB/s
+RESULT,carga-io,1,mem,rnd4k_read_MiBps_t1,4473.27,MiB/s
+RESULT,carga-io,1,fileio,seqread_MiBps,972.4960041046143,MiB/s
+RESULT,carga-io,1,fileio,seqread_iops,972.496004,IOPS
+RESULT,carga-io,1,fileio,seqread_lat_us,16419.596600425,us
+RESULT,carga-io,1,fileio,seqwrite_MiBps,668.4869470596313,MiB/s
+RESULT,carga-io,1,fileio,seqwrite_iops,668.486947,IOPS
+RESULT,carga-io,1,fileio,seqwrite_lat_us,23859.00453955,us
+RESULT,carga-io,1,fileio,randread_MiBps,222.39480876922607,MiB/s
+RESULT,carga-io,1,fileio,randread_iops,56933.071129,IOPS
+RESULT,carga-io,1,fileio,randread_lat_us,560.007519433,us
+RESULT,carga-io,1,fileio,randwrite_MiBps,18.798681259155273,MiB/s
+RESULT,carga-io,1,fileio,randwrite_iops,4812.462512,IOPS
+RESULT,carga-io,1,fileio,randwrite_lat_us,6641.163383986,us
+RESULT,carga-io,1,net,tcp_Mbps,75388.3396284623,Mbit/s
+RESULT,carga-io,1,net,tcp_retrans,0,count
+RESULT,carga-io,1,net,tcp_rtt_us,16,us
+RESULT,carga-io,1,net,tcp_rev_Mbps,78588.14591549375,Mbit/s
+RESULT,carga-io,1,net,udp_jitter_ms,0.0011662328548782048,ms
+RESULT,carga-io,1,net,udp_loss_pct,0.00617779699759066,%
+### rep 2/3 04:28:03
+RESULT,carga-io,2,cpu,events_per_sec_t1,1449.82,ev/s
+RESULT,carga-io,2,cpu,events_per_sec_t22,19383.72,ev/s
+RESULT,carga-io,2,mem,read_MiBps_t1,61591.42,MiB/s
+RESULT,carga-io,2,mem,read_MiBps_t22,550548.20,MiB/s
+RESULT,carga-io,2,mem,write_MiBps_t1,42851.93,MiB/s
+RESULT,carga-io,2,mem,write_MiBps_t22,133485.33,MiB/s
+RESULT,carga-io,2,mem,rnd4k_read_MiBps_t1,4921.76,MiB/s
+RESULT,carga-io,2,fileio,seqread_MiBps,981.7527961730957,MiB/s
+RESULT,carga-io,2,fileio,seqread_iops,981.752797,IOPS
+RESULT,carga-io,2,fileio,seqread_lat_us,16262.408414054999,us
+RESULT,carga-io,2,fileio,seqwrite_MiBps,837.3145246505737,MiB/s
+RESULT,carga-io,2,fileio,seqwrite_iops,837.314525,IOPS
+RESULT,carga-io,2,fileio,seqwrite_lat_us,19041.469383344,us
+RESULT,carga-io,2,fileio,randread_MiBps,218.27555179595947,MiB/s
+RESULT,carga-io,2,fileio,randread_iops,55878.541431,IOPS
+RESULT,carga-io,2,fileio,randread_lat_us,570.618076063,us
+RESULT,carga-io,2,fileio,randwrite_MiBps,17.836536407470703,MiB/s
+RESULT,carga-io,2,fileio,randwrite_iops,4566.153436,IOPS
+RESULT,carga-io,2,fileio,randwrite_lat_us,6973.356528348,us
+RESULT,carga-io,2,net,tcp_Mbps,78690.6136477519,Mbit/s
+RESULT,carga-io,2,net,tcp_retrans,0,count
+RESULT,carga-io,2,net,tcp_rtt_us,16,us
+RESULT,carga-io,2,net,tcp_rev_Mbps,77305.70051233811,Mbit/s
+RESULT,carga-io,2,net,udp_jitter_ms,0.000933684473387136,ms
+RESULT,carga-io,2,net,udp_loss_pct,0,%
+### rep 3/3 04:30:51
+RESULT,carga-io,3,cpu,events_per_sec_t1,1451.93,ev/s
+RESULT,carga-io,3,cpu,events_per_sec_t22,19462.19,ev/s
+RESULT,carga-io,3,mem,read_MiBps_t1,59122.58,MiB/s
+RESULT,carga-io,3,mem,read_MiBps_t22,512490.66,MiB/s
+RESULT,carga-io,3,mem,write_MiBps_t1,42877.56,MiB/s
+RESULT,carga-io,3,mem,write_MiBps_t22,131907.67,MiB/s
+RESULT,carga-io,3,mem,rnd4k_read_MiBps_t1,4922.21,MiB/s
+RESULT,carga-io,3,fileio,seqread_MiBps,974.4306831359863,MiB/s
+RESULT,carga-io,3,fileio,seqread_iops,974.430683,IOPS
+RESULT,carga-io,3,fileio,seqread_lat_us,16386.225946972998,us
+RESULT,carga-io,3,fileio,seqwrite_MiBps,825.5922269821167,MiB/s
+RESULT,carga-io,3,fileio,seqwrite_iops,825.592228,IOPS
+RESULT,carga-io,3,fileio,seqwrite_lat_us,19312.840024583,us
+RESULT,carga-io,3,fileio,randread_MiBps,208.78425788879395,MiB/s
+RESULT,carga-io,3,fileio,randread_iops,53448.770082,IOPS
+RESULT,carga-io,3,fileio,randread_lat_us,595.8232136669999,us
+RESULT,carga-io,3,fileio,randwrite_MiBps,19.80273723602295,MiB/s
+RESULT,carga-io,3,fileio,randwrite_iops,5069.500900,IOPS
+RESULT,carga-io,3,fileio,randwrite_lat_us,6305.338855964001,us
+RESULT,carga-io,3,net,tcp_Mbps,75660.8152039543,Mbit/s
+RESULT,carga-io,3,net,tcp_retrans,0,count
+RESULT,carga-io,3,net,tcp_rtt_us,16,us
+RESULT,carga-io,3,net,tcp_rev_Mbps,79246.28975975358,Mbit/s
+RESULT,carga-io,3,net,udp_jitter_ms,0.0014606488367417268,ms
+RESULT,carga-io,3,net,udp_loss_pct,0.000772215679839379,%
+### done 2026-12-03T04:33:41+00:00
+### carga de fundo: gpu (nenhuma)
+### LABEL=carga-gpu date=2026-12-03T04:35:08+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 04:35:08
+RESULT,carga-gpu,1,cpu,events_per_sec_t1,1093.63,ev/s
+RESULT,carga-gpu,1,cpu,events_per_sec_t22,13252.09,ev/s
+RESULT,carga-gpu,1,mem,read_MiBps_t1,34522.31,MiB/s
+RESULT,carga-gpu,1,mem,read_MiBps_t22,450285.60,MiB/s
+RESULT,carga-gpu,1,mem,write_MiBps_t1,35620.15,MiB/s
+RESULT,carga-gpu,1,mem,write_MiBps_t22,111155.07,MiB/s
+RESULT,carga-gpu,1,mem,rnd4k_read_MiBps_t1,3022.39,MiB/s
+RESULT,carga-gpu,1,fileio,seqread_MiBps,1014.8508253097534,MiB/s
+RESULT,carga-gpu,1,fileio,seqread_iops,1014.850826,IOPS
+RESULT,carga-gpu,1,fileio,seqread_lat_us,15725.83187158,us
+RESULT,carga-gpu,1,fileio,seqwrite_MiBps,931.8060731887817,MiB/s
+RESULT,carga-gpu,1,fileio,seqwrite_iops,931.806074,IOPS
+RESULT,carga-gpu,1,fileio,seqwrite_lat_us,17099.724902300997,us
+RESULT,carga-gpu,1,fileio,randread_MiBps,225.44095993041992,MiB/s
+RESULT,carga-gpu,1,fileio,randread_iops,57712.885808,IOPS
+RESULT,carga-gpu,1,fileio,randread_lat_us,552.219570871,us
+RESULT,carga-gpu,1,fileio,randwrite_MiBps,247.2056541442871,MiB/s
+RESULT,carga-gpu,1,fileio,randwrite_iops,63284.647690,IOPS
+RESULT,carga-gpu,1,fileio,randwrite_lat_us,501.175168727,us
+RESULT,carga-gpu,1,net,tcp_Mbps,52450.98892115274,Mbit/s
+RESULT,carga-gpu,1,net,tcp_retrans,0,count
+RESULT,carga-gpu,1,net,tcp_rtt_us,21,us
+RESULT,carga-gpu,1,net,tcp_rev_Mbps,55610.24603870746,Mbit/s
+RESULT,carga-gpu,1,net,udp_jitter_ms,0.0018517890834830147,ms
+RESULT,carga-gpu,1,net,udp_loss_pct,0.026025256082341748,%
+### rep 2/3 04:37:50
+RESULT,carga-gpu,2,cpu,events_per_sec_t1,1047.36,ev/s
+RESULT,carga-gpu,2,cpu,events_per_sec_t22,12521.00,ev/s
+RESULT,carga-gpu,2,mem,read_MiBps_t1,27446.44,MiB/s
+RESULT,carga-gpu,2,mem,read_MiBps_t22,338530.39,MiB/s
+RESULT,carga-gpu,2,mem,write_MiBps_t1,34995.80,MiB/s
+RESULT,carga-gpu,2,mem,write_MiBps_t22,115467.61,MiB/s
+RESULT,carga-gpu,2,mem,rnd4k_read_MiBps_t1,3276.30,MiB/s
+RESULT,carga-gpu,2,fileio,seqread_MiBps,1014.7842292785645,MiB/s
+RESULT,carga-gpu,2,fileio,seqread_iops,1014.784230,IOPS
+RESULT,carga-gpu,2,fileio,seqread_lat_us,15727.992596797001,us
+RESULT,carga-gpu,2,fileio,seqwrite_MiBps,961.6409158706665,MiB/s
+RESULT,carga-gpu,2,fileio,seqwrite_iops,961.640916,IOPS
+RESULT,carga-gpu,2,fileio,seqwrite_lat_us,16572.938267036,us
+RESULT,carga-gpu,2,fileio,randread_MiBps,224.22723865509033,MiB/s
+RESULT,carga-gpu,2,fileio,randread_iops,57402.173188,IOPS
+RESULT,carga-gpu,2,fileio,randread_lat_us,554.88604459,us
+RESULT,carga-gpu,2,fileio,randwrite_MiBps,250.7619276046753,MiB/s
+RESULT,carga-gpu,2,fileio,randwrite_iops,64195.053663,IOPS
+RESULT,carga-gpu,2,fileio,randwrite_lat_us,494.207228676,us
+RESULT,carga-gpu,2,net,tcp_Mbps,64541.72899614683,Mbit/s
+RESULT,carga-gpu,2,net,tcp_retrans,21,count
+RESULT,carga-gpu,2,net,tcp_rtt_us,22,us
+RESULT,carga-gpu,2,net,tcp_rev_Mbps,52912.17298111412,Mbit/s
+RESULT,carga-gpu,2,net,udp_jitter_ms,0.001516640488206675,ms
+RESULT,carga-gpu,2,net,udp_loss_pct,0.0378384806537254,%
+### rep 3/3 04:40:31
+RESULT,carga-gpu,3,cpu,events_per_sec_t1,1056.41,ev/s
+RESULT,carga-gpu,3,cpu,events_per_sec_t22,13733.85,ev/s
+RESULT,carga-gpu,3,mem,read_MiBps_t1,30543.37,MiB/s
+RESULT,carga-gpu,3,mem,read_MiBps_t22,436420.45,MiB/s
+RESULT,carga-gpu,3,mem,write_MiBps_t1,35664.70,MiB/s
+RESULT,carga-gpu,3,mem,write_MiBps_t22,113035.08,MiB/s
+RESULT,carga-gpu,3,mem,rnd4k_read_MiBps_t1,3286.73,MiB/s
+RESULT,carga-gpu,3,fileio,seqread_MiBps,1014.7176342010498,MiB/s
+RESULT,carga-gpu,3,fileio,seqread_iops,1014.717635,IOPS
+RESULT,carga-gpu,3,fileio,seqread_lat_us,15726.790084137001,us
+RESULT,carga-gpu,3,fileio,seqwrite_MiBps,959.5098552703857,MiB/s
+RESULT,carga-gpu,3,fileio,seqwrite_iops,959.509856,IOPS
+RESULT,carga-gpu,3,fileio,seqwrite_lat_us,16605.759910328,us
+RESULT,carga-gpu,3,fileio,randread_MiBps,223.92569637298584,MiB/s
+RESULT,carga-gpu,3,fileio,randread_iops,57324.978335,IOPS
+RESULT,carga-gpu,3,fileio,randread_lat_us,555.8275741240001,us
+RESULT,carga-gpu,3,fileio,randwrite_MiBps,245.09225368499756,MiB/s
+RESULT,carga-gpu,3,fileio,randwrite_iops,62743.617092,IOPS
+RESULT,carga-gpu,3,fileio,randwrite_lat_us,505.374641947,us
+RESULT,carga-gpu,3,net,tcp_Mbps,52477.70449265192,Mbit/s
+RESULT,carga-gpu,3,net,tcp_retrans,0,count
+RESULT,carga-gpu,3,net,tcp_rtt_us,21,us
+RESULT,carga-gpu,3,net,tcp_rev_Mbps,53732.494785876464,Mbit/s
+RESULT,carga-gpu,3,net,udp_jitter_ms,0.0015396723909231874,ms
+RESULT,carga-gpu,3,net,udp_loss_pct,0.0122781913837985,%
+### done 2026-12-03T04:43:13+00:00
+### carga de fundo: all (--cpu 0 --cpu-method matrixprod --vm 4 --vm-bytes 4G --hdd 4 --hdd-bytes 2G --iomix 2 --sock 4)
+### LABEL=carga-all date=2026-12-03T04:45:15+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 04:45:15
+RESULT,carga-all,1,cpu,events_per_sec_t1,699.44,ev/s
+RESULT,carga-all,1,cpu,events_per_sec_t22,7597.05,ev/s
+RESULT,carga-all,1,mem,read_MiBps_t1,19053.77,MiB/s
+RESULT,carga-all,1,mem,read_MiBps_t22,91309.03,MiB/s
+RESULT,carga-all,1,mem,write_MiBps_t1,5689.55,MiB/s
+RESULT,carga-all,1,mem,write_MiBps_t22,38794.79,MiB/s
+RESULT,carga-all,1,mem,rnd4k_read_MiBps_t1,1816.36,MiB/s
+RESULT,carga-all,1,fileio,seqread_MiBps,963.3748416900635,MiB/s
+RESULT,carga-all,1,fileio,seqread_iops,963.374842,IOPS
+RESULT,carga-all,1,fileio,seqread_lat_us,16556.488820488,us
+RESULT,carga-all,1,fileio,seqwrite_MiBps,450.5392084121704,MiB/s
+RESULT,carga-all,1,fileio,seqwrite_iops,450.539209,IOPS
+RESULT,carga-all,1,fileio,seqwrite_lat_us,35138.900064568996,us
+RESULT,carga-all,1,fileio,randread_MiBps,41.18721580505371,MiB/s
+RESULT,carga-all,1,fileio,randread_iops,10543.927476,IOPS
+RESULT,carga-all,1,fileio,randread_lat_us,3020.7101010560004,us
+RESULT,carga-all,1,fileio,randwrite_MiBps,15.862947463989258,MiB/s
+RESULT,carga-all,1,fileio,randwrite_iops,4060.914719,IOPS
+RESULT,carga-all,1,fileio,randwrite_lat_us,7859.881886834,us
+RESULT,carga-all,1,net,tcp_Mbps,22786.13068825708,Mbit/s
+RESULT,carga-all,1,net,tcp_retrans,611,count
+RESULT,carga-all,1,net,tcp_rtt_us,121,us
+RESULT,carga-all,1,net,tcp_rev_Mbps,17995.731155221965,Mbit/s
+RESULT,carga-all,1,net,udp_jitter_ms,0.0050168081755115231,ms
+RESULT,carga-all,1,net,udp_loss_pct,12.916888305351952,%
+### rep 2/3 04:48:19
+RESULT,carga-all,2,cpu,events_per_sec_t1,724.80,ev/s
+RESULT,carga-all,2,cpu,events_per_sec_t22,6138.08,ev/s
+RESULT,carga-all,2,mem,read_MiBps_t1,20495.02,MiB/s
+RESULT,carga-all,2,mem,read_MiBps_t22,121435.96,MiB/s
+RESULT,carga-all,2,mem,write_MiBps_t1,10481.78,MiB/s
+RESULT,carga-all,2,mem,write_MiBps_t22,40087.26,MiB/s
+RESULT,carga-all,2,mem,rnd4k_read_MiBps_t1,2149.39,MiB/s
+RESULT,carga-all,2,fileio,seqread_MiBps,981.5530099868774,MiB/s
+RESULT,carga-all,2,fileio,seqread_iops,981.553010,IOPS
+RESULT,carga-all,2,fileio,seqread_lat_us,16244.147068322,us
+RESULT,carga-all,2,fileio,seqwrite_MiBps,506.5557403564453,MiB/s
+RESULT,carga-all,2,fileio,seqwrite_iops,506.555740,IOPS
+RESULT,carga-all,2,fileio,seqwrite_lat_us,31486.020072001,us
+RESULT,carga-all,2,fileio,randread_MiBps,43.797545433044434,MiB/s
+RESULT,carga-all,2,fileio,randread_iops,11212.171710,IOPS
+RESULT,carga-all,2,fileio,randread_lat_us,2841.75345095,us
+RESULT,carga-all,2,fileio,randwrite_MiBps,16.502848625183105,MiB/s
+RESULT,carga-all,2,fileio,randwrite_iops,4224.729480,IOPS
+RESULT,carga-all,2,fileio,randwrite_lat_us,7553.890555223999,us
+RESULT,carga-all,2,net,tcp_Mbps,21340.212500110818,Mbit/s
+RESULT,carga-all,2,net,tcp_retrans,1762,count
+RESULT,carga-all,2,net,tcp_rtt_us,93,us
+RESULT,carga-all,2,net,tcp_rev_Mbps,17985.24163478019,Mbit/s
+RESULT,carga-all,2,net,udp_jitter_ms,0.00060782073571218574,ms
+RESULT,carga-all,2,net,udp_loss_pct,13.515221783794548,%
+### rep 3/3 04:51:16
+RESULT,carga-all,3,cpu,events_per_sec_t1,681.04,ev/s
+RESULT,carga-all,3,cpu,events_per_sec_t22,6190.58,ev/s
+RESULT,carga-all,3,mem,read_MiBps_t1,16325.70,MiB/s
+RESULT,carga-all,3,mem,read_MiBps_t22,91148.11,MiB/s
+RESULT,carga-all,3,mem,write_MiBps_t1,16427.41,MiB/s
+RESULT,carga-all,3,mem,write_MiBps_t22,36636.55,MiB/s
+RESULT,carga-all,3,mem,rnd4k_read_MiBps_t1,2257.53,MiB/s
+RESULT,carga-all,3,fileio,seqread_MiBps,985.681939125061,MiB/s
+RESULT,carga-all,3,fileio,seqread_iops,985.681939,IOPS
+RESULT,carga-all,3,fileio,seqread_lat_us,16173.234794203001,us
+RESULT,carga-all,3,fileio,seqwrite_MiBps,501.0980234146118,MiB/s
+RESULT,carga-all,3,fileio,seqwrite_iops,501.098024,IOPS
+RESULT,carga-all,3,fileio,seqwrite_lat_us,31827.14727676,us
+RESULT,carga-all,3,fileio,randread_MiBps,41.791120529174805,MiB/s
+RESULT,carga-all,3,fileio,randread_iops,10698.526961,IOPS
+RESULT,carga-all,3,fileio,randread_lat_us,2973.696783272,us
+RESULT,carga-all,3,fileio,randwrite_MiBps,15.07064437866211,MiB/s
+RESULT,carga-all,3,fileio,randwrite_iops,3858.085149,IOPS
+RESULT,carga-all,3,fileio,randwrite_lat_us,8271.134301506,us
+RESULT,carga-all,3,net,tcp_Mbps,19321.545822975313,Mbit/s
+RESULT,carga-all,3,net,tcp_retrans,4809,count
+RESULT,carga-all,3,net,tcp_rtt_us,58,us
+RESULT,carga-all,3,net,tcp_rev_Mbps,17266.046498357515,Mbit/s
+RESULT,carga-all,3,net,udp_jitter_ms,0.0016127327080754294,ms
+RESULT,carga-all,3,net,udp_loss_pct,12.736098992327685,%
+### done 2026-12-03T04:54:12+00:00
+### done underload

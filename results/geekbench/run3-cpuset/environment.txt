@@ -1,0 +1,35 @@
+terça 08 dez 2026 02:05:16 WET
+7.0.0-44-generic
+performance
+1
+docker 29.10.1
+Geekbench 6.7.2 : https://www.geekbench.com/
+
+Geekbench 6 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 6 Pro to enable offline use and unlock other features:
+
+  https://store.primatelabs.com/v6
+
+Enter your Geekbench 6 Pro license using the following command line:
+
+  
+<repo>/tools/Geekbench-6.7.2-Linux/geekbench6
+--unlock <email> <key>
+
+System Information
+  Operating System              Ubuntu 26.04.1 LTS
+  Kernel                        Linux 7.0.0-44-generic x86_64
+  Model                         ASUSTeK COMPUTER INC. ROG Zephyrus G16 
+GU605MV_GU605MV
+  Motherboard                   ASUSTeK COMPUTER INC. GU605MV
+  BIOS                          American Megatrends International, LLC. 
+GU605MV.329
+
+CPU Information
+  Name                          Intel Core Ultra 7 155H
+  Topology                      1 Processor, 16 Cores, 22 Threads
+  Identifier                    GenuineIntel Family 6 Model 170 Stepping 4
+  Base Frequency                4.50 GHz
+  L1 Instruction Cache          64.0 KB x 22

@@ -1,0 +1,13 @@
+# Modelo do serviço: scripts/site.sh troca @PROJETO@ pela pasta do projeto e instala-o.
+[Unit]
+Description=VCD - painel de benchmarks e stress Docker (http://localhost:8080)
+After=default.target
+
+[Service]
+WorkingDirectory=@PROJETO@
+ExecStart=/usr/bin/python3 "@PROJETO@/dashboard/server.py" --port 8080
+Restart=on-failure
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

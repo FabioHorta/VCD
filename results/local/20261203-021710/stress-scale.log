@@ -1,0 +1,10 @@
+RESULT,scale-01,1,scale,aggregate_events_per_sec,1490.06,ev/s
+RESULT,scale-01,1,scale,per_container_events_per_sec,1490.06,ev/s
+RESULT,scale-02,1,scale,aggregate_events_per_sec,2982.85,ev/s
+RESULT,scale-02,1,scale,per_container_events_per_sec,1491.43,ev/s
+RESULT,scale-04,1,scale,aggregate_events_per_sec,5664.13,ev/s
+RESULT,scale-04,1,scale,per_container_events_per_sec,1416.03,ev/s
+RESULT,scale-08,1,scale,aggregate_events_per_sec,11184.41,ev/s
+RESULT,scale-08,1,scale,per_container_events_per_sec,1398.05,ev/s
+RESULT,scale-16,1,scale,aggregate_events_per_sec,19244.94,ev/s
+RESULT,scale-16,1,scale,per_container_events_per_sec,1202.81,ev/s

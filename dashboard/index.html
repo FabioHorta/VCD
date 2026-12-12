@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCD · Benchmarks Docker ao vivo</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
+  --good: #008a17; --critical: #d42a2b;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+    --good: #0aac23; --critical: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz-root { background: var(--bg); color: var(--text-primary); min-height: 100vh; padding: 20px 24px 40px; }
+header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; font-weight: 650; }
+h2 { font-size: 14px; margin: 0 0 10px; font-weight: 600; }
+.muted { color: var(--text-secondary); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 10px;
+        border: 1px solid var(--border); border-radius: 99px; background: var(--surface-1); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); }
+.live .dot { background: var(--good); animation: pulse 1.6s infinite; }
+.off .dot { background: var(--critical); }
+@keyframes pulse { 50% { opacity: .3; } }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.span5 { grid-column: span 5; }
+.span7 { grid-column: span 7; } .span12 { grid-column: span 12; }
+@media (max-width: 1000px) { .span5, .span7 { grid-column: span 12; } }
+.stat .v { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.stat .u { font-size: 14px; color: var(--text-secondary); margin-left: 3px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 500; }
+td.n, th.n { text-align: right; }
+.bar { height: 6px; border-radius: 3px; background: var(--series-1); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+.tabs button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.panels { display: grid; gap: 18px 28px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+svg .lbl { fill: var(--text-primary); }
+.feed { max-height: 300px; overflow: auto; font: 12px/1.6 ui-monospace, monospace; }
+.feed div { white-space: nowrap; }
+.feed .fresh { animation: flash 2s; }
+@keyframes flash { from { background: color-mix(in srgb, var(--series-1) 25%, transparent); } }
+#files { overflow: auto; }
+#tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+  padding: 6px 9px; border-radius: 6px; font-size: 12px; display: none; z-index: 10; max-width: 320px; }
+.empty { color: var(--text-secondary); padding: 20px 0; text-align: center; }
+.tiles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.ctl { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 1000px) { .ctl { grid-template-columns: 1fr; } }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; cursor: pointer; text-align: left;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+.btn:hover { border-color: var(--text-secondary); }
+.btn.on { background: var(--series-5); border-color: var(--series-5); color: #fff; }
+.btn.primary { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); font-weight: 600; }
+.btn.danger { border-color: var(--critical); color: var(--critical); }
+.btn:disabled { opacity: .45; cursor: default; }
+.suite { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.suite .btn small { display: block; color: var(--text-secondary); font-size: 11px; }
+.suite .btn.on small, .suite .btn.primary small { color: inherit; opacity: .8; }
+.console { font: 12px/1.5 ui-monospace, monospace; background: var(--bg); border-radius: 6px; padding: 8px 10px;
+  max-height: 150px; overflow: auto; white-space: pre-wrap; margin-top: 8px; }
+h3 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Desempenho de containers Docker — ao vivo</h1>
+  <span id="conn" class="pill off"><span class="dot"></span><span>a ligar…</span></span>
+  <span class="muted" id="meta"></span>
+  <a class="muted" href="/api/results.csv" style="margin-left:auto">exportar CSV</a>
+</header>
+
+<div class="grid">
+  <div class="card span12" id="control">
+    <h2>Painel de stress — tudo automático</h2>
+    <div class="ctl">
+      <div>
+        <h3>1 · Carga ao vivo <span class="muted" style="font-weight:400">— clicar liga/desliga</span></h3>
+        <div class="btns" id="loads"></div>
+        <div class="btns" style="margin-top:10px;align-items:center">
+          <span class="muted">duração</span>
+          <select id="dur"><option value="60">1 min</option><option value="300" selected>5 min</option><option value="900">15 min</option><option value="0">até parar</option></select>
+          <button class="btn" id="b-allload">Tudo ao máximo</button>
+          <button class="btn" id="b-bench">Medir desempenho agora (sob a carga atual)</button>
+        </div>
+        <h3 style="margin-top:16px">2 · Bateria automática <span class="muted" style="font-weight:400">— mede CPU, memória, disco e rede em repouso e sob cada carga</span></h3>
+        <div class="btns"><button class="btn primary" id="b-battery">Iniciar bateria automática</button></div>
+      </div>
+      <div>
+        <h3>3 · Testes completos <span class="muted" style="font-weight:400">— um de cada vez</span></h3>
+        <div class="suite" id="suites"></div>
+        <div class="btns" style="margin-top:10px;align-items:center">
+          <label class="muted"><input type="checkbox" id="quick"> ensaio rápido (1 repetição, 5 s)</label>
+          <button class="btn danger" id="b-stop" style="margin-left:auto">■ Parar tudo</button>
+        </div>
+        <div id="suite-st" class="muted" style="margin-top:6px"></div>
+        <div class="console" id="console">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="span12 tiles">
+  <div class="card stat"><div class="muted">CPU do host</div><span class="v" id="s-cpu">–</span><span class="u">%</span><div class="muted" id="s-load"></div></div>
+  <div class="card stat"><div class="muted">Memória do host</div><span class="v" id="s-mem">–</span><span class="u">%</span><div class="muted" id="s-memgb"></div></div>
+  <div class="card stat"><div class="muted">GPU NVIDIA</div><span class="v" id="s-gpu">–</span><span class="u">%</span><div class="muted" id="s-gpud"></div></div>
+  <div class="card stat"><div class="muted">Containers ativos</div><span class="v" id="s-cont">–</span><div class="muted" id="s-derr"></div></div>
+  <div class="card stat"><div class="muted">Medições recolhidas</div><span class="v" id="s-n">0</span><div class="muted" id="s-last"></div></div>
+  </div>
+
+  <div class="card span7">
+    <h2>Utilização do host (últimos 5 min)</h2>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>CPU %</span><span><i style="background:var(--series-2)"></i>Memória %</span><span><i style="background:var(--series-3)"></i>GPU NVIDIA %</span></div>
+    <svg id="live" width="100%" height="220"></svg>
+  </div>
+  <div class="card span5">
+    <h2>Containers em execução</h2>
+    <div id="containers"></div>
+  </div>
+
+  <div class="card span12">
+    <h2>Comparação de configurações</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="legend" id="kinds"></div>
+    <div class="panels" id="panels"></div>
+    <details style="margin-top:14px"><summary>Ver tabela (média, desvio-padrão, CV)</summary><div id="table" style="overflow:auto"></div></details>
+  </div>
+
+  <div class="card span7">
+    <h2>Medições a chegar</h2>
+    <div class="feed" id="feed"><div class="empty">À espera de resultados em results/**/*.log…</div></div>
+  </div>
+  <div class="card span5">
+    <h2>Estado dos logs</h2>
+    <div id="files"></div>
+  </div>
+</div>
+<div id="tip"></div>
+</div>
+
+<script>
+// ---------------------------------------------------------------- utilitários
+// Atalho para document.getElementById
+const $ = id => document.getElementById(id);
+// Formata um número à portuguesa (toLocaleString), com casas decimais conforme a grandeza
+const fmt = (v, d) => v == null || isNaN(v) ? '–' :
+  Math.abs(v) >= 1e5 ? v.toExponential(2) :
+  v.toLocaleString('pt-PT', { maximumFractionDigits: d ?? (Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0) });
+// Escapa texto antes de o pôr em innerHTML, para nomes de containers não injetarem HTML
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tip = $('tip');
+// Mostra/esconde a legenda flutuante junto ao rato, sem sair da janela
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block';
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+// ---------------------------------------------------------------- categorias
+// Um separador por teste. m = métricas a mostrar [nome, título, menos é melhor]; 'auto' = todas as que existirem
+const CATS = {
+  cpu:     { name: 'CPU',      better: 'mais é melhor',   m: [['events_per_sec_t1', '1 thread'], ['events_per_sec_tN', 'N threads']] },
+  mem:     { name: 'Memória',  better: 'mais é melhor',   m: [['read_MiBps_t1', 'Leitura 1T'], ['write_MiBps_t1', 'Escrita 1T'], ['read_MiBps_tN', 'Leitura NT'], ['write_MiBps_tN', 'Escrita NT'], ['rnd4k_read_MiBps_t1', 'Aleatório 4K']] },
+  fileio:  { name: 'Ficheiros', better: 'MiB/s e IOPS: mais é melhor · latência: menos é melhor', m: [['seqread_MiBps', 'Leitura seq.'], ['seqwrite_MiBps', 'Escrita seq.'], ['randread_iops', 'Leitura aleat. 4K'], ['randwrite_iops', 'Escrita aleat. 4K'], ['randread_lat_us', 'Latência leitura aleat.', true], ['randwrite_lat_us', 'Latência escrita aleat.', true]] },
+  net:     { name: 'Rede',     better: 'débito: mais é melhor · RTT/jitter/perda: menos é melhor', m: [['tcp_Mbps', 'TCP upload'], ['tcp_rev_Mbps', 'TCP download'], ['tcp_rtt_us', 'RTT TCP', true], ['udp_jitter_ms', 'Jitter UDP', true], ['udp_loss_pct', 'Perda UDP', true], ['tcp_retrans', 'Retransmissões', true]] },
+  stress:  { name: 'Stress',   better: 'bogo-ops/s: mais é melhor', m: 'auto' },
+  scale:   { name: 'Escalabilidade', better: 'K containers em simultâneo', m: [['aggregate_events_per_sec', 'Débito agregado'], ['per_container_events_per_sec', 'Débito por container']] },
+  startup: { name: 'Arranque', better: 'menos é melhor', m: 'auto', lower: true },
+  cpuramp:    { name: 'Rampa CPU', better: 'stress-ng cpu com 1..N workers', m: 'auto' },
+  cpuset:     { name: 'Núcleos P/E', better: '1 worker fixado em núcleo P, E ou LP-E', m: 'auto' },
+  cpulimit:   { name: 'Limite --cpus', better: 'carga total com quota de CPU; nr_throttled = períodos estrangulados', m: 'auto' },
+  shares:     { name: 'cpu-shares', better: 'contenção 1024 vs 512 (esperado 2:1)', m: 'auto' },
+  oom:        { name: 'Memória/OOM', better: 'limite 512 MiB', m: 'auto' },
+  pids:       { name: 'pids-limit', better: 'fork storm com e sem limite', m: 'auto' },
+  iothrottle: { name: 'Limite I/O', better: '--device-read/write-bps', m: 'auto' },
+  netpar:     { name: 'Streams rede', better: 'iperf3 -P entre containers', m: 'auto' },
+  isolation:  { name: 'Isolamento', better: 'vítima (--cpus=2) com vizinho ruidoso; comparar com vizinho-none', m: 'auto' },
+  density:    { name: 'Densidade', better: 'N containers alpine', m: 'auto' },
+  projeto1:   { name: 'Projeto 1 (VMs)', better: 'Proxmox/VMware (2 vCPU, 4 GB) vs nativo do projeto 1 e, com os mesmos parâmetros, containers', m: 'auto' },
+  ram:        { name: 'RAM', better: 'STREAM (MB/s, mais é melhor) · verify_failed = erros de memória (tem de ser 0)', m: 'auto' },
+  inet:       { name: 'Internet', better: 'download/upload: mais é melhor · latência/DNS: menos é melhor', m: [['download_Mbps', 'Download'], ['upload_Mbps', 'Upload'], ['tcp_latency_ms', 'Latência TCP', true], ['dns_ms', 'DNS', true]] },
+  gpuburn:    { name: 'GPU a 100%', better: 'burn contínuo: utilização, temperatura, frequência, potência', m: 'auto' },
+  gpu:        { name: 'GPU', better: 'clpeak (OpenCL): GFLOPS/GIOPS/GB/s mais é melhor · latência menos é melhor', m: 'auto' },
+  gputhermal: { name: 'GPU sustentada', better: 'compute SP em ciclo: GFLOPS, frequência, temperatura, potência', m: 'auto' },
+  thermal:    { name: 'Sustentado', better: 'carga total contínua em janelas de 10 s', m: 'auto' },
+};
+// Grupos de configurações: [id, nome, cor, regra aplicada ao label]
+const KINDS = [
+  ['host', 'Nativo', '--series-1', l => l === 'host' || /^(lan-)?nativo-|^p1-nativo|^p1-agora-nativo/.test(l)],
+  ['docker', 'Docker local', '--series-2', l => /^(docker|scale|startup|p1-docker|lan-bridge|lan-hostnet)/.test(l)],
+  ['cloud', 'Cloud', '--series-3', l => /^(aci|azure|p1-azure)/.test(l)],
+  ['vm', 'VM (projeto 1)', '--series-4', l => /^(vm|p1-proxmox|p1-vmware)/.test(l)],
+  ['stress', 'Sob stress', '--series-5', l => /^carga-(?!idle)|@(?!repouso)|^vizinho-(?!none)/.test(l)],
+];
+// Grupo de um label ("sob stress" tem prioridade; sem correspondência fica Docker local)
+const kindOf = l => [KINDS[4], ...KINDS.slice(0, 4)].find(k => k[3](l)) || KINDS[1];
+// Ordem das cargas e vizinhos nos gráficos: do repouso ao mais pesado
+const ORDER = ['idle', 'none', 'cpu50', 'cpu100', 'cpu', 'mem', 'vm', 'io', 'hdd', 'net', 'sock', 'all'];
+const rank = l => { const m = l.match(/^(?:carga|vizinho)-(\w+)/); return m && ORDER.includes(m[1]) ? ORDER.indexOf(m[1]) : 99; };
+// Junta métricas com nº de threads diferente (_t22, _t2) na mesma, "_tN"
+const normMetric = m => m.replace(/_t(\d+)$/, (s, n) => n === '1' ? s : '_tN');
+let cat = 'cpu', summary = [];
+
+// Separadores e legenda: apaga os testes sem resultados e só mostra os grupos presentes
+function renderTabs() {
+  const present = new Set(summary.map(s => s.test));
+  for (const t of present) if (!CATS[t]) CATS[t] = { name: t, better: '', m: 'auto' };
+  $('tabs').innerHTML = Object.entries(CATS).map(([k, c]) =>
+    `<button aria-pressed="${k === cat}" data-k="${k}" ${present.has(k) ? '' : 'style="opacity:.45"'}>${c.name}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { cat = b.dataset.k; renderCompare(); });
+  const labels = new Set(summary.map(s => s.label));
+  const used = new Set([...labels].map(kindOf));
+  $('kinds').innerHTML = KINDS.filter(k => used.has(k)).map(k => `<span><i style="background:var(${k[2]})"></i>${k[1]}</span>`).join('');
+}
+
+// Compara as configurações no separador atual: um gráfico por métrica e a tabela completa
+function renderCompare() {
+  renderTabs();
+  const c = CATS[cat];
+  const rows = summary.filter(s => s.test === cat).map(s => ({ ...s, nm: normMetric(s.metric) }));
+  let metrics = c.m === 'auto' ? [...new Set(rows.map(r => r.nm))].sort().map(m => [m, m.replace(/_bogops$|_run_ms$/, ''), c.lower || /latency|lat_us|_ms$|loss|jitter|rtt|retrans|oom_kills|limit_hits|nr_throttled|per_container$|verify_failed|temp_C/.test(m)]) : c.m;
+  metrics = metrics.filter(([m]) => rows.some(r => r.nm === m));
+  if (!metrics.length) { $('panels').innerHTML = `<div class="empty">Sem resultados de ${c.name} ainda.</div>`; $('table').innerHTML = ''; return; }
+  $('panels').innerHTML = '';
+  for (const [m, title, lower] of metrics) {
+    const rs = rows.filter(r => r.nm === m).sort((a, b) => (b.label === 'host') - (a.label === 'host') ||
+      KINDS.indexOf(kindOf(a.label)) - KINDS.indexOf(kindOf(b.label)) || rank(a.label) - rank(b.label) ||
+      a.label.localeCompare(b.label, 'pt', { numeric: true }));
+    const host = rs.find(r => r.label === 'host');
+    const div = document.createElement('div');
+    div.innerHTML = `<div style="font-weight:600;font-size:13px">${esc(title)} <span class="muted" style="font-weight:400">· ${esc(rs[0].unit)} · ${lower ? 'menos é melhor' : 'mais é melhor'}</span></div>`;
+    $('panels').appendChild(div);
+    div.appendChild(hbars(rs, host, Math.max(300, div.clientWidth)));
+  }
+  $('panels').insertAdjacentHTML('afterbegin', `<div class="muted" style="grid-column:1/-1;font-size:12px">${esc(c.better)} · barras de erro = 1 desvio-padrão · % relativo ao nativo quando existe</div>`);
+  // tabela
+  $('table').innerHTML = `<table><tr><th>Configuração</th><th>Métrica</th><th class="n">n</th><th class="n">Média</th><th class="n">Desvio</th><th class="n">CV %</th><th>Unidade</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.metric)}</td><td class="n">${r.n}</td><td class="n">${fmt(r.mean)}</td><td class="n">${fmt(r.stdev)}</td><td class="n">${fmt(r.cv, 1)}</td><td>${esc(r.unit)}</td></tr>`).join('') + '</table>';
+}
+
+// Barras horizontais em SVG com desvio-padrão e % do nativo (linha tracejada = nativo)
+function hbars(rs, host, W) {
+  const NS = 'http://www.w3.org/2000/svg', rowH = 24, lw = 140, rw = 120;
+  const svg = document.createElementNS(NS, 'svg');
+  const H = rs.length * rowH + 6;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const max = Math.max(...rs.map(r => r.mean + r.stdev)) || 1, pw = W - lw - rw;
+  let h = '';
+  rs.forEach((r, i) => {
+    const y = i * rowH + 4, w = Math.max(2, r.mean / max * pw), e = r.stdev / max * pw;
+    const pct = host && host.mean ? ` (${fmt(100 * r.mean / host.mean, 0)}%)` : '';
+    const col = `var(${kindOf(r.label)[2]})`;
+    h += `<g data-i="${i}">
+      <rect x="0" y="${y - 2}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="${lw - 8}" y="${y + 12}" text-anchor="end" class="lbl">${esc(r.label)}</text>
+      <path d="M${lw},${y + 3}h${w - 4}a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h${-(w - 4)}z" fill="${col}"/>
+      ${e > 1 ? `<line x1="${lw + w - e}" x2="${lw + w + e}" y1="${y + 9}" y2="${y + 9}" stroke="var(--text-primary)" stroke-width="1"/>` : ''}
+      <text x="${lw + w + e + 6}" y="${y + 12}">${fmt(r.mean)}${pct}</text></g>`;
+  });
+  if (host) { const x = lw + host.mean / max * pw; h += `<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="var(--text-secondary)" stroke-dasharray="3 3" stroke-width="1"/>`; }
+  svg.innerHTML = h;
+  svg.querySelectorAll('g[data-i]').forEach(g => {
+    const r = rs[+g.dataset.i];
+    g.onmousemove = e => showTip(e, `<b>${esc(r.label)}</b><br>${esc(r.metric)}<br>média ${fmt(r.mean)} ${esc(r.unit)} ± ${fmt(r.stdev)}<br>n = ${r.n} · CV ${fmt(r.cv, 1)}%` + (host && host.mean ? `<br>${fmt(100 * r.mean / host.mean, 1)}% do nativo` : ''));
+    g.onmouseleave = hideTip;
+  });
+  return svg;
+}
+
+// ---------------------------------------------------------------- estado ao vivo
+const hist = [];   // amostras {t, cpu, mem, gpu} recebidas do servidor
+// Gráfico dos últimos 5 min: converte tempo e % em coordenadas e desenha um <path> por recurso
+function renderLive() {
+  const svg = $('live'), W = svg.clientWidth || 600, H = 220, l = 34, r = 10, t = 8, b = 22;
+  const now = Date.now() / 1000, span = 300;
+  const x = ts => l + (ts - (now - span)) / span * (W - l - r), y = v => t + (1 - v / 100) * (H - t - b);
+  let h = '';
+  for (const g of [0, 25, 50, 75, 100]) h += `<line x1="${l}" x2="${W - r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${l - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
+  for (let s = 0; s <= span; s += 60) h += `<text x="${x(now - s)}" y="${H - 6}" text-anchor="${s ? 'middle' : 'end'}">${s ? '-' + s / 60 + ' min' : 'agora'}</text>`;
+  const pts = hist.filter(p => p.t > now - span);
+  for (const [k, c] of [['cpu', '--series-1'], ['mem', '--series-2'], ['gpu', '--series-3']]) {
+    const d = pts.filter(p => p[k] != null).map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
+    if (d) h += `<path d="${d}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  h += `<line id="xh" y1="${t}" y2="${H - b}" stroke="var(--text-secondary)" stroke-width="1" visibility="hidden"/><rect x="${l}" y="0" width="${W - l - r}" height="${H}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = h;
+  const hit = svg.querySelector('#hit'), xh = svg.querySelector('#xh');
+  hit.onmousemove = e => {
+    const bx = svg.getBoundingClientRect().left, ts = now - span + (e.clientX - bx - l) / (W - l - r) * span;
+    let best = null; for (const p of pts) if (!best || Math.abs(p.t - ts) < Math.abs(best.t - ts)) best = p;
+    if (!best) return; xh.setAttribute('x1', x(best.t)); xh.setAttribute('x2', x(best.t)); xh.setAttribute('visibility', 'visible');
+    showTip(e, `${new Date(best.t * 1000).toLocaleTimeString('pt-PT')}<br>CPU ${fmt(best.cpu, 1)}%<br>Memória ${fmt(best.mem, 1)}%` + (best.gpu != null ? `<br>GPU ${fmt(best.gpu, 0)}%` : ''));
+  };
+  hit.onmouseleave = () => { xh.setAttribute('visibility', 'hidden'); hideTip(); };
+}
+
+// Tabela dos containers ativos, por CPU decrescente
+function renderContainers(cs, err) {
+  if (err) { $('containers').innerHTML = `<div class="empty">Sem acesso ao Docker (${esc(err)}).<br>Adicione o utilizador ao grupo <code>docker</code> e volte a iniciar sessão.</div>`; return; }
+  if (!cs.length) { $('containers').innerHTML = '<div class="empty">Nenhum container em execução.</div>'; return; }
+  const max = Math.max(100, ...cs.map(c => c.cpu_pct));
+  $('containers').innerHTML = `<table><tr><th>Nome</th><th class="n">CPU %</th><th style="width:30%"></th><th class="n">Memória</th><th class="n">Rede rx/tx</th></tr>` +
+    cs.sort((a, b) => b.cpu_pct - a.cpu_pct).map(c => `<tr title="${esc(c.image)} · ${esc(c.status)}"><td>${esc(c.name)}</td><td class="n">${fmt(c.cpu_pct, 0)}</td>
+      <td><div class="bar" style="width:${Math.max(2, c.cpu_pct / max * 100)}%"></div></td>
+      <td class="n">${fmt(c.mem_mb, 0)} MiB</td><td class="n">${fmt(c.net_rx_mb, 0)}/${fmt(c.net_tx_mb, 0)} MiB</td></tr>`).join('') + '</table>';
+}
+
+// Últimos 12 logs; "ativo" = escrito há menos de 1 minuto e ainda não terminado
+function renderFiles(files) {
+  const es = Object.entries(files).sort((a, b) => b[1].mtime - a[1].mtime).slice(0, 12);
+  $('files').innerHTML = es.length ? `<table>${es.map(([f, s]) => {
+    const age = Date.now() / 1000 - s.mtime, active = age < 60 && !/^done/.test(s.status);
+    return `<tr><td>${active ? '<span class="pill live" style="padding:0 6px"><span class="dot"></span>ativo</span>' : '<span class="muted">parado</span>'}</td><td>${esc(f)}</td><td class="muted">${esc(s.status.slice(0, 40))}</td></tr>`;
+  }).join('')}</table>` : '<div class="empty">Nenhum log ainda.</div>';
+}
+
+// Acrescenta as medições novas no topo da lista (no máximo 300 linhas)
+function addFeed(items, fresh) {
+  if (!items.length) return;
+  const feed = $('feed'); if (feed.querySelector('.empty')) feed.innerHTML = '';
+  for (const r of items) {
+    const d = document.createElement('div'); if (fresh) d.className = 'fresh';
+    d.textContent = `${new Date(r.t * 1000).toLocaleTimeString('pt-PT')}  ${r.label.padEnd(22)} #${r.rep}  ${r.test}/${r.metric} = ${fmt(r.value)} ${r.unit}`;
+    feed.prepend(d);
+  }
+  while (feed.children.length > 300) feed.lastChild.remove();
+}
+
+// Atualiza a página toda com um estado do servidor; os gráficos de comparação só quando há medições novas
+function apply(d, first) {
+  const h = d.host || {};
+  if (h.cpu_pct != null) { hist.push({ t: d.updated, cpu: h.cpu_pct, mem: h.mem_pct, gpu: h.gpu ? h.gpu.util : null }); while (hist.length > 400) hist.shift(); }
+  $('s-cpu').textContent = fmt(h.cpu_pct, 0); $('s-mem').textContent = fmt(h.mem_pct, 0);
+  $('s-load').textContent = h.load1 != null ? `load ${fmt(h.load1, 2)} · ${h.ncpu} CPUs` : '';
+  $('s-memgb').textContent = h.mem_total_gb ? `${fmt(h.mem_used_gb, 1)} / ${fmt(h.mem_total_gb, 1)} GiB` : '';
+  const g = h.gpu; $('s-gpu').textContent = g ? fmt(g.util, 0) : '–';
+  $('s-gpud').textContent = g ? `${fmt(g.temp, 0)} °C · ${fmt(g.power, 0)} W · ${fmt(g.clock, 0)} MHz · ${fmt(g.vram_used, 0)}/${fmt(g.vram_total, 0)} MiB` : 'sem nvidia-smi';
+  $('s-cont').textContent = d.docker_error ? '?' : d.containers.length;
+  $('s-derr').textContent = d.docker_error ? 'sem acesso ao Docker' : '';
+  $('s-n').textContent = d.n_results;
+  if (d.new.length) $('s-last').textContent = 'última: ' + new Date(d.new.at(-1).t * 1000).toLocaleTimeString('pt-PT');
+  $('meta').textContent = 'atualizado ' + new Date(d.updated * 1000).toLocaleTimeString('pt-PT');
+  addFeed(d.new, !first);
+  const changed = first || d.new.length;
+  summary = d.summary;
+  if (changed) renderCompare();
+  renderLive(); renderContainers(d.containers, d.docker_error); renderFiles(d.files);
+}
+
+let first = true;
+// Ligação ao vivo por EventSource (Server-Sent Events); o browser volta a ligar sozinho se cair
+function connect() {
+  const es = new EventSource('/api/stream');
+  es.onopen = () => { $('conn').className = 'pill live'; $('conn').lastChild.textContent = 'ao vivo'; };
+  es.onmessage = e => { apply(JSON.parse(e.data), first); first = false; };
+  es.onerror = () => { $('conn').className = 'pill off'; $('conn').lastChild.textContent = 'desligado — a tentar…'; };
+}
+
+// ---------------------------------------------------------------- painel de controlo
+// Envia uma ação em JSON e mostra o erro devolvido, se houver
+async function post(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) alert(j.error || 'erro');
+  refreshControl();
+}
+let CTL = null;   // último estado do painel
+// Desenha os botões de carga e das suites e a consola, conforme o que está a correr
+function renderControl(c) {
+  CTL = c;
+  $('loads').innerHTML = Object.entries(c.loads).map(([k, v]) => {
+    const on = c.running.includes(k);
+    return `<button class="btn ${on ? 'on' : ''}" data-a="${k}" ${c.available.includes(k) ? '' : 'disabled title="não disponível"'}>${on ? '■ ' : '▶ '}${esc(v)}</button>`;
+  }).join('');
+  $('loads').querySelectorAll('button').forEach(b => b.onclick = () =>
+    c.running.includes(b.dataset.a) ? post('/api/control/stop') : startLoad(b.dataset.a));
+  const busy = c.suite_running;
+  $('b-battery').disabled = $('b-bench').disabled = !!busy;
+  $('suites').innerHTML = Object.entries(c.suites).map(([k, v]) =>
+    `<button class="btn ${busy === k ? 'on' : ''} ${k === 'tudo' && busy !== k ? 'primary' : ''}" data-s="${k}" ${busy && busy !== k ? 'disabled' : ''}>${busy === k ? '■ ' : ''}<b>${esc(k)}</b><small>${esc(v)}</small></button>`).join('');
+  $('suites').querySelectorAll('button').forEach(btn => btn.onclick = () =>
+    busy === btn.dataset.s ? post('/api/control/stop') : post('/api/control/suite', { id: btn.dataset.s, quick: $('quick').checked }));
+  const el = s => new Date(s * 1000).toLocaleTimeString('pt-PT');
+  $('suite-st').innerHTML = busy ? `<b>A correr: ${esc(busy)}</b> desde ${el(c.started)} · ${esc(c.step || '')}`
+    : c.last ? `Último: ${esc(c.last)} ${c.ended ? `terminou às ${el(c.ended)} (código ${c.rc})` : ''}` : 'Nenhum teste lançado ainda.';
+  $('console').textContent = c.tail.join('\n') || '—';
+}
+// Liga uma carga durante o tempo escolhido no menu
+const startLoad = tipo => post('/api/control/load', { tipo, seconds: +$('dur').value });
+// Pede o estado do painel ao servidor (a cada 2 s)
+async function refreshControl() {
+  try { const r = await fetch('/api/control'); if (r.ok) renderControl(await r.json()); } catch (e) {}
+}
+$('b-stop').onclick = () => post('/api/control/stop');
+$('b-bench').onclick = () => post('/api/control/bench');
+$('b-battery').onclick = () => confirm('Correr a bateria automática? Mede em repouso e sob cada carga (CPU, memória, disco, rede, GPUs e tudo junto). ~20 min.') && post('/api/control/battery');
+$('b-allload').onclick = async () => { for (const a of CTL.available) if (!CTL.running.includes(a)) await startLoad(a); };
+
+// ---------------------------------------------------------------- arranque
+// /snapshot.html traz os dados em window.__STATE__ (página autónoma); senão liga-se ao servidor
+if (window.__STATE__) { if (window.__STATE__.control) renderControl(window.__STATE__.control); else $('control').style.display = 'none'; }
+else { refreshControl(); setInterval(refreshControl, 2000); }
+
+addEventListener('resize', renderLive);
+if (window.__STATE__) { apply(window.__STATE__, true); $('conn').lastChild.textContent = 'instantâneo'; }
+else connect();
+</script>
+</body>
+</html>

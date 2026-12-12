@@ -1,0 +1,133 @@
+### LABEL=docker-default date=2026-12-03T01:43:13+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 01:43:13
+RESULT,docker-default,1,fileio,seqread_MiBps,1015.287769317627,MiB/s
+RESULT,docker-default,1,fileio,seqread_iops,1015.287770,IOPS
+RESULT,docker-default,1,fileio,seqread_lat_us,15725.218443263,us
+RESULT,docker-default,1,fileio,seqwrite_MiBps,941.5467624664307,MiB/s
+RESULT,docker-default,1,fileio,seqwrite_iops,941.546763,IOPS
+RESULT,docker-default,1,fileio,seqwrite_lat_us,16922.018705561,us
+RESULT,docker-default,1,fileio,randread_MiBps,225.63207721710205,MiB/s
+RESULT,docker-default,1,fileio,randread_iops,57761.811909,IOPS
+RESULT,docker-default,1,fileio,randread_lat_us,551.232459045,us
+RESULT,docker-default,1,fileio,randwrite_MiBps,253.8322296142578,MiB/s
+RESULT,docker-default,1,fileio,randwrite_iops,64981.050947,IOPS
+RESULT,docker-default,1,fileio,randwrite_lat_us,489.233264849,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-default,1,stress,cpu_bogops,28614.230193,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-default,1,stress,vm_bogops,145927.471512,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-default,1,stress,hdd_bogops,22791.382966,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-default,1,stress,switch_bogops,6824357.516671,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-default,1,stress,sock_bogops,4991.033622,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-default,1,stress,fork_bogops,36323.148545,bogo-ops/s
+### rep 2/5 01:46:37
+RESULT,docker-default,2,fileio,seqread_MiBps,1014.2885684967041,MiB/s
+RESULT,docker-default,2,fileio,seqread_iops,1014.288569,IOPS
+RESULT,docker-default,2,fileio,seqread_lat_us,15741.737398187,us
+RESULT,docker-default,2,fileio,seqwrite_MiBps,916.7832164764404,MiB/s
+RESULT,docker-default,2,fileio,seqwrite_iops,916.783217,IOPS
+RESULT,docker-default,2,fileio,seqwrite_lat_us,17380.822012858,us
+RESULT,docker-default,2,fileio,randread_MiBps,225.67934036254883,MiB/s
+RESULT,docker-default,2,fileio,randread_iops,57773.911304,IOPS
+RESULT,docker-default,2,fileio,randread_lat_us,550.93220213,us
+RESULT,docker-default,2,fileio,randwrite_MiBps,255.5409336090088,MiB/s
+RESULT,docker-default,2,fileio,randwrite_iops,65418.479076,IOPS
+RESULT,docker-default,2,fileio,randwrite_lat_us,486.01626909000004,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-default,2,stress,cpu_bogops,28754.474157,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-default,2,stress,vm_bogops,145859.269012,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-default,2,stress,hdd_bogops,21224.352454,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-default,2,stress,switch_bogops,5862277.319853,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-default,2,stress,sock_bogops,4879.983158,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-default,2,stress,fork_bogops,36958.768829,bogo-ops/s
+### rep 3/5 01:50:00
+RESULT,docker-default,3,fileio,seqread_MiBps,1015.1378889083862,MiB/s
+RESULT,docker-default,3,fileio,seqread_iops,1015.137890,IOPS
+RESULT,docker-default,3,fileio,seqread_lat_us,15724.971226635,us
+RESULT,docker-default,3,fileio,seqwrite_MiBps,943.6035757064819,MiB/s
+RESULT,docker-default,3,fileio,seqwrite_iops,943.603577,IOPS
+RESULT,docker-default,3,fileio,seqwrite_lat_us,16884.528323027997,us
+RESULT,docker-default,3,fileio,randread_MiBps,225.581298828125,MiB/s
+RESULT,docker-default,3,fileio,randread_iops,57748.812559,IOPS
+RESULT,docker-default,3,fileio,randread_lat_us,551.699789271,us
+RESULT,docker-default,3,fileio,randwrite_MiBps,252.09344959259033,MiB/s
+RESULT,docker-default,3,fileio,randwrite_iops,64535.923204,IOPS
+RESULT,docker-default,3,fileio,randwrite_lat_us,492.65701915,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-default,3,stress,cpu_bogops,28541.864200,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-default,3,stress,vm_bogops,145933.737964,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-default,3,stress,hdd_bogops,21105.504235,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-default,3,stress,switch_bogops,6426578.027966,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-default,3,stress,sock_bogops,4813.981811,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-default,3,stress,fork_bogops,35739.633828,bogo-ops/s
+### rep 4/5 01:53:24
+RESULT,docker-default,4,fileio,seqread_MiBps,1015.2378091812134,MiB/s
+RESULT,docker-default,4,fileio,seqread_iops,1015.237810,IOPS
+RESULT,docker-default,4,fileio,seqread_lat_us,15725.852839673,us
+RESULT,docker-default,4,fileio,seqwrite_MiBps,946.1930446624756,MiB/s
+RESULT,docker-default,4,fileio,seqwrite_iops,946.193046,IOPS
+RESULT,docker-default,4,fileio,seqwrite_lat_us,16838.957144042,us
+RESULT,docker-default,4,fileio,randread_MiBps,225.99006748199463,MiB/s
+RESULT,docker-default,4,fileio,randread_iops,57853.457327,IOPS
+RESULT,docker-default,4,fileio,randread_lat_us,550.1880297609999,us
+RESULT,docker-default,4,fileio,randwrite_MiBps,255.7799835205078,MiB/s
+RESULT,docker-default,4,fileio,randwrite_iops,65479.676016,IOPS
+RESULT,docker-default,4,fileio,randwrite_lat_us,485.460914533,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-default,4,stress,cpu_bogops,28754.674666,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-default,4,stress,vm_bogops,145941.988342,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-default,4,stress,hdd_bogops,24162.096391,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-default,4,stress,switch_bogops,5497919.059809,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-default,4,stress,sock_bogops,4863.098171,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-default,4,stress,fork_bogops,36253.836505,bogo-ops/s
+### rep 5/5 01:56:47
+RESULT,docker-default,5,fileio,seqread_MiBps,1015.2378091812134,MiB/s
+RESULT,docker-default,5,fileio,seqread_iops,1015.237810,IOPS
+RESULT,docker-default,5,fileio,seqread_lat_us,15722.363971409,us
+RESULT,docker-default,5,fileio,seqwrite_MiBps,945.5544452667236,MiB/s
+RESULT,docker-default,5,fileio,seqwrite_iops,945.554446,IOPS
+RESULT,docker-default,5,fileio,seqwrite_lat_us,16842.828631483997,us
+RESULT,docker-default,5,fileio,randread_MiBps,226.59277153015137,MiB/s
+RESULT,docker-default,5,fileio,randread_iops,58007.749613,IOPS
+RESULT,docker-default,5,fileio,randread_lat_us,548.4853003379999,us
+RESULT,docker-default,5,fileio,randwrite_MiBps,255.58487606048584,MiB/s
+RESULT,docker-default,5,fileio,randwrite_iops,65429.728514,IOPS
+RESULT,docker-default,5,fileio,randwrite_lat_us,485.929444774,us
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,docker-default,5,stress,cpu_bogops,28464.388643,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,docker-default,5,stress,vm_bogops,145898.807825,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path /data)
+RESULT,docker-default,5,stress,hdd_bogops,19703.341353,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,docker-default,5,stress,switch_bogops,6262731.635629,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,docker-default,5,stress,sock_bogops,4808.963264,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,docker-default,5,stress,fork_bogops,36848.208810,bogo-ops/s
+### done 2026-12-03T02:00:11+00:00

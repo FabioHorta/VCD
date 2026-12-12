@@ -1,0 +1,19 @@
+2026-12-11T12:16:53+00:00
+servidor=<ip-servidor> tipo=wsl reps=5 duration=20 udp_bw=10M
+7.0.0-44-generic
+performance
+docker 29.10.1
+wlo1             UP             <ip-cliente>/24 <ipv6>/64 
+Connected to <mac> (on wlo1)
+	SSID: <rede>
+	freq: 2412.0
+	RX: 3718138 bytes (11943 packets)
+	TX: 15392912 bytes (8344 packets)
+	signal: -31 dBm
+	rx bitrate: 86.7 MBit/s VHT-MCS 8 short GI VHT-NSS 1
+	tx bitrate: 72.2 MBit/s MCS 7 short GI
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+10 packets transmitted, 10 received, +2 duplicates, 0% packet loss, time 9013ms
+rtt min/avg/max/mdev = 2.404/6.530/10.130/3.059 ms

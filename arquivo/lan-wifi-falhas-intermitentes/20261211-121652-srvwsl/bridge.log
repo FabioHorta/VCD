@@ -1,0 +1,77 @@
+### LABEL=lan-bridge-srvwsl date=2026-12-11T12:18:12+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:18:13
+RESULT,lan-bridge-srvwsl,1,net,tcp_Mbps,26.139107322824728,Mbit/s
+RESULT,lan-bridge-srvwsl,1,net,tcp_retrans,43,count
+RESULT,lan-bridge-srvwsl,1,net,tcp_rtt_us,38012,us
+RESULT,lan-bridge-srvwsl,1,net,tcp_rev_Mbps,24.325652047354648,Mbit/s
+RESULT,lan-bridge-srvwsl,1,net,udp_jitter_ms,null,ms
+RESULT,lan-bridge-srvwsl,1,net,udp_loss_pct,null,%
+### done 2026-12-11T12:18:57+00:00
+### LABEL=lan-bridge-srvwsl date=2026-12-11T12:21:03+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:21:03
+RESULT,lan-bridge-srvwsl,2,net,tcp_Mbps,26.222998218140848,Mbit/s
+RESULT,lan-bridge-srvwsl,2,net,tcp_retrans,9,count
+RESULT,lan-bridge-srvwsl,2,net,tcp_rtt_us,57377,us
+RESULT,lan-bridge-srvwsl,2,net,tcp_rev_Mbps,23.958633093794948,Mbit/s
+RESULT,lan-bridge-srvwsl,2,net,udp_jitter_ms,null,ms
+RESULT,lan-bridge-srvwsl,2,net,udp_loss_pct,null,%
+### done 2026-12-11T12:21:48+00:00
+### LABEL=lan-bridge-srvwsl date=2026-12-11T12:23:52+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:23:52
+jq: error (at <stdin>:11): null (null) and number (1E+6) cannot be divided
+RESULT,lan-bridge-srvwsl,3,net,tcp_Mbps,,Mbit/s
+RESULT,lan-bridge-srvwsl,3,net,tcp_retrans,null,count
+jq: error (at <stdin>:11): Cannot iterate over null (null)
+RESULT,lan-bridge-srvwsl,3,net,tcp_rtt_us,,us
+RESULT,lan-bridge-srvwsl,3,net,tcp_rev_Mbps,20.131575114680075,Mbit/s
+RESULT,lan-bridge-srvwsl,3,net,udp_jitter_ms,null,ms
+RESULT,lan-bridge-srvwsl,3,net,udp_loss_pct,null,%
+### done 2026-12-11T12:24:15+00:00
+### LABEL=lan-bridge-srvwsl date=2026-12-11T12:26:39+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:26:39
+RESULT,lan-bridge-srvwsl,4,net,tcp_Mbps,29.628876305218366,Mbit/s
+RESULT,lan-bridge-srvwsl,4,net,tcp_retrans,4,count
+RESULT,lan-bridge-srvwsl,4,net,tcp_rtt_us,91002,us
+RESULT,lan-bridge-srvwsl,4,net,tcp_rev_Mbps,26.317802225536926,Mbit/s
+RESULT,lan-bridge-srvwsl,4,net,udp_jitter_ms,1.01883020263384,ms
+RESULT,lan-bridge-srvwsl,4,net,udp_loss_pct,0,%
+### done 2026-12-11T12:27:44+00:00
+### LABEL=lan-bridge-srvwsl date=2026-12-11T12:30:07+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/1 12:30:07
+RESULT,lan-bridge-srvwsl,5,net,tcp_Mbps,22.372033331244634,Mbit/s
+RESULT,lan-bridge-srvwsl,5,net,tcp_retrans,17,count
+RESULT,lan-bridge-srvwsl,5,net,tcp_rtt_us,72110,us
+RESULT,lan-bridge-srvwsl,5,net,tcp_rev_Mbps,21.232494089575663,Mbit/s
+RESULT,lan-bridge-srvwsl,5,net,udp_jitter_ms,1.372161451793017,ms
+RESULT,lan-bridge-srvwsl,5,net,udp_loss_pct,0,%
+### done 2026-12-11T12:31:12+00:00

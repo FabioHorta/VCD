@@ -1,0 +1,282 @@
+### docker-cpuset rep 1 02:05:23
+Geekbench 6.7.2 : https://www.geekbench.com/
+
+Geekbench 6 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 6 Pro to enable offline use and unlock other features:
+
+  https://store.primatelabs.com/v6
+
+Enter your Geekbench 6 Pro license using the following command line:
+
+  /gb/geekbench6 --unlock <email> <key>
+
+System Information
+  Operating System              Ubuntu 26.04.1 LTS
+  Kernel                        Linux 7.0.0-44-generic x86_64
+  Model                         ASUSTeK COMPUTER INC. ROG Zephyrus G16 GU605MV_GU605MV
+  Motherboard                   ASUSTeK COMPUTER INC. GU605MV
+  BIOS                          American Megatrends International, LLC. GU605MV.329
+
+CPU Information
+  Name                          Intel Core Ultra 7 155H
+  Topology                      1 Processor, 16 Cores, 22 Threads
+  Identifier                    GenuineIntel Family 6 Model 170 Stepping 4
+  Base Frequency                4.50 GHz
+  L1 Instruction Cache          64.0 KB x 11
+  L1 Data Cache                 48.0 KB x 11
+  L2 Cache                      2.00 MB x 2
+  L3 Cache                      24.0 MB
+  Instruction Sets              sse2 sse3 pclmul fma3 sse41 aesni avx avx2 shani vaes avx-vnni
+
+Memory Information
+  Size                          30.3 GB
+
+
+Single-Core
+  Running File Compression
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+Multi-Core
+  Running File Compression
+TBB Warning: The number of workers is currently limited to 1. The request for 21 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/cpu/19571642
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/cpu/19571642/claim?key=<removida>
+
+Benchmark Summary
+  Single-Core Score             2212
+    Integer Score                 2179
+    Floating Point Score          2275
+  Multi-Core Score              4024
+    Integer Score                 3776
+    Floating Point Score          4530
+
+### docker-cpuset rep 2 02:11:31
+Geekbench 6.7.2 : https://www.geekbench.com/
+
+Geekbench 6 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 6 Pro to enable offline use and unlock other features:
+
+  https://store.primatelabs.com/v6
+
+Enter your Geekbench 6 Pro license using the following command line:
+
+  /gb/geekbench6 --unlock <email> <key>
+
+System Information
+  Operating System              Ubuntu 26.04.1 LTS
+  Kernel                        Linux 7.0.0-44-generic x86_64
+  Model                         ASUSTeK COMPUTER INC. ROG Zephyrus G16 GU605MV_GU605MV
+  Motherboard                   ASUSTeK COMPUTER INC. GU605MV
+  BIOS                          American Megatrends International, LLC. GU605MV.329
+
+CPU Information
+  Name                          Intel Core Ultra 7 155H
+  Topology                      1 Processor, 16 Cores, 22 Threads
+  Identifier                    GenuineIntel Family 6 Model 170 Stepping 4
+  Base Frequency                4.50 GHz
+  L1 Instruction Cache          64.0 KB x 11
+  L1 Data Cache                 48.0 KB x 11
+  L2 Cache                      2.00 MB x 2
+  L3 Cache                      24.0 MB
+  Instruction Sets              sse2 sse3 pclmul fma3 sse41 aesni avx avx2 shani vaes avx-vnni
+
+Memory Information
+  Size                          30.3 GB
+
+
+Single-Core
+  Running File Compression
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+Multi-Core
+  Running File Compression
+TBB Warning: The number of workers is currently limited to 1. The request for 21 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/cpu/19571656
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/cpu/19571656/claim?key=<removida>
+
+Benchmark Summary
+  Single-Core Score             2224
+    Integer Score                 2140
+    Floating Point Score          2388
+  Multi-Core Score              4008
+    Integer Score                 3802
+    Floating Point Score          4422
+
+### docker-cpuset rep 3 02:17:38
+Geekbench 6.7.2 : https://www.geekbench.com/
+
+Geekbench 6 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 6 Pro to enable offline use and unlock other features:
+
+  https://store.primatelabs.com/v6
+
+Enter your Geekbench 6 Pro license using the following command line:
+
+  /gb/geekbench6 --unlock <email> <key>
+
+System Information
+  Operating System              Ubuntu 26.04.1 LTS
+  Kernel                        Linux 7.0.0-44-generic x86_64
+  Model                         ASUSTeK COMPUTER INC. ROG Zephyrus G16 GU605MV_GU605MV
+  Motherboard                   ASUSTeK COMPUTER INC. GU605MV
+  BIOS                          American Megatrends International, LLC. GU605MV.329
+
+CPU Information
+  Name                          Intel Core Ultra 7 155H
+  Topology                      1 Processor, 16 Cores, 22 Threads
+  Identifier                    GenuineIntel Family 6 Model 170 Stepping 4
+  Base Frequency                4.50 GHz
+  L1 Instruction Cache          64.0 KB x 11
+  L1 Data Cache                 48.0 KB x 11
+  L2 Cache                      2.00 MB x 2
+  L3 Cache                      24.0 MB
+  Instruction Sets              sse2 sse3 pclmul fma3 sse41 aesni avx avx2 shani vaes avx-vnni
+
+Memory Information
+  Size                          30.3 GB
+
+
+Single-Core
+  Running File Compression
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+Multi-Core
+  Running File Compression
+TBB Warning: The number of workers is currently limited to 1. The request for 21 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/cpu/19571680
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/cpu/19571680/claim?key=<removida>
+
+Benchmark Summary
+  Single-Core Score             2183
+    Integer Score                 2106
+    Floating Point Score          2335
+  Multi-Core Score              3805
+    Integer Score                 3740
+    Floating Point Score          3929
+

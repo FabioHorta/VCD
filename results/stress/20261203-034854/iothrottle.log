@@ -1,0 +1,20 @@
+### iothrottle em /dev/sda
+RESULT,io-none,1,iothrottle,seqread_MiBps,1010.0566091537476,MiB/s
+RESULT,io-none,2,iothrottle,seqread_MiBps,1015.184814453125,MiB/s
+RESULT,io-none,3,iothrottle,seqread_MiBps,1015.3169946670532,MiB/s
+RESULT,io-none,1,iothrottle,seqwrite_MiBps,957.9781560897827,MiB/s
+RESULT,io-none,2,iothrottle,seqwrite_MiBps,957.8449649810791,MiB/s
+RESULT,io-none,3,iothrottle,seqwrite_MiBps,958.2445383071899,MiB/s
+RESULT,io-200mb,1,iothrottle,seqread_MiBps,200.6786870956421,MiB/s
+RESULT,io-200mb,2,iothrottle,seqread_MiBps,200.69204139709473,MiB/s
+RESULT,io-200mb,3,iothrottle,seqread_MiBps,200.74547386169434,MiB/s
+RESULT,io-200mb,1,iothrottle,seqwrite_MiBps,200.70539665222168,MiB/s
+RESULT,io-200mb,2,iothrottle,seqwrite_MiBps,200.69204139709473,MiB/s
+RESULT,io-200mb,3,iothrottle,seqwrite_MiBps,200.74547386169434,MiB/s
+RESULT,io-50mb,1,iothrottle,seqread_MiBps,49.97390365600586,MiB/s
+RESULT,io-50mb,2,iothrottle,seqread_MiBps,49.96738338470459,MiB/s
+RESULT,io-50mb,3,iothrottle,seqread_MiBps,49.983686447143555,MiB/s
+RESULT,io-50mb,1,iothrottle,seqwrite_MiBps,49.980424880981445,MiB/s
+RESULT,io-50mb,2,iothrottle,seqwrite_MiBps,49.970643043518066,MiB/s
+RESULT,io-50mb,3,iothrottle,seqwrite_MiBps,49.980424880981445,MiB/s
+### done iothrottle

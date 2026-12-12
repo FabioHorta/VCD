@@ -1,0 +1,4 @@
+name,seconds,vcpu,gb,cost_usd_run,cost_usd_hour
+aci-1cpu,1068,1.0,1.5,0.0168,0.0567
+aci-2cpu,1064,2.0,4.0,0.0351,0.1188
+aci-p1-2cpu-4g,9734,2.0,4.0,0.3212,0.1188

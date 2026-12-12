@@ -1,0 +1,4 @@
+name,seconds,vcpu,gb,cost_usd_run,cost_usd_hour
+aci-4cpu,1385,4.0,8.0,0.09141,0.2376
+aci-1cpu-net,256,1.0,1.5,0.00403,0.0567
+aci-2cpu-net,256,2.0,4.0,0.00845,0.1188

@@ -1,0 +1,17 @@
+# Imagem de benchmarking de GPU (OpenCL/clpeak) — Intel Arc e NVIDIA
+# Build:  docker build -t vcd-gpu:1.0 -f docker/Dockerfile.gpu .
+# Intel:  docker run --rm --device /dev/dri vcd-gpu:1.0
+# NVIDIA: docker run --rm --gpus all vcd-gpu:1.0        (requer nvidia-container-toolkit)
+FROM ubuntu:26.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends clpeak clinfo ocl-icd-libopencl1 intel-opencl-icd \
+ && rm -rf /var/lib/apt/lists/* \
+ # ICD da NVIDIA: a biblioteca é injetada pelo nvidia-container-toolkit
+ && mkdir -p /etc/OpenCL/vendors && echo "libnvidia-opencl.so.1" > /etc/OpenCL/vendors/nvidia.icd
+
+ENV NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,utility
+COPY bench/gpu.sh /usr/local/bin/gpu.sh
+RUN chmod +x /usr/local/bin/gpu.sh
+ENTRYPOINT ["/usr/local/bin/gpu.sh"]

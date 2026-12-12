@@ -1,0 +1,68 @@
+### LABEL=p1-docker-2cpu-4g date=2026-12-02T17:35:33+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728076
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1/5 17:35:37
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1488.97,ev/s
+### cpu_1_thread rep 2/5 17:45:42
+RESULT,p1-docker-2cpu-4g,2,projeto1,cpu_t1_evps,1488.35,ev/s
+### cpu_1_thread rep 3/5 17:55:47
+RESULT,p1-docker-2cpu-4g,3,projeto1,cpu_t1_evps,1488.18,ev/s
+### cpu_1_thread rep 4/5 18:05:52
+RESULT,p1-docker-2cpu-4g,4,projeto1,cpu_t1_evps,1488.27,ev/s
+### cpu_1_thread rep 5/5 18:15:57
+RESULT,p1-docker-2cpu-4g,5,projeto1,cpu_t1_evps,1489,ev/s
+### cpu_2_threads rep 1/5 18:26:02
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2982.92,ev/s
+### cpu_2_threads rep 2/5 18:36:07
+RESULT,p1-docker-2cpu-4g,2,projeto1,cpu_t2_evps,2979.74,ev/s
+### cpu_2_threads rep 3/5 18:46:12
+RESULT,p1-docker-2cpu-4g,3,projeto1,cpu_t2_evps,2976.42,ev/s
+### cpu_2_threads rep 4/5 18:56:17
+RESULT,p1-docker-2cpu-4g,4,projeto1,cpu_t2_evps,2976.83,ev/s
+### cpu_2_threads rep 5/5 19:06:22
+RESULT,p1-docker-2cpu-4g,5,projeto1,cpu_t2_evps,2975.69,ev/s
+### memoria rep 1/5 19:16:27
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,10042.30,MiB/s
+### memoria rep 2/5 19:26:32
+RESULT,p1-docker-2cpu-4g,2,projeto1,mem_MiBps,10032.04,MiB/s
+### memoria rep 3/5 19:36:37
+RESULT,p1-docker-2cpu-4g,3,projeto1,mem_MiBps,9378.48,MiB/s
+### memoria rep 4/5 19:46:42
+RESULT,p1-docker-2cpu-4g,4,projeto1,mem_MiBps,9981.89,MiB/s
+### memoria rep 5/5 19:56:47
+RESULT,p1-docker-2cpu-4g,5,projeto1,mem_MiBps,9374.69,MiB/s
+### disco_leitura rep 1/5 20:06:52
+RESULT,p1-docker-2cpu-4g,1,projeto1,disk_read_MiBps,40.66842079162598,MiB/s
+RESULT,p1-docker-2cpu-4g,1,projeto1,disk_read_lat_ms,24.582640423186998,ms
+### disco_leitura rep 2/5 20:07:57
+RESULT,p1-docker-2cpu-4g,2,projeto1,disk_read_MiBps,40.681976318359375,MiB/s
+RESULT,p1-docker-2cpu-4g,2,projeto1,disk_read_lat_ms,24.574369914379,ms
+### disco_leitura rep 3/5 20:09:03
+RESULT,p1-docker-2cpu-4g,3,projeto1,disk_read_MiBps,40.64390277862549,MiB/s
+RESULT,p1-docker-2cpu-4g,3,projeto1,disk_read_lat_ms,24.597633855269,ms
+### disco_leitura rep 4/5 20:10:08
+RESULT,p1-docker-2cpu-4g,4,projeto1,disk_read_MiBps,40.68779277801514,MiB/s
+RESULT,p1-docker-2cpu-4g,4,projeto1,disk_read_lat_ms,24.57096534439,ms
+### disco_leitura rep 5/5 20:11:13
+RESULT,p1-docker-2cpu-4g,5,projeto1,disk_read_MiBps,40.707167625427246,MiB/s
+RESULT,p1-docker-2cpu-4g,5,projeto1,disk_read_lat_ms,24.559481026607,ms
+### disco_escrita rep 1/5 20:12:19
+RESULT,p1-docker-2cpu-4g,1,projeto1,disk_write_MiBps,40.66706562042236,MiB/s
+RESULT,p1-docker-2cpu-4g,1,projeto1,disk_write_lat_ms,24.583387149939,ms
+### disco_escrita rep 2/5 20:13:24
+RESULT,p1-docker-2cpu-4g,2,projeto1,disk_write_MiBps,40.63916206359863,MiB/s
+RESULT,p1-docker-2cpu-4g,2,projeto1,disk_write_lat_ms,24.599986812218,ms
+### disco_escrita rep 3/5 20:14:29
+RESULT,p1-docker-2cpu-4g,3,projeto1,disk_write_MiBps,40.64051628112793,MiB/s
+RESULT,p1-docker-2cpu-4g,3,projeto1,disk_write_lat_ms,24.599035111520998,ms
+### disco_escrita rep 4/5 20:15:35
+RESULT,p1-docker-2cpu-4g,4,projeto1,disk_write_MiBps,40.7503662109375,MiB/s
+RESULT,p1-docker-2cpu-4g,4,projeto1,disk_write_lat_ms,24.533033952167,ms
+### disco_escrita rep 5/5 20:16:40
+RESULT,p1-docker-2cpu-4g,5,projeto1,disk_write_MiBps,40.66977596282959,MiB/s
+RESULT,p1-docker-2cpu-4g,5,projeto1,disk_write_lat_ms,24.581682414175,ms
+### done 2026-12-02T20:17:46+00:00

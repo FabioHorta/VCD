@@ -1,0 +1,66 @@
+### LABEL=p1-agora-nativo date=2026-12-02T20:17:46+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728076
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1/5 20:17:51
+RESULT,p1-agora-nativo,1,projeto1,cpu_t1_evps,1488.73,ev/s
+### cpu_1_thread rep 2/5 20:27:56
+RESULT,p1-agora-nativo,2,projeto1,cpu_t1_evps,1489.84,ev/s
+### cpu_1_thread rep 3/5 20:38:01
+RESULT,p1-agora-nativo,3,projeto1,cpu_t1_evps,1488.99,ev/s
+### cpu_1_thread rep 4/5 20:48:06
+RESULT,p1-agora-nativo,4,projeto1,cpu_t1_evps,1489.9,ev/s
+### cpu_1_thread rep 5/5 20:58:11
+RESULT,p1-agora-nativo,5,projeto1,cpu_t1_evps,1489.98,ev/s
+### cpu_2_threads rep 1/5 21:08:16
+RESULT,p1-agora-nativo,1,projeto1,cpu_t2_evps,2983.83,ev/s
+### cpu_2_threads rep 2/5 21:18:21
+RESULT,p1-agora-nativo,2,projeto1,cpu_t2_evps,2976.2,ev/s
+### cpu_2_threads rep 3/5 21:28:26
+RESULT,p1-agora-nativo,3,projeto1,cpu_t2_evps,2973.47,ev/s
+### cpu_2_threads rep 4/5 21:38:31
+RESULT,p1-agora-nativo,4,projeto1,cpu_t2_evps,2975.82,ev/s
+### cpu_2_threads rep 5/5 21:48:36
+RESULT,p1-agora-nativo,5,projeto1,cpu_t2_evps,2973.21,ev/s
+### memoria rep 1/5 21:58:41
+RESULT,p1-agora-nativo,1,projeto1,mem_MiBps,9328.09,MiB/s
+### memoria rep 2/5 22:08:46
+RESULT,p1-agora-nativo,2,projeto1,mem_MiBps,10227.39,MiB/s
+### memoria rep 3/5 22:18:51
+RESULT,p1-agora-nativo,3,projeto1,mem_MiBps,10079.99,MiB/s
+### memoria rep 4/5 22:28:56
+RESULT,p1-agora-nativo,4,projeto1,mem_MiBps,9325.36,MiB/s
+### memoria rep 5/5 22:39:01
+RESULT,p1-agora-nativo,5,projeto1,mem_MiBps,8945.40,MiB/s
+### disco_leitura rep 1/5 22:49:06
+RESULT,p1-agora-nativo,1,projeto1,disk_read_MiBps,41.30565166473389,MiB/s
+RESULT,p1-agora-nativo,1,projeto1,disk_read_lat_ms,24.206757526422003,ms
+### disco_leitura rep 2/5 22:50:11
+RESULT,p1-agora-nativo,2,projeto1,disk_read_MiBps,41.270263671875,MiB/s
+RESULT,p1-agora-nativo,2,projeto1,disk_read_lat_ms,24.228040132015,ms
+### disco_leitura rep 3/5 22:51:17
+RESULT,p1-agora-nativo,3,projeto1,disk_read_MiBps,41.21597957611084,MiB/s
+RESULT,p1-agora-nativo,3,projeto1,disk_read_lat_ms,24.259446050546,ms
+### disco_leitura rep 4/5 22:52:22
+RESULT,p1-agora-nativo,4,projeto1,disk_read_MiBps,41.19450664520264,MiB/s
+RESULT,p1-agora-nativo,4,projeto1,disk_read_lat_ms,24.272049543285,ms
+### disco_leitura rep 5/5 22:53:27
+RESULT,p1-agora-nativo,5,projeto1,disk_read_MiBps,41.223713874816895,MiB/s
+RESULT,p1-agora-nativo,5,projeto1,disk_read_lat_ms,24.255144327405,ms
+### disco_escrita rep 1/5 22:54:33
+RESULT,p1-agora-nativo,1,projeto1,disk_write_MiBps,40.74864101409912,MiB/s
+RESULT,p1-agora-nativo,1,projeto1,disk_write_lat_ms,24.537371091616002,ms
+### disco_escrita rep 2/5 22:55:38
+RESULT,p1-agora-nativo,2,projeto1,disk_write_MiBps,40.76598644256592,MiB/s
+RESULT,p1-agora-nativo,2,projeto1,disk_write_lat_ms,24.527296500409,ms
+### disco_escrita rep 3/5 22:56:43
+RESULT,p1-agora-nativo,3,projeto1,disk_write_MiBps,40.75104522705078,MiB/s
+RESULT,p1-agora-nativo,3,projeto1,disk_write_lat_ms,24.535947611611,ms
+### disco_escrita rep 4/5 22:57:49
+RESULT,p1-agora-nativo,4,projeto1,disk_write_MiBps,40.7493200302124,MiB/s
+RESULT,p1-agora-nativo,4,projeto1,disk_write_lat_ms,24.537355722290002,ms
+### disco_escrita rep 5/5 22:58:54
+RESULT,p1-agora-nativo,5,projeto1,disk_write_MiBps,40.745245933532715,MiB/s
+RESULT,p1-agora-nativo,5,projeto1,disk_write_lat_ms,24.539766028629998,ms
+### done 2026-12-02T22:59:59+00:00

@@ -1,0 +1,241 @@
+### LABEL=host date=2026-12-02T23:00:00+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728076
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 23:00:00
+RESULT,host,1,cpu,events_per_sec_t1,1488.44,ev/s
+RESULT,host,1,cpu,events_per_sec_t22,19678.68,ev/s
+RESULT,host,1,mem,read_MiBps_t1,61914.02,MiB/s
+RESULT,host,1,mem,read_MiBps_t22,594354.98,MiB/s
+RESULT,host,1,mem,write_MiBps_t1,49357.67,MiB/s
+RESULT,host,1,mem,write_MiBps_t22,146504.62,MiB/s
+RESULT,host,1,mem,rnd4k_read_MiBps_t1,5055.54,MiB/s
+RESULT,host,1,ram,stream_read_MBps_t1,20011.5,MB/s
+RESULT,host,1,ram,stream_write_MBps_t1,13341,MB/s
+RESULT,host,1,ram,stream_read_MBps_t22,65788.8,MB/s
+RESULT,host,1,ram,stream_write_MBps_t22,43859.2,MB/s
+RESULT,host,1,ram,verify_failed,0,count
+RESULT,host,1,fileio,seqread_MiBps,42.2334623336792,MiB/s
+RESULT,host,1,fileio,seqread_iops,42.233463,IOPS
+RESULT,host,1,fileio,seqread_lat_us,378322.021040697,us
+RESULT,host,1,fileio,seqwrite_MiBps,40.941152572631836,MiB/s
+RESULT,host,1,fileio,seqwrite_iops,40.941153,IOPS
+RESULT,host,1,fileio,seqwrite_lat_us,388917.930079518,us
+RESULT,host,1,fileio,randread_MiBps,27.76688575744629,MiB/s
+RESULT,host,1,fileio,randread_iops,7108.322919,IOPS
+RESULT,host,1,fileio,randread_lat_us,4498.404640553999,us
+RESULT,host,1,fileio,randwrite_MiBps,26.339313507080078,MiB/s
+RESULT,host,1,fileio,randwrite_iops,6742.864284,IOPS
+RESULT,host,1,fileio,randwrite_lat_us,4741.6540608489995,us
+RESULT,host,1,net,tcp_Mbps,85677.88323575015,Mbit/s
+RESULT,host,1,net,tcp_retrans,0,count
+RESULT,host,1,net,tcp_rtt_us,20,us
+RESULT,host,1,net,tcp_rev_Mbps,81985.4670597129,Mbit/s
+RESULT,host,1,net,udp_jitter_ms,0.0028189714191683324,ms
+RESULT,host,1,net,udp_loss_pct,0,%
+RESULT,host,1,inet,download_Mbps,224.262,Mbit/s
+RESULT,host,1,inet,upload_Mbps,94.0739,Mbit/s
+RESULT,host,1,inet,tcp_latency_ms,11.599,ms
+RESULT,host,1,inet,dns_ms,0.981,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,1,stress,cpu_bogops,28522.888086,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,1,stress,vm_bogops,110277.267241,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,1,stress,hdd_bogops,1325.311660,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,1,stress,switch_bogops,6474189.105599,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,1,stress,sock_bogops,5485.149204,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,1,stress,fork_bogops,36239.298367,bogo-ops/s
+### rep 2/5 23:07:08
+RESULT,host,2,cpu,events_per_sec_t1,1486.70,ev/s
+RESULT,host,2,cpu,events_per_sec_t22,19591.35,ev/s
+RESULT,host,2,mem,read_MiBps_t1,58915.59,MiB/s
+RESULT,host,2,mem,read_MiBps_t22,543926.52,MiB/s
+RESULT,host,2,mem,write_MiBps_t1,51026.65,MiB/s
+RESULT,host,2,mem,write_MiBps_t22,138479.71,MiB/s
+RESULT,host,2,mem,rnd4k_read_MiBps_t1,4617.48,MiB/s
+RESULT,host,2,ram,stream_read_MBps_t1,20001.4,MB/s
+RESULT,host,2,ram,stream_write_MBps_t1,13334.3,MB/s
+RESULT,host,2,ram,stream_read_MBps_t22,64981.8,MB/s
+RESULT,host,2,ram,stream_write_MBps_t22,43321.2,MB/s
+RESULT,host,2,ram,verify_failed,0,count
+RESULT,host,2,fileio,seqread_MiBps,42.22309494018555,MiB/s
+RESULT,host,2,fileio,seqread_iops,42.223095,IOPS
+RESULT,host,2,fileio,seqread_lat_us,378432.386406977,us
+RESULT,host,2,fileio,seqwrite_MiBps,41.220924377441406,MiB/s
+RESULT,host,2,fileio,seqwrite_iops,41.220925,IOPS
+RESULT,host,2,fileio,seqwrite_lat_us,385431.316525,us
+RESULT,host,2,fileio,randread_MiBps,27.70869731903076,MiB/s
+RESULT,host,2,fileio,randread_iops,7093.426643,IOPS
+RESULT,host,2,fileio,randread_lat_us,4507.681583506999,us
+RESULT,host,2,fileio,randwrite_MiBps,25.53990364074707,MiB/s
+RESULT,host,2,fileio,randwrite_iops,6538.215446,IOPS
+RESULT,host,2,fileio,randwrite_lat_us,4890.37290132,us
+RESULT,host,2,net,tcp_Mbps,84308.39682156697,Mbit/s
+RESULT,host,2,net,tcp_retrans,0,count
+RESULT,host,2,net,tcp_rtt_us,19,us
+RESULT,host,2,net,tcp_rev_Mbps,85322.1008457182,Mbit/s
+RESULT,host,2,net,udp_jitter_ms,0.0034790180075358235,ms
+RESULT,host,2,net,udp_loss_pct,0,%
+RESULT,host,2,inet,download_Mbps,230.461,Mbit/s
+RESULT,host,2,inet,upload_Mbps,110.524,Mbit/s
+RESULT,host,2,inet,tcp_latency_ms,8.993,ms
+RESULT,host,2,inet,dns_ms,0.946,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,2,stress,cpu_bogops,28604.617583,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,2,stress,vm_bogops,138705.069739,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,2,stress,hdd_bogops,1330.878150,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,2,stress,switch_bogops,6053970.135033,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,2,stress,sock_bogops,5684.052217,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,2,stress,fork_bogops,36388.152619,bogo-ops/s
+### rep 3/5 23:14:13
+RESULT,host,3,cpu,events_per_sec_t1,1453.57,ev/s
+RESULT,host,3,cpu,events_per_sec_t22,19612.43,ev/s
+RESULT,host,3,mem,read_MiBps_t1,58184.80,MiB/s
+RESULT,host,3,mem,read_MiBps_t22,596803.02,MiB/s
+RESULT,host,3,mem,write_MiBps_t1,47192.23,MiB/s
+RESULT,host,3,mem,write_MiBps_t22,146145.13,MiB/s
+RESULT,host,3,mem,rnd4k_read_MiBps_t1,5035.19,MiB/s
+RESULT,host,3,ram,stream_read_MBps_t1,20086.5,MB/s
+RESULT,host,3,ram,stream_write_MBps_t1,13391,MB/s
+RESULT,host,3,ram,stream_read_MBps_t22,65016.7,MB/s
+RESULT,host,3,ram,stream_write_MBps_t22,43344.5,MB/s
+RESULT,host,3,ram,verify_failed,0,count
+RESULT,host,3,fileio,seqread_MiBps,42.24176025390625,MiB/s
+RESULT,host,3,fileio,seqread_iops,42.241760,IOPS
+RESULT,host,3,fileio,seqread_lat_us,378271.65655697696,us
+RESULT,host,3,fileio,seqwrite_MiBps,41.29025840759277,MiB/s
+RESULT,host,3,fileio,seqwrite_iops,41.290259,IOPS
+RESULT,host,3,fileio,seqwrite_lat_us,385223.817662307,us
+RESULT,host,3,fileio,randread_MiBps,27.75712299346924,MiB/s
+RESULT,host,3,fileio,randread_iops,7105.823544,IOPS
+RESULT,host,3,fileio,randread_lat_us,4499.928247565999,us
+RESULT,host,3,fileio,randwrite_MiBps,26.325448989868164,MiB/s
+RESULT,host,3,fileio,randwrite_iops,6739.315171,IOPS
+RESULT,host,3,fileio,randwrite_lat_us,4744.463135507,us
+RESULT,host,3,net,tcp_Mbps,84269.03853867714,Mbit/s
+RESULT,host,3,net,tcp_retrans,0,count
+RESULT,host,3,net,tcp_rtt_us,22,us
+RESULT,host,3,net,tcp_rev_Mbps,85285.30517781619,Mbit/s
+RESULT,host,3,net,udp_jitter_ms,0.0025289261774368052,ms
+RESULT,host,3,net,udp_loss_pct,0,%
+RESULT,host,3,inet,download_Mbps,219.265,Mbit/s
+RESULT,host,3,inet,upload_Mbps,105.033,Mbit/s
+RESULT,host,3,inet,tcp_latency_ms,9.098,ms
+RESULT,host,3,inet,dns_ms,1.028,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,3,stress,cpu_bogops,28838.745929,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,3,stress,vm_bogops,145936.547424,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,3,stress,hdd_bogops,1371.461909,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,3,stress,switch_bogops,4196557.836766,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,3,stress,sock_bogops,5582.595704,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,3,stress,fork_bogops,36423.887603,bogo-ops/s
+### rep 4/5 23:21:18
+RESULT,host,4,cpu,events_per_sec_t1,1477.33,ev/s
+RESULT,host,4,cpu,events_per_sec_t22,19602.65,ev/s
+RESULT,host,4,mem,read_MiBps_t1,57986.80,MiB/s
+RESULT,host,4,mem,read_MiBps_t22,570770.74,MiB/s
+RESULT,host,4,mem,write_MiBps_t1,44967.39,MiB/s
+RESULT,host,4,mem,write_MiBps_t22,144951.28,MiB/s
+RESULT,host,4,mem,rnd4k_read_MiBps_t1,5069.38,MiB/s
+RESULT,host,4,ram,stream_read_MBps_t1,19982.7,MB/s
+RESULT,host,4,ram,stream_write_MBps_t1,13321.8,MB/s
+RESULT,host,4,ram,stream_read_MBps_t22,64920.1,MB/s
+RESULT,host,4,ram,stream_write_MBps_t22,43280.1,MB/s
+RESULT,host,4,ram,verify_failed,0,count
+RESULT,host,4,fileio,seqread_MiBps,42.20444583892822,MiB/s
+RESULT,host,4,fileio,seqread_iops,42.204446,IOPS
+RESULT,host,4,fileio,seqread_lat_us,378595.58564999996,us
+RESULT,host,4,fileio,seqwrite_MiBps,41.32108974456787,MiB/s
+RESULT,host,4,fileio,seqwrite_iops,41.321090,IOPS
+RESULT,host,4,fileio,seqwrite_lat_us,385341.244759857,us
+RESULT,host,4,fileio,randread_MiBps,27.771376609802246,MiB/s
+RESULT,host,4,fileio,randread_iops,7109.472632,IOPS
+RESULT,host,4,fileio,randread_lat_us,4497.60798084,us
+RESULT,host,4,fileio,randwrite_MiBps,26.344975471496582,MiB/s
+RESULT,host,4,fileio,randwrite_iops,6744.313922,IOPS
+RESULT,host,4,fileio,randwrite_lat_us,4740.9711305,us
+RESULT,host,4,net,tcp_Mbps,82053.8604320255,Mbit/s
+RESULT,host,4,net,tcp_retrans,0,count
+RESULT,host,4,net,tcp_rtt_us,19,us
+RESULT,host,4,net,tcp_rev_Mbps,85262.5296942376,Mbit/s
+RESULT,host,4,net,udp_jitter_ms,0.00416488513111168,ms
+RESULT,host,4,net,udp_loss_pct,0.0065532517235052032,%
+RESULT,host,4,inet,download_Mbps,230.216,Mbit/s
+RESULT,host,4,inet,upload_Mbps,110.519,Mbit/s
+RESULT,host,4,inet,tcp_latency_ms,8.964,ms
+RESULT,host,4,inet,dns_ms,1.027,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,4,stress,cpu_bogops,29091.727597,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,4,stress,vm_bogops,145964.937881,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,4,stress,hdd_bogops,1350.272321,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,4,stress,switch_bogops,5919237.586773,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,4,stress,sock_bogops,5621.770423,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,4,stress,fork_bogops,36973.999756,bogo-ops/s
+### rep 5/5 23:28:21
+RESULT,host,5,cpu,events_per_sec_t1,1487.04,ev/s
+RESULT,host,5,cpu,events_per_sec_t22,19600.51,ev/s
+RESULT,host,5,mem,read_MiBps_t1,62342.43,MiB/s
+RESULT,host,5,mem,read_MiBps_t22,598584.67,MiB/s
+RESULT,host,5,mem,write_MiBps_t1,47133.38,MiB/s
+RESULT,host,5,mem,write_MiBps_t22,143016.04,MiB/s
+RESULT,host,5,mem,rnd4k_read_MiBps_t1,4603.21,MiB/s
+RESULT,host,5,ram,stream_read_MBps_t1,19939,MB/s
+RESULT,host,5,ram,stream_write_MBps_t1,13292.6,MB/s
+RESULT,host,5,ram,stream_read_MBps_t22,64821.5,MB/s
+RESULT,host,5,ram,stream_write_MBps_t22,43214.4,MB/s
+RESULT,host,5,ram,verify_failed,0,count
+RESULT,host,5,fileio,seqread_MiBps,42.237610816955566,MiB/s
+RESULT,host,5,fileio,seqread_iops,42.237611,IOPS
+RESULT,host,5,fileio,seqread_lat_us,378292.508131395,us
+RESULT,host,5,fileio,seqwrite_MiBps,41.24926280975342,MiB/s
+RESULT,host,5,fileio,seqwrite_iops,41.249263,IOPS
+RESULT,host,5,fileio,seqwrite_lat_us,385599.311638095,us
+RESULT,host,5,fileio,randread_MiBps,27.77059555053711,MiB/s
+RESULT,host,5,fileio,randread_iops,7109.272682,IOPS
+RESULT,host,5,fileio,randread_lat_us,4497.841277083,us
+RESULT,host,5,fileio,randwrite_MiBps,26.35942554473877,MiB/s
+RESULT,host,5,fileio,randwrite_iops,6748.012997,IOPS
+RESULT,host,5,fileio,randwrite_lat_us,4738.310768427001,us
+RESULT,host,5,net,tcp_Mbps,84061.37348173215,Mbit/s
+RESULT,host,5,net,tcp_retrans,1,count
+RESULT,host,5,net,tcp_rtt_us,20,us
+RESULT,host,5,net,tcp_rev_Mbps,82592.13332745363,Mbit/s
+RESULT,host,5,net,udp_jitter_ms,0.0023985757957778217,ms
+RESULT,host,5,net,udp_loss_pct,0,%
+RESULT,host,5,inet,download_Mbps,215.279,Mbit/s
+RESULT,host,5,inet,upload_Mbps,110.35,Mbit/s
+RESULT,host,5,inet,tcp_latency_ms,9.305,ms
+RESULT,host,5,inet,dns_ms,0.96,ms
+### stress cpu (--cpu 22 --cpu-method matrixprod)
+RESULT,host,5,stress,cpu_bogops,28841.977151,bogo-ops/s
+### stress vm (--vm 2 --vm-bytes 512M)
+RESULT,host,5,stress,vm_bogops,145899.198709,bogo-ops/s
+### stress hdd (--hdd 2 --hdd-bytes 512M --temp-path <repo>/results)
+RESULT,host,5,stress,hdd_bogops,1333.582264,bogo-ops/s
+### stress switch (--switch 22)
+RESULT,host,5,stress,switch_bogops,6241972.753996,bogo-ops/s
+### stress sock (--sock 2)
+RESULT,host,5,stress,sock_bogops,5630.813939,bogo-ops/s
+### stress fork (--fork 22)
+RESULT,host,5,stress,fork_bogops,36532.276940,bogo-ops/s
+### done 2026-12-02T23:35:26+00:00

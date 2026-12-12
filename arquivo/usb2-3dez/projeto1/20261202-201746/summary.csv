@@ -1,0 +1,8 @@
+label,test,metric,unit,n,mean,stdev,cv_pct,min,max
+p1-agora-nativo,projeto1,cpu_t1_evps,ev/s,5,1489.488,0.583,0.04,1488.730,1489.980
+p1-agora-nativo,projeto1,cpu_t2_evps,ev/s,5,2976.506,4.309,0.14,2973.210,2983.830
+p1-agora-nativo,projeto1,disk_read_MiBps,MiB/s,5,41.242,0.045,0.11,41.195,41.306
+p1-agora-nativo,projeto1,disk_read_lat_ms,ms,5,24.244,0.026,0.11,24.207,24.272
+p1-agora-nativo,projeto1,disk_write_MiBps,MiB/s,5,40.752,0.008,0.02,40.745,40.766
+p1-agora-nativo,projeto1,disk_write_lat_ms,ms,5,24.536,0.005,0.02,24.527,24.540
+p1-agora-nativo,projeto1,mem_MiBps,MiB/s,5,9581.246,547.748,5.72,8945.400,10227.390

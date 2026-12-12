@@ -1,0 +1,26 @@
+# ambiente e ferramentas descarregadas
+.venv/
+__pycache__/
+*.pyc
+tools/
+
+# ficheiros intermédios do LaTeX
+report/*.aux
+report/*.log
+report/*.out
+
+# registos e medições do painel, e ensaios rápidos (RAPIDO=1)
+results/consola/
+results/ui/
+results/ensaios/
+
+# ensaios curtos, só para experimentar os scripts
+arquivo/ensaios-curtos/
+
+# dissertação de A. Louro: obra de terceiros, ver https://ubibliorum.ubi.pt/handle/10400.6/9837
+content.pdf
+
+# credenciais
+.env
+*.key
+*.pem

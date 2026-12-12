@@ -1,0 +1,43 @@
+### LABEL=docker-hostnet date=2026-12-03T02:50:05+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=22
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/5 02:50:05
+RESULT,docker-hostnet,1,net,tcp_Mbps,84063.29286569366,Mbit/s
+RESULT,docker-hostnet,1,net,tcp_retrans,0,count
+RESULT,docker-hostnet,1,net,tcp_rtt_us,19,us
+RESULT,docker-hostnet,1,net,tcp_rev_Mbps,82142.1275255049,Mbit/s
+RESULT,docker-hostnet,1,net,udp_jitter_ms,0.0034622400533929872,ms
+RESULT,docker-hostnet,1,net,udp_loss_pct,0.0091745524129072838,%
+### rep 2/5 02:51:06
+RESULT,docker-hostnet,2,net,tcp_Mbps,83906.87362608327,Mbit/s
+RESULT,docker-hostnet,2,net,tcp_retrans,0,count
+RESULT,docker-hostnet,2,net,tcp_rtt_us,19,us
+RESULT,docker-hostnet,2,net,tcp_rev_Mbps,81494.94073396405,Mbit/s
+RESULT,docker-hostnet,2,net,udp_jitter_ms,0.0030300829438934373,ms
+RESULT,docker-hostnet,2,net,udp_loss_pct,0,%
+### rep 3/5 02:52:07
+RESULT,docker-hostnet,3,net,tcp_Mbps,80710.82679423061,Mbit/s
+RESULT,docker-hostnet,3,net,tcp_retrans,0,count
+RESULT,docker-hostnet,3,net,tcp_rtt_us,19,us
+RESULT,docker-hostnet,3,net,tcp_rev_Mbps,83034.80138058949,Mbit/s
+RESULT,docker-hostnet,3,net,udp_jitter_ms,0.0031109808388411118,ms
+RESULT,docker-hostnet,3,net,udp_loss_pct,0.0065532517235052032,%
+### rep 4/5 02:53:08
+RESULT,docker-hostnet,4,net,tcp_Mbps,81325.92999370895,Mbit/s
+RESULT,docker-hostnet,4,net,tcp_retrans,0,count
+RESULT,docker-hostnet,4,net,tcp_rtt_us,19,us
+RESULT,docker-hostnet,4,net,tcp_rev_Mbps,80740.50912095117,Mbit/s
+RESULT,docker-hostnet,4,net,udp_jitter_ms,0.0037972386204847687,ms
+RESULT,docker-hostnet,4,net,udp_loss_pct,0,%
+### rep 5/5 02:54:09
+RESULT,docker-hostnet,5,net,tcp_Mbps,85031.06753187405,Mbit/s
+RESULT,docker-hostnet,5,net,tcp_retrans,0,count
+RESULT,docker-hostnet,5,net,tcp_rtt_us,19,us
+RESULT,docker-hostnet,5,net,tcp_rev_Mbps,84209.46301003554,Mbit/s
+RESULT,docker-hostnet,5,net,udp_jitter_ms,0.0037200727975410589,ms
+RESULT,docker-hostnet,5,net,udp_loss_pct,0,%
+### done 2026-12-03T02:55:10+00:00

@@ -1,0 +1,70 @@
+### gpu: plataforma 0 dispositivo 0: Intel(R) Arc(TM) Graphics [intel]
+### gpu peak intel rep 1 07:04:38
+RESULT,docker-gpu,1,gpu,intel_h2d_GBps,22.35,GB/s
+RESULT,docker-gpu,1,gpu,intel_d2h_GBps,19.82,GB/s
+RESULT,docker-gpu,1,gpu,intel_launch_latency_us,53.73,us
+RESULT,docker-gpu,1,gpu,intel_hp_GFLOPS,6275.88,GFLOPS
+RESULT,docker-gpu,1,gpu,intel_sp_GFLOPS,3156.9,GFLOPS
+RESULT,docker-gpu,1,gpu,intel_mem_GBps,91.07,GB/s
+RESULT,docker-gpu,1,gpu,intel_int_GIOPS,916.08,GIOPS
+### gpu peak intel rep 2 07:06:20
+RESULT,docker-gpu,2,gpu,intel_h2d_GBps,21.51,GB/s
+RESULT,docker-gpu,2,gpu,intel_d2h_GBps,19.13,GB/s
+RESULT,docker-gpu,2,gpu,intel_launch_latency_us,58.21,us
+RESULT,docker-gpu,2,gpu,intel_hp_GFLOPS,6274.99,GFLOPS
+RESULT,docker-gpu,2,gpu,intel_sp_GFLOPS,3156.85,GFLOPS
+RESULT,docker-gpu,2,gpu,intel_mem_GBps,91.14,GB/s
+RESULT,docker-gpu,2,gpu,intel_int_GIOPS,922.46,GIOPS
+### gpu peak intel rep 3 07:07:57
+RESULT,docker-gpu,3,gpu,intel_h2d_GBps,21.25,GB/s
+RESULT,docker-gpu,3,gpu,intel_d2h_GBps,18.96,GB/s
+RESULT,docker-gpu,3,gpu,intel_launch_latency_us,54.99,us
+RESULT,docker-gpu,3,gpu,intel_hp_GFLOPS,6274.24,GFLOPS
+RESULT,docker-gpu,3,gpu,intel_sp_GFLOPS,3156.97,GFLOPS
+RESULT,docker-gpu,3,gpu,intel_mem_GBps,91.12,GB/s
+RESULT,docker-gpu,3,gpu,intel_int_GIOPS,920.15,GIOPS
+### gpu burn intel: 3 processos, 120s
+RESULT,docker-gpu-intel-burn-t+0005s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0010s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0015s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0020s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0025s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0030s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0035s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0040s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0045s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0051s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0056s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0061s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0066s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0071s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0076s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0081s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0086s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0091s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0096s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0101s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0106s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0111s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0116s,1,gpuburn,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-burn-t+0121s,1,gpuburn,clock_MHz,2250,MHz
+### gpu stress intel 120s
+RESULT,docker-gpu-intel-t+014s,1,gputhermal,sp_GFLOPS,3156.52,GFLOPS
+RESULT,docker-gpu-intel-t+014s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+028s,1,gputhermal,sp_GFLOPS,3156.84,GFLOPS
+RESULT,docker-gpu-intel-t+028s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+042s,1,gputhermal,sp_GFLOPS,3155,GFLOPS
+RESULT,docker-gpu-intel-t+042s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+056s,1,gputhermal,sp_GFLOPS,3156.18,GFLOPS
+RESULT,docker-gpu-intel-t+056s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+070s,1,gputhermal,sp_GFLOPS,3156.64,GFLOPS
+RESULT,docker-gpu-intel-t+070s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+084s,1,gputhermal,sp_GFLOPS,3156.38,GFLOPS
+RESULT,docker-gpu-intel-t+084s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+098s,1,gputhermal,sp_GFLOPS,3154.71,GFLOPS
+RESULT,docker-gpu-intel-t+098s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+112s,1,gputhermal,sp_GFLOPS,3156.71,GFLOPS
+RESULT,docker-gpu-intel-t+112s,1,gputhermal,clock_MHz,2250,MHz
+RESULT,docker-gpu-intel-t+126s,1,gputhermal,sp_GFLOPS,3156.71,GFLOPS
+RESULT,docker-gpu-intel-t+126s,1,gputhermal,clock_MHz,2250,MHz
+### done gpu 2026-12-03T07:13:40+00:00

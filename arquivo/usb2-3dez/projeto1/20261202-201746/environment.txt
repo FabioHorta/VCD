@@ -1,0 +1,5 @@
+2026-12-02T20:17:46+00:00
+perfil de energia: performance
+AC: 1
+REPS=5 P1_DURATION=600 P1_DISK_DURATION=60 P1_PAUSE=5 CONFIGS=nativo
+imagem sha256:a2ecedd1fb7d9df5740a26edb21f75c8cd3f5db992ec30cb758b5763cece4c71

@@ -1,0 +1,5 @@
+2026-12-02T01:36:08+00:00
+perfil de energia: performance
+AC: 1
+REPS=5 P1_DURATION=600 P1_DISK_DURATION=60 P1_PAUSE=5 CONFIGS=docker-2cpu-4g
+imagem sha256:4e24411bbc1102c73af8a4b43f3fd61dfd105bf7e56fb6900fef01781cacd48a

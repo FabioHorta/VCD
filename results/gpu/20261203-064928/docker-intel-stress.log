@@ -1,0 +1,26 @@
+### gpu: plataforma 0 dispositivo 0: Intel(R) Arc(TM) Graphics [intel]
+### gpu peak intel rep 1 10:55:03
+RESULT,docker-gpu@stress,1,gpu,intel_h2d_GBps,18.04,GB/s
+RESULT,docker-gpu@stress,1,gpu,intel_d2h_GBps,15.96,GB/s
+RESULT,docker-gpu@stress,1,gpu,intel_launch_latency_us,69.36,us
+RESULT,docker-gpu@stress,1,gpu,intel_hp_GFLOPS,5760.94,GFLOPS
+RESULT,docker-gpu@stress,1,gpu,intel_sp_GFLOPS,2964.13,GFLOPS
+RESULT,docker-gpu@stress,1,gpu,intel_mem_GBps,78.06,GB/s
+RESULT,docker-gpu@stress,1,gpu,intel_int_GIOPS,863.68,GIOPS
+### gpu peak intel rep 2 10:57:16
+RESULT,docker-gpu@stress,2,gpu,intel_h2d_GBps,14.68,GB/s
+RESULT,docker-gpu@stress,2,gpu,intel_d2h_GBps,13.57,GB/s
+RESULT,docker-gpu@stress,2,gpu,intel_launch_latency_us,74.42,us
+RESULT,docker-gpu@stress,2,gpu,intel_hp_GFLOPS,5748.33,GFLOPS
+RESULT,docker-gpu@stress,2,gpu,intel_sp_GFLOPS,2963.26,GFLOPS
+RESULT,docker-gpu@stress,2,gpu,intel_mem_GBps,82.02,GB/s
+RESULT,docker-gpu@stress,2,gpu,intel_int_GIOPS,860.58,GIOPS
+### gpu peak intel rep 3 10:59:11
+RESULT,docker-gpu@stress,3,gpu,intel_h2d_GBps,14.79,GB/s
+RESULT,docker-gpu@stress,3,gpu,intel_d2h_GBps,13.92,GB/s
+RESULT,docker-gpu@stress,3,gpu,intel_launch_latency_us,68.21,us
+RESULT,docker-gpu@stress,3,gpu,intel_hp_GFLOPS,5991.98,GFLOPS
+RESULT,docker-gpu@stress,3,gpu,intel_sp_GFLOPS,2950.68,GFLOPS
+RESULT,docker-gpu@stress,3,gpu,intel_mem_GBps,84.4,GB/s
+RESULT,docker-gpu@stress,3,gpu,intel_int_GIOPS,872.88,GIOPS
+### done gpu 2026-12-03T11:01:04+00:00

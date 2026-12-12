@@ -1,0 +1,28 @@
+### LABEL=aci-1cpu date=2026-12-02T09:48:24+00:00 kernel=6.1.158.2-microsoft-standard
+### cpu=AMD EPYC 7763 64-Core Processor nproc=1
+### mem_total_kb=1520688
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### rep 1/3 09:48:24
+RESULT,aci-1cpu,1,net,tcp_Mbps,4407.049457328557,Mbit/s
+RESULT,aci-1cpu,1,net,tcp_retrans,239,count
+RESULT,aci-1cpu,1,net,tcp_rtt_us,2633,us
+RESULT,aci-1cpu,1,net,tcp_rev_Mbps,4932.0335968412055,Mbit/s
+RESULT,aci-1cpu,1,net,udp_jitter_ms,null,ms
+RESULT,aci-1cpu,1,net,udp_loss_pct,null,%
+### rep 2/3 09:49:43
+RESULT,aci-1cpu,2,net,tcp_Mbps,4730.725473589579,Mbit/s
+RESULT,aci-1cpu,2,net,tcp_retrans,472,count
+RESULT,aci-1cpu,2,net,tcp_rtt_us,2784,us
+RESULT,aci-1cpu,2,net,tcp_rev_Mbps,3977.7183623725177,Mbit/s
+RESULT,aci-1cpu,2,net,udp_jitter_ms,null,ms
+RESULT,aci-1cpu,2,net,udp_loss_pct,null,%
+### rep 3/3 09:50:55
+RESULT,aci-1cpu,3,net,tcp_Mbps,3685.7840424171727,Mbit/s
+RESULT,aci-1cpu,3,net,tcp_retrans,623,count
+RESULT,aci-1cpu,3,net,tcp_rtt_us,3078,us
+RESULT,aci-1cpu,3,net,tcp_rev_Mbps,4499.390841196173,Mbit/s
+RESULT,aci-1cpu,3,net,udp_jitter_ms,null,ms
+RESULT,aci-1cpu,3,net,udp_loss_pct,null,%
+### done 2026-12-02T09:52:06+00:00
+
