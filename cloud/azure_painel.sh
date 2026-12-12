@@ -5,7 +5,7 @@
 #   DOCKERHUB_USER=<user> cloud/azure_painel.sh   -> constrói, publica no Docker Hub e lança no ACI
 #   cloud/azure_painel.sh apagar                  -> apaga o container (deixa de faturar)
 #
-# O painel local (http://127.0.0.1:8080) tem de estar a correr para gerar o instantâneo.
+# O painel local (PAINEL, por omissão http://127.0.0.1:8080) tem de estar a correr para gerar o instantâneo.
 # Os botões de controlo NÃO são publicados: o /snapshot.html esconde-os e não abre ligação ao vivo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,6 +13,7 @@ source scripts/comum.sh
 source cloud/azure_comum.sh
 exigir_azure
 NAME=${NAME:-vcd-painel}
+PAINEL=${PAINEL:-http://127.0.0.1:8080}
 
 if [[ ${1:-} == apagar ]]; then
   az container delete -g "$RG" -n "$NAME" -y -o none && echo "painel apagado"; exit 0
@@ -22,8 +23,8 @@ IMAGE=docker.io/${DOCKERHUB_USER:?definir o utilizador do Docker Hub onde public
 BUILD=$(mktemp -d)
 trap 'rm -rf "$BUILD"' EXIT
 mkdir -p "$BUILD/site/api"
-curl -fsS http://127.0.0.1:8080/snapshot.html -o "$BUILD/site/index.html"
-curl -fsS http://127.0.0.1:8080/api/results.csv -o "$BUILD/site/api/results.csv"
+curl -fsS "$PAINEL/snapshot.html" -o "$BUILD/site/index.html"
+curl -fsS "$PAINEL/api/results.csv" -o "$BUILD/site/api/results.csv"
 # garantia: nada de caminhos pessoais na página publicada
 if grep -qE '/home/|@gmail' "$BUILD/site/index.html" "$BUILD/site/api/results.csv"; then
   echo "ERRO: a página contém dados pessoais; não publicado"; exit 1

@@ -2,7 +2,7 @@
 # Azure Container Instances: corre a imagem do Docker Hub com 1, 2 e 4 vCPU, recolhe os logs e estima o custo.
 # Pré-requisitos: `az login` e jq. Gasta crédito (a nossa campanha toda custou ≈0,50 USD).
 # Uso: cloud/azure_aci.sh
-#      IMAGE=docker.io/<user>/vcd-bench:1.1 cloud/azure_aci.sh     com a própria imagem
+#      DOCKERHUB_USER=<user> cloud/azure_aci.sh     com a própria imagem (publicada pelo build_push.sh)
 # Variáveis: REPS (3), DURATION (20), CONFIGS ("nome:vCPU:GB[:testes[:label]] ...") + as de azure_comum.sh
 # Os testes do projeto 1 têm script próprio: azure_p1.sh. O custo do servidor iperf3 também entra em costs.csv.
 set -euo pipefail

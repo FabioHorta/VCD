@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Configuração e funções comuns aos scripts do Azure Container Instances (ACI).
-# Não se executa: cada script faz `source cloud/azure_comum.sh` na raiz do projeto.
-IMAGE=${IMAGE:-docker.io/fabiohorta10/vcd-bench:1.1}   # o ACI puxa a imagem do Docker Hub
+# Não se executa: cada script faz `source cloud/azure_comum.sh`, depois de scripts/comum.sh.
+IMAGE=${IMAGE:-$HUB_IMAGE}   # o ACI puxa a imagem do Docker Hub
 RG=${RG:-vcd-rg}
 LOC=${LOC:-spaincentral}   # a Azure for Students só permite algumas regiões (ver docs/referencia.md)
 # Preços Linux pay-as-you-go em USD: CONFIRMAR para a região em

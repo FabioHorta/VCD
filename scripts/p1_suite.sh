@@ -10,16 +10,15 @@ cd "$(dirname "$0")/.."
 source scripts/comum.sh
 exigir_imagem "$BENCH_IMAGE"; verificar_disco
 
-export TESTS=p1 REPS=${REPS:-5} P1_DURATION=${P1_DURATION:-600} P1_DISK_DURATION=${P1_DISK_DURATION:-60} P1_PAUSE=${P1_PAUSE:-5}
-ENVARGS=(-e TESTS -e REPS -e P1_DURATION -e P1_DISK_DURATION -e P1_PAUSE -e P1_TESTS)
+parametros_p1
 
 # Corre os testes numa configuração. Como: o mesmo bench.sh no host ou num container;
 # docker-2cpu-4g recebe os limites das VMs através do cgroup (--cpus, --memory).
 correr() {
   case $1 in
     nativo)         LABEL=p1-agora-nativo FIO_DIR="$PWD/results" bash bench/bench.sh ;;
-    docker)         container --rm "${ENVARGS[@]}" -e LABEL=p1-docker "$BENCH_IMAGE" ;;
-    docker-2cpu-4g) container --rm --cpus=2 --memory=4g "${ENVARGS[@]}" -e LABEL=p1-docker-2cpu-4g "$BENCH_IMAGE" ;;
+    docker)         container --rm "${BENCH_ENV[@]}" -e LABEL=p1-docker "$BENCH_IMAGE" ;;
+    docker-2cpu-4g) container --rm --cpus=2 --memory=4g "${BENCH_ENV[@]}" -e LABEL=p1-docker-2cpu-4g "$BENCH_IMAGE" ;;
     *) echo "config desconhecida: $1"; return 1 ;;
   esac
 }

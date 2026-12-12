@@ -21,10 +21,9 @@ CONFIGS=("$@"); [[ ${#CONFIGS[@]} -eq 0 ]] && \
 
 # Corre o bench.sh num container ligado ao servidor iperf3: correr <label> [args extra do docker run].
 # Como: `docker run --rm` com as variáveis REPS/DURATION/... herdadas do ambiente (-e NOME).
-ENVARGS=(-e REPS -e DURATION -e TESTS -e FIO_SIZE)
 correr() {
   local label=$1; shift
-  container --rm --network "$REDE" "${ENVARGS[@]}" -e LABEL="$label$LABEL_SUFFIX" -e IPERF_SERVER="$IPERF" "$@" "$BENCH_IMAGE"
+  container --rm --network "$REDE" "${BENCH_ENV[@]}" -e LABEL="$label$LABEL_SUFFIX" -e IPERF_SERVER="$IPERF" "$@" "$BENCH_IMAGE"
 }
 
 # --- uma função por configuração (o nome é cfg_<config> com _ em vez de -) ---
@@ -49,7 +48,7 @@ cfg_docker_bind() {
 
 # Rede do host, sem NAT nem par veth. Como: `--network host` partilha o namespace de rede do host.
 cfg_docker_hostnet() {
-  container --rm --network host "${ENVARGS[@]}" -e LABEL="docker-hostnet$LABEL_SUFFIX" -e TESTS=net \
+  container --rm --network host "${BENCH_ENV[@]}" -e LABEL="docker-hostnet$LABEL_SUFFIX" -e TESTS=net \
     -e IPERF_SERVER=127.0.0.1 -e IPERF_PORT="$HOST_PORT" "$BENCH_IMAGE"
 }
 

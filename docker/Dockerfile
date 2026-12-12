@@ -1,6 +1,6 @@
 # Imagem de benchmarking para o projeto VCD (Docker local + cloud)
-# Build:  docker build -t vcd-bench:1.0 -f docker/Dockerfile .      (ou scripts/build_push.sh)
-# Uso:    docker run --rm -e TESTS=cpu,mem -e REPS=1 vcd-bench:1.0   (variáveis em bench/bench.sh)
+# Build:  scripts/build_push.sh
+# Uso:    docker run --rm -e TESTS=cpu,mem -e REPS=1 vcd-bench:<versão>   (variáveis em bench/bench.sh)
 # 26.04 LTS = mesmo Ubuntu do host e das VMs do projeto 1 (mesmas versões de sysbench/fio)
 FROM ubuntu:26.04
 

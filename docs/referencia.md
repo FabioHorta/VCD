@@ -102,7 +102,7 @@ dispositivos `/dev/nvidia*` e as bibliotecas do driver ao container. Foi assim q
 - `RequestDisallowedByAzure`: a subscrição de estudante só permite algumas regiões. Escolher outra com
   `LOC=francecentral` (ou `norwayeast`, `switzerlandnorth`, `germanywestcentral`).
 - Para usar a própria imagem: `docker login`, `DOCKERHUB_USER=<user> scripts/build_push.sh` e
-  `IMAGE=docker.io/<user>/vcd-bench:1.1 cloud/azure_aci.sh`.
+  `DOCKERHUB_USER=<user> cloud/azure_aci.sh`.
 - Os preços estão em `cloud/azure_comum.sh` e devem ser confirmados para a região.
 
 ## Painel ao vivo
@@ -159,7 +159,7 @@ Ver a topologia com `lscpu -e=CPU,CORE,MAXMHZ` e ajustar:
 | Mensagem | Solução |
 |---|---|
 | `sem acesso ao Docker` | `sudo usermod -aG docker $USER` e voltar a iniciar sessão |
-| `falta a imagem …` ou `não tem a versão atual de bench/` | `scripts/build_push.sh` |
+| `falta a imagem …` ou `não corresponde aos ficheiros atuais` | `scripts/build_push.sh` |
 | `o disco está em USB 2.0` | ligar o disco numa porta USB 3, ou `IGNORAR_USB=1` para medir na mesma |
 | `à espera: corrente=0 bateria=…` | ligar o portátil à corrente (`MIN_BATTERY=0` para não esperar pela carga) |
 | porta 5210 ocupada | `HOST_PORT=<outra> scripts/local_suite.sh` |

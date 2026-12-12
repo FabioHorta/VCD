@@ -4,9 +4,14 @@
 export LC_ALL=C   # ponto decimal no awk/printf, independente do locale (pt_PT usa vírgula)
 
 export BENCH_IMAGE=${BENCH_IMAGE:-vcd-bench:1.0} GPU_IMAGE=${GPU_IMAGE:-vcd-gpu:1.0}
+# a mesma imagem no Docker Hub, de onde o Azure a puxa (DOCKERHUB_USER=<user> para usar a própria)
+HUB_IMAGE=docker.io/${DOCKERHUB_USER:-fabiohorta10}/vcd-bench:${HUB_TAG:-1.1}
 export VCD_RUN=${VCD_RUN:-$$}   # identifica os containers desta execução (os scripts chamados herdam-no)
 export LIMIT_CPUS=${LIMIT_CPUS:-2} LIMIT_MEM=${LIMIT_MEM:-4g}   # container limitado = VM do projeto 1
 REDE=vcdnet                     # rede bridge onde os containers se encontram pelo nome
+
+# parâmetros do bench.sh que passam do ambiente para os containers (`-e NOME` ignora os não definidos)
+BENCH_ENV=(-e REPS -e DURATION -e TESTS -e FIO_SIZE -e P1_DURATION -e P1_DISK_DURATION -e P1_PAUSE -e P1_TESTS)
 
 # RAPIDO=1: ensaio para ver tudo a funcionar, numa pasta que as figuras do relatório não leem
 if [[ ${RAPIDO:-0} == 1 ]]; then
@@ -15,6 +20,12 @@ if [[ ${RAPIDO:-0} == 1 ]]; then
   export MIN_BATTERY=${MIN_BATTERY:-0} RESULTADOS=${RESULTADOS:-results/ensaios}
 fi
 RESULTADOS=${RESULTADOS:-results}
+
+# Parâmetros dos testes feitos às VMs no projeto 1 (5 repetições, 600 s de CPU e memória, 60 s de disco,
+# pausa de 5 s). Como: exporta-os, sem alterar os que já vierem do ambiente ou do RAPIDO.
+parametros_p1() {
+  export TESTS=p1 REPS=${REPS:-5} P1_DURATION=${P1_DURATION:-600} P1_DISK_DURATION=${P1_DISK_DURATION:-60} P1_PAUSE=${P1_PAUSE:-5}
+}
 
 # ------------------------------------------------------------------ requisitos
 # Resumo do conteúdo das imagens, gravado nelas ao construir. Como: sha256sum dos scripts e Dockerfiles.

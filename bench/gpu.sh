@@ -5,14 +5,14 @@
 # Linhas emitidas:  RESULT,<label>,<rep>,gpu,<intel|nvidia>_<métrica>,<valor>,<unidade>
 #                   RESULT,<label>-<tag>,<janela>,gputhermal,...   (stress sustentado)
 #                   RESULT,<label>-<tag>-burn-<janela>,1,gpuburn,...   (carga máxima contínua)
-# Variáveis: LABEL, REPS (3), GPU_TESTS ("peak,stress", + burn), SUSTAIN (120 s), GPU_FILTER (regex do nome)
+# Variáveis: LABEL, REPS (3), GPU_TESTS ("peak,stress", + burn), SUSTAIN (120 s), GPU_FILTER (intel ou nvidia; todas)
 set -uo pipefail
 export LC_ALL=C   # ponto decimal no awk/printf, independente do locale (pt_PT usa vírgula)
 LABEL=${LABEL:-host}
 REPS=${REPS:-3}
 GPU_TESTS=${GPU_TESTS:-peak,stress}
 SUSTAIN=${SUSTAIN:-120}
-GPU_FILTER=${GPU_FILTER:-.}
+GPU_FILTER=${GPU_FILTER:-}
 
 [[ -w /etc/ld.so.cache ]] && ldconfig 2>/dev/null   # libs NVIDIA montadas do host
 command -v clpeak >/dev/null || { echo "### gpu: clpeak não instalado"; exit 0; }
@@ -110,7 +110,7 @@ sustained() {
   done
 }
 
-mapfile -t DEVS < <(devices | grep -E "$GPU_FILTER")
+mapfile -t DEVS < <(devices | while read -r d; do [[ -z $GPU_FILTER || $(tag_of "$d") == "$GPU_FILTER" ]] && echo "$d"; done)
 [[ ${#DEVS[@]} -eq 0 ]] && { echo "### gpu: nenhuma GPU OpenCL visível (clinfo -l)"; exit 0; }
 for d in "${DEVS[@]}"; do echo "### gpu: plataforma ${d%% *} dispositivo $(cut -d' ' -f2 <<<"$d"): ${d#* * } [$(tag_of "$d")]"; done
 

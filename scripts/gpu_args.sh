@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Imprime (um por linha) os argumentos `docker run` para usar uma GPU no container vcd-gpu.
 # Sai com código 1 se este PC não tiver essa GPU.
-#   Uso: mapfile -t GPU < <(scripts/gpu_args.sh nvidia|intel) && docker run "${GPU[@]}" vcd-gpu:1.0
+#   Uso: mapfile -t GPU < <(scripts/gpu_args.sh nvidia|intel) && docker run "${GPU[@]}" "$GPU_IMAGE"
 # Intel:  /dev/dri. NVIDIA: --gpus all com o nvidia-container-toolkit; sem ele, passa os
 #         /dev/nvidia* e monta as bibliotecas do driver do host.
 set -uo pipefail
@@ -14,7 +14,7 @@ montar() { [[ -e $1 ]] && printf '%s\n' -v "$(readlink -f "$1"):$2:ro"; }
 # Argumentos para a GPU Intel. Como: 0x8086 é o código de fabricante da Intel no /sys do kernel.
 intel() {
   grep -qs 0x8086 /sys/class/drm/renderD*/device/vendor || return 1
-  printf '%s\n' --device /dev/dri -e 'GPU_FILTER=Intel|Arc'
+  printf '%s\n' --device /dev/dri -e GPU_FILTER=intel
 }
 
 # Argumentos para a GPU NVIDIA. Como: `docker info` diz se o toolkit está instalado; senão o
@@ -36,7 +36,7 @@ nvidia() {
     for f in "$lib"/libnvidia-gpucomp.so.*; do montar "$f" "$DEST/$(basename "$f")"; done
     montar "$(command -v nvidia-smi)" /usr/bin/nvidia-smi
   fi
-  printf '%s\n' -e 'GPU_FILTER=NVIDIA|GeForce|RTX'
+  printf '%s\n' -e GPU_FILTER=nvidia
 }
 
 case ${1:-} in
