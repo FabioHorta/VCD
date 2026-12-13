@@ -1,0 +1,4 @@
+codigo=8a31fa03d91cd520
+imagem=sha256:6e1c7f268befc65aff82b0836d8b086b46af6d81f6221de2ae139fce327956f7
+kernel=7.0.0-44-generic fio=fio-3.41 iozone=3.508 stress-ng=0.20.01
+tamanhos=16384/65536/2048 reps=5 dur=20 rampa=5 iozone64=1/3 p1=60 ram=20 energia=30 cpuset=1,3 disco=sda3 teste=0

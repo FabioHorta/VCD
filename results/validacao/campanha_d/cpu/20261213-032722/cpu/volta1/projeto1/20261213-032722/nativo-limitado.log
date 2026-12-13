@@ -1,0 +1,18 @@
+### LABEL=p1-nativo-limitado date=2026-12-13T03:27:23+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:27:23
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t1_evps,1489.56,ev/s
+### cpu_2_threads rep 1 03:28:28
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t2_evps,2971.85,ev/s
+### memoria rep 1 03:29:33
+RESULT,p1-nativo-limitado,1,projeto1,mem_MiBps,9993.63,MiB/s
+### rep 1 03:30:38
+### cpu.stat nr_periods 1813 nr_throttled 414 throttled_usec 152441 nr_bursts 0 
+### done 2026-12-13T03:30:38+00:00

@@ -1,6 +1,6 @@
 # Campanha D: validação com escritas limitadas
 
-Estado em 12/12/2026: preparada e ensaiada com ficheiros de dezenas de MiB. **A campanha completa não foi executada.**
+Executada em 13/12/2026: ver [resultados-campanha-d.md](resultados-campanha-d.md).
 
 ```bash
 cd /home/f-horta/VCD && powerprofilesctl set performance && \

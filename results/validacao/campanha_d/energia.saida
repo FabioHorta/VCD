@@ -1,0 +1,27 @@
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+2026-12-13T03:20:54+00:00 temp=47C escritos=0GiB energia power-saver t1 r1
+RESULT,power-saver,1,energia,cpu_t1_evps,774.81,ev/s
+2026-12-13T03:21:24+00:00 temp=48C escritos=0GiB energia power-saver t2 r1
+RESULT,power-saver,1,energia,cpu_t2_evps,1549.05,ev/s
+2026-12-13T03:22:00+00:00 temp=51C escritos=0GiB energia performance t1 r1
+RESULT,performance,1,energia,cpu_t1_evps,1473.77,ev/s
+2026-12-13T03:22:30+00:00 temp=56C escritos=0GiB energia performance t2 r1
+RESULT,performance,1,energia,cpu_t2_evps,2957.09,ev/s
+2026-12-13T03:23:05+00:00 temp=48C escritos=0GiB energia power-saver t1 r2
+RESULT,power-saver,2,energia,cpu_t1_evps,775.12,ev/s
+2026-12-13T03:23:35+00:00 temp=46C escritos=0GiB energia power-saver t2 r2
+RESULT,power-saver,2,energia,cpu_t2_evps,1551.02,ev/s
+2026-12-13T03:24:10+00:00 temp=50C escritos=0GiB energia performance t1 r2
+RESULT,performance,2,energia,cpu_t1_evps,1485.33,ev/s
+2026-12-13T03:24:40+00:00 temp=48C escritos=0GiB energia performance t2 r2
+RESULT,performance,2,energia,cpu_t2_evps,2975.38,ev/s
+2026-12-13T03:25:15+00:00 temp=47C escritos=0GiB energia power-saver t1 r3
+RESULT,power-saver,3,energia,cpu_t1_evps,1190.47,ev/s
+2026-12-13T03:25:45+00:00 temp=48C escritos=0GiB energia power-saver t2 r3
+RESULT,power-saver,3,energia,cpu_t2_evps,2380.5,ev/s
+2026-12-13T03:26:21+00:00 temp=57C escritos=0GiB energia performance t1 r3
+RESULT,performance,3,energia,cpu_t1_evps,1487.48,ev/s
+2026-12-13T03:26:51+00:00 temp=52C escritos=0GiB energia performance t2 r3
+RESULT,performance,3,energia,cpu_t2_evps,2986.97,ev/s
+2026-12-13T03:27:21+00:00 temp=52C escritos=0GiB fim
+Resultados em ./results/validacao/campanha_d/energia/20261213-032049

@@ -1,0 +1,12 @@
+RESULT,power-saver,1,energia,cpu_t1_evps,774.81,ev/s
+RESULT,power-saver,1,energia,cpu_t2_evps,1549.05,ev/s
+RESULT,performance,1,energia,cpu_t1_evps,1473.77,ev/s
+RESULT,performance,1,energia,cpu_t2_evps,2957.09,ev/s
+RESULT,power-saver,2,energia,cpu_t1_evps,775.12,ev/s
+RESULT,power-saver,2,energia,cpu_t2_evps,1551.02,ev/s
+RESULT,performance,2,energia,cpu_t1_evps,1485.33,ev/s
+RESULT,performance,2,energia,cpu_t2_evps,2975.38,ev/s
+RESULT,power-saver,3,energia,cpu_t1_evps,1190.47,ev/s
+RESULT,power-saver,3,energia,cpu_t2_evps,2380.5,ev/s
+RESULT,performance,3,energia,cpu_t1_evps,1487.48,ev/s
+RESULT,performance,3,energia,cpu_t2_evps,2986.97,ev/s

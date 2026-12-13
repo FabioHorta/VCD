@@ -1,0 +1,19 @@
+### LABEL=p1-docker-2cpu-4g date=2026-12-13T04:13:07+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:13:08
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1489.63,ev/s
+### cpu_2_threads rep 1 04:14:13
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2982,ev/s
+### memoria rep 1 04:15:18
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,10322.30,MiB/s
+### rep 1 04:16:23
+### cpu.stat nr_periods 1815 nr_throttled 278 throttled_usec 270952 nr_bursts 0 
+### done 2026-12-13T04:16:23+00:00

@@ -1,0 +1,413 @@
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+2026-12-13T03:27:22+00:00 temp=51C escritos=0GiB cpu volta 1: nativo-limitado docker-2cpu-4g nativo-cpuset docker-cpuset 
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+>>> nativo-limitado
+### LABEL=p1-nativo-limitado date=2026-12-13T03:27:23+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:27:23
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t1_evps,1489.56,ev/s
+### cpu_2_threads rep 1 03:28:28
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t2_evps,2971.85,ev/s
+### memoria rep 1 03:29:33
+RESULT,p1-nativo-limitado,1,projeto1,mem_MiBps,9993.63,MiB/s
+### rep 1 03:30:38
+### cpu.stat nr_periods 1813 nr_throttled 414 throttled_usec 152441 nr_bursts 0 
+### done 2026-12-13T03:30:38+00:00
+>>> docker-2cpu-4g
+### LABEL=p1-docker-2cpu-4g date=2026-12-13T03:30:39+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:30:40
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1487.26,ev/s
+### cpu_2_threads rep 1 03:31:45
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2978.37,ev/s
+### memoria rep 1 03:32:50
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,9969.86,MiB/s
+### rep 1 03:33:55
+### cpu.stat nr_periods 1817 nr_throttled 260 throttled_usec 281049 nr_bursts 0 
+### done 2026-12-13T03:33:55+00:00
+>>> nativo-cpuset
+### LABEL=p1-nativo-cpuset date=2026-12-13T03:33:55+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_memory.max=max
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:33:55
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t1_evps,1491.37,ev/s
+### cpu_2_threads rep 1 03:35:00
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t2_evps,2982.79,ev/s
+### memoria rep 1 03:36:05
+RESULT,p1-nativo-cpuset,1,projeto1,mem_MiBps,9994.63,MiB/s
+### rep 1 03:37:10
+### cpu.stat 
+### done 2026-12-13T03:37:10+00:00
+>>> docker-cpuset
+### LABEL=p1-docker-cpuset date=2026-12-13T03:37:11+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=1,3
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:37:11
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t1_evps,1492.54,ev/s
+### cpu_2_threads rep 1 03:38:16
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t2_evps,2984.36,ev/s
+### memoria rep 1 03:39:21
+RESULT,p1-docker-cpuset,1,projeto1,mem_MiBps,10023.98,MiB/s
+### rep 1 03:40:26
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T03:40:26+00:00
+Resultados em ./results/validacao/campanha_d/cpu/20261213-032722/cpu/volta1/projeto1/20261213-032722 (summary.csv)
+2026-12-13T03:40:27+00:00 temp=52C escritos=1GiB cpu volta 2: docker-2cpu-4g nativo-cpuset docker-cpuset nativo-limitado
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+>>> docker-2cpu-4g
+### LABEL=p1-docker-2cpu-4g date=2026-12-13T03:40:27+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:40:28
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1491.63,ev/s
+### cpu_2_threads rep 1 03:41:33
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2982.76,ev/s
+### memoria rep 1 03:42:38
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,9996.55,MiB/s
+### rep 1 03:43:43
+### cpu.stat nr_periods 1815 nr_throttled 372 throttled_usec 132356 nr_bursts 0 
+### done 2026-12-13T03:43:43+00:00
+>>> nativo-cpuset
+### LABEL=p1-nativo-cpuset date=2026-12-13T03:43:43+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_memory.max=max
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:43:44
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t1_evps,1492.77,ev/s
+### cpu_2_threads rep 1 03:44:49
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t2_evps,2986.19,ev/s
+### memoria rep 1 03:45:54
+RESULT,p1-nativo-cpuset,1,projeto1,mem_MiBps,8918.21,MiB/s
+### rep 1 03:46:59
+### cpu.stat 
+### done 2026-12-13T03:46:59+00:00
+>>> docker-cpuset
+### LABEL=p1-docker-cpuset date=2026-12-13T03:46:59+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=1,3
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:47:00
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t1_evps,1492.27,ev/s
+### cpu_2_threads rep 1 03:48:05
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t2_evps,2981.3,ev/s
+### memoria rep 1 03:49:10
+RESULT,p1-docker-cpuset,1,projeto1,mem_MiBps,10039.07,MiB/s
+### rep 1 03:50:15
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T03:50:15+00:00
+>>> nativo-limitado
+### LABEL=p1-nativo-limitado date=2026-12-13T03:50:15+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:50:16
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t1_evps,1490.91,ev/s
+### cpu_2_threads rep 1 03:51:21
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t2_evps,2980.25,ev/s
+### memoria rep 1 03:52:26
+RESULT,p1-nativo-limitado,1,projeto1,mem_MiBps,9308.88,MiB/s
+### rep 1 03:53:31
+### cpu.stat nr_periods 1814 nr_throttled 278 throttled_usec 256902 nr_bursts 0 
+### done 2026-12-13T03:53:31+00:00
+Resultados em ./results/validacao/campanha_d/cpu/20261213-032722/cpu/volta2/projeto1/20261213-034027 (summary.csv)
+2026-12-13T03:53:31+00:00 temp=50C escritos=1GiB cpu volta 3: nativo-cpuset docker-cpuset nativo-limitado docker-2cpu-4g
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+>>> nativo-cpuset
+### LABEL=p1-nativo-cpuset date=2026-12-13T03:53:31+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_memory.max=max
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:53:32
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t1_evps,1488.49,ev/s
+### cpu_2_threads rep 1 03:54:37
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t2_evps,2985.53,ev/s
+### memoria rep 1 03:55:42
+RESULT,p1-nativo-cpuset,1,projeto1,mem_MiBps,10127.82,MiB/s
+### rep 1 03:56:47
+### cpu.stat 
+### done 2026-12-13T03:56:47+00:00
+>>> docker-cpuset
+### LABEL=p1-docker-cpuset date=2026-12-13T03:56:47+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=1,3
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 03:56:48
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t1_evps,1491.93,ev/s
+### cpu_2_threads rep 1 03:57:53
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t2_evps,2983.41,ev/s
+### memoria rep 1 03:58:58
+RESULT,p1-docker-cpuset,1,projeto1,mem_MiBps,10035.89,MiB/s
+### rep 1 04:00:03
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T04:00:03+00:00
+>>> nativo-limitado
+### LABEL=p1-nativo-limitado date=2026-12-13T04:00:03+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:00:04
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t1_evps,1492.11,ev/s
+### cpu_2_threads rep 1 04:01:09
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t2_evps,2979.06,ev/s
+### memoria rep 1 04:02:14
+RESULT,p1-nativo-limitado,1,projeto1,mem_MiBps,9423.69,MiB/s
+### rep 1 04:03:19
+### cpu.stat nr_periods 1814 nr_throttled 280 throttled_usec 287680 nr_bursts 0 
+### done 2026-12-13T04:03:19+00:00
+>>> docker-2cpu-4g
+### LABEL=p1-docker-2cpu-4g date=2026-12-13T04:03:19+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:03:20
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1486.92,ev/s
+### cpu_2_threads rep 1 04:04:25
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2981.65,ev/s
+### memoria rep 1 04:05:30
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,10318.13,MiB/s
+### rep 1 04:06:35
+### cpu.stat nr_periods 1815 nr_throttled 347 throttled_usec 171102 nr_bursts 0 
+### done 2026-12-13T04:06:35+00:00
+Resultados em ./results/validacao/campanha_d/cpu/20261213-032722/cpu/volta3/projeto1/20261213-035331 (summary.csv)
+2026-12-13T04:06:35+00:00 temp=53C escritos=2GiB cpu volta 4: docker-cpuset nativo-limitado docker-2cpu-4g nativo-cpuset
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+>>> docker-cpuset
+### LABEL=p1-docker-cpuset date=2026-12-13T04:06:36+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=1,3
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:06:36
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t1_evps,1493.38,ev/s
+### cpu_2_threads rep 1 04:07:41
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t2_evps,2982.61,ev/s
+### memoria rep 1 04:08:46
+RESULT,p1-docker-cpuset,1,projeto1,mem_MiBps,10255.28,MiB/s
+### rep 1 04:09:51
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T04:09:51+00:00
+>>> nativo-limitado
+### LABEL=p1-nativo-limitado date=2026-12-13T04:09:51+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:09:52
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t1_evps,1489.2,ev/s
+### cpu_2_threads rep 1 04:10:57
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t2_evps,2982.01,ev/s
+### memoria rep 1 04:12:02
+RESULT,p1-nativo-limitado,1,projeto1,mem_MiBps,10047.01,MiB/s
+### rep 1 04:13:07
+### cpu.stat nr_periods 1814 nr_throttled 286 throttled_usec 210655 nr_bursts 0 
+### done 2026-12-13T04:13:07+00:00
+>>> docker-2cpu-4g
+### LABEL=p1-docker-2cpu-4g date=2026-12-13T04:13:07+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:13:08
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1489.63,ev/s
+### cpu_2_threads rep 1 04:14:13
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2982,ev/s
+### memoria rep 1 04:15:18
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,10322.30,MiB/s
+### rep 1 04:16:23
+### cpu.stat nr_periods 1815 nr_throttled 278 throttled_usec 270952 nr_bursts 0 
+### done 2026-12-13T04:16:23+00:00
+>>> nativo-cpuset
+### LABEL=p1-nativo-cpuset date=2026-12-13T04:16:23+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_memory.max=max
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:16:24
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t1_evps,1490.56,ev/s
+### cpu_2_threads rep 1 04:17:29
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t2_evps,2986.06,ev/s
+### memoria rep 1 04:18:34
+RESULT,p1-nativo-cpuset,1,projeto1,mem_MiBps,10394.04,MiB/s
+### rep 1 04:19:39
+### cpu.stat 
+### done 2026-12-13T04:19:39+00:00
+Resultados em ./results/validacao/campanha_d/cpu/20261213-032722/cpu/volta4/projeto1/20261213-040635 (summary.csv)
+2026-12-13T04:19:39+00:00 temp=52C escritos=2GiB cpu volta 5: nativo-limitado docker-2cpu-4g nativo-cpuset docker-cpuset 
+== disco do Docker: /dev/sda, ligação: 10000 Mb/s
+>>> nativo-limitado
+### LABEL=p1-nativo-limitado date=2026-12-13T04:19:40+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:19:40
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t1_evps,1491.78,ev/s
+### cpu_2_threads rep 1 04:20:45
+RESULT,p1-nativo-limitado,1,projeto1,cpu_t2_evps,2981.41,ev/s
+### memoria rep 1 04:21:50
+RESULT,p1-nativo-limitado,1,projeto1,mem_MiBps,9320.81,MiB/s
+### rep 1 04:22:55
+### cpu.stat nr_periods 1814 nr_throttled 379 throttled_usec 120338 nr_bursts 0 
+### done 2026-12-13T04:22:55+00:00
+>>> docker-2cpu-4g
+### LABEL=p1-docker-2cpu-4g date=2026-12-13T04:22:56+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:22:56
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t1_evps,1490.07,ev/s
+### cpu_2_threads rep 1 04:24:01
+RESULT,p1-docker-2cpu-4g,1,projeto1,cpu_t2_evps,2981.58,ev/s
+### memoria rep 1 04:25:06
+RESULT,p1-docker-2cpu-4g,1,projeto1,mem_MiBps,10046.04,MiB/s
+### rep 1 04:26:11
+### cpu.stat nr_periods 1814 nr_throttled 257 throttled_usec 188742 nr_bursts 0 
+### done 2026-12-13T04:26:11+00:00
+>>> nativo-cpuset
+### LABEL=p1-nativo-cpuset date=2026-12-13T04:26:12+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_memory.max=max
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:26:12
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t1_evps,1491.23,ev/s
+### cpu_2_threads rep 1 04:27:17
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t2_evps,2986.86,ev/s
+### memoria rep 1 04:28:22
+RESULT,p1-nativo-cpuset,1,projeto1,mem_MiBps,10402.83,MiB/s
+### rep 1 04:29:27
+### cpu.stat 
+### done 2026-12-13T04:29:27+00:00
+>>> docker-cpuset
+### LABEL=p1-docker-cpuset date=2026-12-13T04:29:27+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=1,3
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:29:28
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t1_evps,1492.45,ev/s
+### cpu_2_threads rep 1 04:30:33
+RESULT,p1-docker-cpuset,1,projeto1,cpu_t2_evps,2983.93,ev/s
+### memoria rep 1 04:31:38
+RESULT,p1-docker-cpuset,1,projeto1,mem_MiBps,9355.93,MiB/s
+### rep 1 04:32:43
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T04:32:43+00:00
+Resultados em ./results/validacao/campanha_d/cpu/20261213-032722/cpu/volta5/projeto1/20261213-041939 (summary.csv)
+2026-12-13T04:32:43+00:00 temp=50C escritos=3GiB fim
+Resultados em ./results/validacao/campanha_d/cpu/20261213-032722

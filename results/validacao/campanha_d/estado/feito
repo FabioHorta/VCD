@@ -1,0 +1,302 @@
+energia
+cpu
+ram r1 nativo-limitado t1
+ram r1 nativo-limitado t2
+ram r1 docker-2cpu-4g t1
+ram r1 docker-2cpu-4g t2
+ram r1 nativo-cpuset t1
+ram r1 nativo-cpuset t2
+ram r1 docker-cpuset t1
+ram r1 docker-cpuset t2
+ram r2 docker-2cpu-4g t1
+ram r2 docker-2cpu-4g t2
+ram r2 nativo-cpuset t1
+ram r2 nativo-cpuset t2
+ram r2 docker-cpuset t1
+ram r2 docker-cpuset t2
+ram r2 nativo-limitado t1
+ram r2 nativo-limitado t2
+ram r3 nativo-cpuset t1
+ram r3 nativo-cpuset t2
+ram r3 docker-cpuset t1
+ram r3 docker-cpuset t2
+ram r3 nativo-limitado t1
+ram r3 nativo-limitado t2
+ram r3 docker-2cpu-4g t1
+ram r3 docker-2cpu-4g t2
+ram r4 docker-cpuset t1
+ram r4 docker-cpuset t2
+ram r4 nativo-limitado t1
+ram r4 nativo-limitado t2
+ram r4 docker-2cpu-4g t1
+ram r4 docker-2cpu-4g t2
+ram r4 nativo-cpuset t1
+ram r4 nativo-cpuset t2
+ram r5 nativo-limitado t1
+ram r5 nativo-limitado t2
+ram r5 docker-2cpu-4g t1
+ram r5 docker-2cpu-4g t2
+ram r5 nativo-cpuset t1
+ram r5 nativo-cpuset t2
+ram r5 docker-cpuset t1
+ram r5 docker-cpuset t2
+nativo-16G r0 preparacao
+docker-16G r0 preparacao
+nativo-16G r0 preparacao_iozone
+nativo-16G r1 direct_read_qd1
+nativo-16G r1 direct_randread_qd1
+nativo-16G r1 direct_read_qd32
+nativo-16G r1 direct_randread_qd32
+nativo-16G r1 buffered_read_frio
+nativo-16G r1 buffered_read_segunda
+nativo-16G r1 buffered_randread
+nativo-16G r1 direct_write_qd1
+nativo-16G r1 direct_randwrite_qd1
+nativo-16G r1 direct_write_qd32
+nativo-16G r1 direct_randwrite_qd32
+nativo-16G r1 buffered_write_qd1
+nativo-16G r1 buffered_randwrite_qd1
+nativo-16G r1 sync_write_1M
+nativo-16G r1 sync_randwrite_4k
+docker-16G r1 direct_read_qd1
+docker-16G r1 direct_randread_qd1
+docker-16G r1 direct_read_qd32
+docker-16G r1 direct_randread_qd32
+docker-16G r1 buffered_read_frio
+docker-16G r1 buffered_read_segunda
+docker-16G r1 buffered_randread
+docker-16G r1 direct_write_qd1
+docker-16G r1 direct_randwrite_qd1
+docker-16G r1 direct_write_qd32
+docker-16G r1 direct_randwrite_qd32
+docker-16G r1 buffered_write_qd1
+docker-16G r1 buffered_randwrite_qd1
+docker-16G r1 sync_write_1M
+docker-16G r1 sync_randwrite_4k
+nativo-16G r1 iozone_direct_leitura
+nativo-16G r1 iozone_buffered_leitura
+docker-16G r2 direct_read_qd1
+docker-16G r2 direct_randread_qd1
+docker-16G r2 direct_read_qd32
+docker-16G r2 direct_randread_qd32
+docker-16G r2 buffered_read_frio
+docker-16G r2 buffered_read_segunda
+docker-16G r2 buffered_randread
+docker-16G r2 direct_write_qd1
+docker-16G r2 direct_randwrite_qd1
+docker-16G r2 direct_write_qd32
+docker-16G r2 direct_randwrite_qd32
+docker-16G r2 buffered_write_qd1
+docker-16G r2 buffered_randwrite_qd1
+docker-16G r2 sync_write_1M
+docker-16G r2 sync_randwrite_4k
+nativo-16G r2 direct_read_qd1
+nativo-16G r2 direct_randread_qd1
+nativo-16G r2 direct_read_qd32
+nativo-16G r2 direct_randread_qd32
+nativo-16G r2 buffered_read_frio
+nativo-16G r2 buffered_read_segunda
+nativo-16G r2 buffered_randread
+nativo-16G r2 direct_write_qd1
+nativo-16G r2 direct_randwrite_qd1
+nativo-16G r2 direct_write_qd32
+nativo-16G r2 direct_randwrite_qd32
+nativo-16G r2 buffered_write_qd1
+nativo-16G r2 buffered_randwrite_qd1
+nativo-16G r2 sync_write_1M
+nativo-16G r2 sync_randwrite_4k
+nativo-16G r2 iozone_direct_leitura
+nativo-16G r2 iozone_buffered_leitura
+nativo-16G r3 direct_read_qd1
+nativo-16G r3 direct_randread_qd1
+nativo-16G r3 direct_read_qd32
+nativo-16G r3 direct_randread_qd32
+nativo-16G r3 buffered_read_frio
+nativo-16G r3 buffered_read_segunda
+nativo-16G r3 buffered_randread
+nativo-16G r3 direct_write_qd1
+nativo-16G r3 direct_randwrite_qd1
+nativo-16G r3 direct_write_qd32
+nativo-16G r3 direct_randwrite_qd32
+nativo-16G r3 buffered_write_qd1
+nativo-16G r3 buffered_randwrite_qd1
+nativo-16G r3 sync_write_1M
+nativo-16G r3 sync_randwrite_4k
+docker-16G r3 direct_read_qd1
+docker-16G r3 direct_randread_qd1
+docker-16G r3 direct_read_qd32
+docker-16G r3 direct_randread_qd32
+docker-16G r3 buffered_read_frio
+docker-16G r3 buffered_read_segunda
+docker-16G r3 buffered_randread
+docker-16G r3 direct_write_qd1
+docker-16G r3 direct_randwrite_qd1
+docker-16G r3 direct_write_qd32
+docker-16G r3 direct_randwrite_qd32
+docker-16G r3 buffered_write_qd1
+docker-16G r3 buffered_randwrite_qd1
+docker-16G r3 sync_write_1M
+docker-16G r3 sync_randwrite_4k
+nativo-16G r3 iozone_direct_leitura
+nativo-16G r3 iozone_buffered_leitura
+docker-16G r4 direct_read_qd1
+docker-16G r4 direct_randread_qd1
+docker-16G r4 direct_read_qd32
+docker-16G r4 direct_randread_qd32
+docker-16G r4 buffered_read_frio
+docker-16G r4 buffered_read_segunda
+docker-16G r4 buffered_randread
+docker-16G r4 direct_write_qd1
+docker-16G r4 direct_randwrite_qd1
+docker-16G r4 direct_write_qd32
+docker-16G r4 direct_randwrite_qd32
+docker-16G r4 buffered_write_qd1
+docker-16G r4 buffered_randwrite_qd1
+docker-16G r4 sync_write_1M
+docker-16G r4 sync_randwrite_4k
+nativo-16G r4 direct_read_qd1
+nativo-16G r4 direct_randread_qd1
+nativo-16G r4 direct_read_qd32
+nativo-16G r4 direct_randread_qd32
+nativo-16G r4 buffered_read_frio
+nativo-16G r4 buffered_read_segunda
+nativo-16G r4 buffered_randread
+nativo-16G r4 direct_write_qd1
+nativo-16G r4 direct_randwrite_qd1
+nativo-16G r4 direct_write_qd32
+nativo-16G r4 direct_randwrite_qd32
+nativo-16G r4 buffered_write_qd1
+nativo-16G r4 buffered_randwrite_qd1
+nativo-16G r4 sync_write_1M
+nativo-16G r4 sync_randwrite_4k
+nativo-16G r4 iozone_direct_leitura
+nativo-16G r4 iozone_buffered_leitura
+nativo-16G r5 direct_read_qd1
+nativo-16G r5 direct_randread_qd1
+nativo-16G r5 direct_read_qd32
+nativo-16G r5 direct_randread_qd32
+nativo-16G r5 buffered_read_frio
+nativo-16G r5 buffered_read_segunda
+nativo-16G r5 buffered_randread
+nativo-16G r5 direct_write_qd1
+nativo-16G r5 direct_randwrite_qd1
+nativo-16G r5 direct_write_qd32
+nativo-16G r5 direct_randwrite_qd32
+nativo-16G r5 buffered_write_qd1
+nativo-16G r5 buffered_randwrite_qd1
+nativo-16G r5 sync_write_1M
+nativo-16G r5 sync_randwrite_4k
+docker-16G r5 direct_read_qd1
+docker-16G r5 direct_randread_qd1
+docker-16G r5 direct_read_qd32
+docker-16G r5 direct_randread_qd32
+docker-16G r5 buffered_read_frio
+docker-16G r5 buffered_read_segunda
+docker-16G r5 buffered_randread
+docker-16G r5 direct_write_qd1
+docker-16G r5 direct_randwrite_qd1
+docker-16G r5 direct_write_qd32
+docker-16G r5 direct_randwrite_qd32
+docker-16G r5 buffered_write_qd1
+docker-16G r5 buffered_randwrite_qd1
+docker-16G r5 sync_write_1M
+docker-16G r5 sync_randwrite_4k
+nativo-16G r5 iozone_direct_leitura
+nativo-16G r5 iozone_buffered_leitura
+nativo-cmp r0 preparacao
+nativo-cmp r1 cmp_buffered_write
+nativo-cmp r1 cmp_buffered_read
+nativo-cmp r1 cmp_buffered_randread
+nativo-cmp r1 cmp_buffered_randwrite
+nativo-cmp r1 iozone_buffered_012
+nativo-cmp r1 cmp_direct_write
+nativo-cmp r1 cmp_direct_read
+nativo-cmp r1 cmp_direct_randread
+nativo-cmp r1 cmp_direct_randwrite
+nativo-cmp r1 iozone_direct_012
+nativo-cmp r2 cmp_buffered_write
+nativo-cmp r2 cmp_buffered_read
+nativo-cmp r2 cmp_buffered_randread
+nativo-cmp r2 cmp_buffered_randwrite
+nativo-cmp r2 iozone_buffered_012
+nativo-cmp r2 cmp_direct_write
+nativo-cmp r2 cmp_direct_read
+nativo-cmp r2 cmp_direct_randread
+nativo-cmp r2 cmp_direct_randwrite
+nativo-cmp r2 iozone_direct_012
+nativo-cmp r3 cmp_buffered_write
+nativo-cmp r3 cmp_buffered_read
+nativo-cmp r3 cmp_buffered_randread
+nativo-cmp r3 cmp_buffered_randwrite
+nativo-cmp r3 iozone_buffered_012
+nativo-cmp r3 cmp_direct_write
+nativo-cmp r3 cmp_direct_read
+nativo-cmp r3 cmp_direct_randread
+nativo-cmp r3 cmp_direct_randwrite
+nativo-cmp r3 iozone_direct_012
+nativo-cmp r4 cmp_buffered_write
+nativo-cmp r4 cmp_buffered_read
+nativo-cmp r4 cmp_buffered_randread
+nativo-cmp r4 cmp_buffered_randwrite
+nativo-cmp r4 iozone_buffered_012
+nativo-cmp r4 cmp_direct_write
+nativo-cmp r4 cmp_direct_read
+nativo-cmp r4 cmp_direct_randread
+nativo-cmp r4 cmp_direct_randwrite
+nativo-cmp r4 iozone_direct_012
+nativo-cmp r5 cmp_buffered_write
+nativo-cmp r5 cmp_buffered_read
+nativo-cmp r5 cmp_buffered_randread
+nativo-cmp r5 cmp_buffered_randwrite
+nativo-cmp r5 iozone_buffered_012
+nativo-cmp r5 cmp_direct_write
+nativo-cmp r5 cmp_direct_read
+nativo-cmp r5 cmp_direct_randread
+nativo-cmp r5 cmp_direct_randwrite
+nativo-cmp r5 iozone_direct_012
+fase-16
+nativo-64G r0 preparacao
+nativo-64G r1 direct_read_qd1
+nativo-64G r1 direct_randread_qd1
+nativo-64G r1 direct_read_qd32
+nativo-64G r1 direct_randread_qd32
+nativo-64G r1 buffered_read_frio
+nativo-64G r1 buffered_read_segunda
+nativo-64G r1 buffered_randread
+nativo-64G r2 direct_read_qd1
+nativo-64G r2 direct_randread_qd1
+nativo-64G r2 direct_read_qd32
+nativo-64G r2 direct_randread_qd32
+nativo-64G r2 buffered_read_frio
+nativo-64G r2 buffered_read_segunda
+nativo-64G r2 buffered_randread
+nativo-64G r3 direct_read_qd1
+nativo-64G r3 direct_randread_qd1
+nativo-64G r3 direct_read_qd32
+nativo-64G r3 direct_randread_qd32
+nativo-64G r3 buffered_read_frio
+nativo-64G r3 buffered_read_segunda
+nativo-64G r3 buffered_randread
+nativo-64G r4 direct_read_qd1
+nativo-64G r4 direct_randread_qd1
+nativo-64G r4 direct_read_qd32
+nativo-64G r4 direct_randread_qd32
+nativo-64G r4 buffered_read_frio
+nativo-64G r4 buffered_read_segunda
+nativo-64G r4 buffered_randread
+nativo-64G r5 direct_read_qd1
+nativo-64G r5 direct_randread_qd1
+nativo-64G r5 direct_read_qd32
+nativo-64G r5 direct_randread_qd32
+nativo-64G r5 buffered_read_frio
+nativo-64G r5 buffered_read_segunda
+nativo-64G r5 buffered_randread
+fio-64
+nativo-64G r0 preparacao_iozone
+nativo-64G r1 iozone_direct_leitura
+nativo-64G r1 iozone_buffered_leitura
+nativo-64G r2 iozone_direct_leitura
+nativo-64G r2 iozone_buffered_leitura
+nativo-64G r3 iozone_direct_leitura
+nativo-64G r3 iozone_buffered_leitura
+fase-64

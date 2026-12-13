@@ -25,3 +25,4 @@ content.pdf
 *.key
 *.pem
 results/.campanha_d_ficheiros/
+results/validacao/**/carga.log

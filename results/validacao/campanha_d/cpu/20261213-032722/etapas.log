@@ -1,0 +1,6 @@
+2026-12-13T03:27:22+00:00 temp=51C escritos=0GiB cpu volta 1: nativo-limitado docker-2cpu-4g nativo-cpuset docker-cpuset 
+2026-12-13T03:40:27+00:00 temp=52C escritos=1GiB cpu volta 2: docker-2cpu-4g nativo-cpuset docker-cpuset nativo-limitado
+2026-12-13T03:53:31+00:00 temp=50C escritos=1GiB cpu volta 3: nativo-cpuset docker-cpuset nativo-limitado docker-2cpu-4g
+2026-12-13T04:06:35+00:00 temp=53C escritos=2GiB cpu volta 4: docker-cpuset nativo-limitado docker-2cpu-4g nativo-cpuset
+2026-12-13T04:19:39+00:00 temp=52C escritos=2GiB cpu volta 5: nativo-limitado docker-2cpu-4g nativo-cpuset docker-cpuset 
+2026-12-13T04:32:43+00:00 temp=50C escritos=3GiB fim

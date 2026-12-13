@@ -535,6 +535,6 @@ ambiente 2>&1 | anonimizar > "$DESTINO/environment.txt"
 dizer "Orçamento: $(( MAX_MIB / 1024 )) GiB (margem $(( MARGEM_MIB / 1024 ))); já contados: $(( BASE_MIB / 1024 )) GiB"
 for e in "${ETAPAS[@]}"; do "fazer_$e"; done
 # os caminhos pessoais não ficam nos registos
-sed -i "s|$PWD|.|g; s|/home/$USER|~|g" "$DESTINO"/json/* "$DESTINO"/*.saida "$DESTINO"/*.saida.err 2>/dev/null || true
+sed -i "s|$PWD|.|g; s|/home/$USER|~|g" "$DESTINO"/json/* "$DESTINO"/progresso.log "$DESTINO"/*.saida "$DESTINO"/*.saida.err 2>/dev/null || true
 rm -f "$ESTADO/op_atual"
 dizer "Feito. Escritos no disco durante a campanha: $(( $(gasto_mib) / 1024 )) GiB. Resultados em $DESTINO"

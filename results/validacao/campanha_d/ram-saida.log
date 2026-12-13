@@ -1,0 +1,580 @@
+=== r1 nativo-limitado t1
+stress-ng: info:  [121457] setting to a 20 secs run per stressor
+stress-ng: info:  [121457] dispatching hogs: 1 stream
+stress-ng: info:  [121458] stream: using cache size of 24576K
+stress-ng: info:  [121458] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [121458] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [121458] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [121458] stream: memory rate: 19873.84 MB read/sec, 13249.23 MB write/sec, 1736.60 double precision Mflop/sec (instance 0)
+stress-ng: info:  [121457] skipped: 0
+stress-ng: info:  [121457] passed: 1: stream (1)
+stress-ng: info:  [121457] failed: 0
+stress-ng: info:  [121457] metrics untrustworthy: 0
+stress-ng: info:  [121457] successful run completed in 20.02 secs
+### cpu.stat nr_periods 200 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r1 nativo-limitado t2
+stress-ng: info:  [121583] setting to a 20 secs run per stressor
+stress-ng: info:  [121583] dispatching hogs: 2 stream
+stress-ng: info:  [121584] stream: using cache size of 24576K
+stress-ng: info:  [121584] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [121584] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [121584] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [121585] stream: memory rate: 15606.25 MB read/sec, 10404.17 MB write/sec, 1363.70 double precision Mflop/sec (instance 1)
+stress-ng: info:  [121584] stream: memory rate: 15607.77 MB read/sec, 10405.18 MB write/sec, 1363.83 double precision Mflop/sec (instance 0)
+stress-ng: info:  [121583] skipped: 0
+stress-ng: info:  [121583] passed: 2: stream (2)
+stress-ng: info:  [121583] failed: 0
+stress-ng: info:  [121583] metrics untrustworthy: 0
+stress-ng: info:  [121583] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 52 throttled_usec 29730 nr_bursts 0 
+=== r1 docker-2cpu-4g t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 20218.54 MB read/sec, 13479.03 MB write/sec, 1766.72 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 201 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r1 docker-2cpu-4g t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [9] stream: memory rate: 15648.67 MB read/sec, 10432.45 MB write/sec, 1367.40 double precision Mflop/sec (instance 1)
+stress-ng: info:  [8] stream: memory rate: 15658.92 MB read/sec, 10439.28 MB write/sec, 1368.30 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 59 throttled_usec 34736 nr_bursts 0 
+=== r1 nativo-cpuset t1
+stress-ng: info:  [122121] setting to a 20 secs run per stressor
+stress-ng: info:  [122121] dispatching hogs: 1 stream
+stress-ng: info:  [122122] stream: using cache size of 24576K
+stress-ng: info:  [122122] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [122122] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [122122] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [122122] stream: memory rate: 20236.68 MB read/sec, 13491.12 MB write/sec, 1768.31 double precision Mflop/sec (instance 0)
+stress-ng: info:  [122121] skipped: 0
+stress-ng: info:  [122121] passed: 1: stream (1)
+stress-ng: info:  [122121] failed: 0
+stress-ng: info:  [122121] metrics untrustworthy: 0
+stress-ng: info:  [122121] successful run completed in 20.01 secs
+### cpu.stat 
+=== r1 nativo-cpuset t2
+stress-ng: info:  [122246] setting to a 20 secs run per stressor
+stress-ng: info:  [122246] dispatching hogs: 2 stream
+stress-ng: info:  [122247] stream: using cache size of 24576K
+stress-ng: info:  [122247] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [122247] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [122247] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [122248] stream: memory rate: 15611.47 MB read/sec, 10407.64 MB write/sec, 1364.15 double precision Mflop/sec (instance 1)
+stress-ng: info:  [122247] stream: memory rate: 15616.90 MB read/sec, 10411.27 MB write/sec, 1364.63 double precision Mflop/sec (instance 0)
+stress-ng: info:  [122246] skipped: 0
+stress-ng: info:  [122246] passed: 2: stream (2)
+stress-ng: info:  [122246] failed: 0
+stress-ng: info:  [122246] metrics untrustworthy: 0
+stress-ng: info:  [122246] successful run completed in 20.01 secs
+### cpu.stat 
+=== r1 docker-cpuset t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 19805.96 MB read/sec, 13203.97 MB write/sec, 1730.67 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r1 docker-cpuset t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [9] stream: memory rate: 15622.61 MB read/sec, 10415.08 MB write/sec, 1365.12 double precision Mflop/sec (instance 1)
+stress-ng: info:  [8] stream: memory rate: 15616.92 MB read/sec, 10411.28 MB write/sec, 1364.63 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r2 docker-2cpu-4g t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 20258.96 MB read/sec, 13505.97 MB write/sec, 1770.26 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 201 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r2 docker-2cpu-4g t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [8] stream: memory rate: 15713.78 MB read/sec, 10475.86 MB write/sec, 1373.09 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9] stream: memory rate: 15656.14 MB read/sec, 10437.43 MB write/sec, 1368.05 double precision Mflop/sec (instance 1)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 200 nr_throttled 38 throttled_usec 40513 nr_bursts 0 
+=== r2 nativo-cpuset t1
+stress-ng: info:  [123192] setting to a 20 secs run per stressor
+stress-ng: info:  [123192] dispatching hogs: 1 stream
+stress-ng: info:  [123193] stream: using cache size of 24576K
+stress-ng: info:  [123193] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [123193] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [123193] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [123193] stream: memory rate: 20202.04 MB read/sec, 13468.03 MB write/sec, 1765.28 double precision Mflop/sec (instance 0)
+stress-ng: info:  [123192] skipped: 0
+stress-ng: info:  [123192] passed: 1: stream (1)
+stress-ng: info:  [123192] failed: 0
+stress-ng: info:  [123192] metrics untrustworthy: 0
+stress-ng: info:  [123192] successful run completed in 20.02 secs
+### cpu.stat 
+=== r2 nativo-cpuset t2
+stress-ng: info:  [123318] setting to a 20 secs run per stressor
+stress-ng: info:  [123318] dispatching hogs: 2 stream
+stress-ng: info:  [123319] stream: using cache size of 24576K
+stress-ng: info:  [123319] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [123319] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [123319] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [123320] stream: memory rate: 15605.82 MB read/sec, 10403.88 MB write/sec, 1363.66 double precision Mflop/sec (instance 1)
+stress-ng: info:  [123319] stream: memory rate: 15612.24 MB read/sec, 10408.16 MB write/sec, 1364.22 double precision Mflop/sec (instance 0)
+stress-ng: info:  [123318] skipped: 0
+stress-ng: info:  [123318] passed: 2: stream (2)
+stress-ng: info:  [123318] failed: 0
+stress-ng: info:  [123318] metrics untrustworthy: 0
+stress-ng: info:  [123318] successful run completed in 20.01 secs
+### cpu.stat 
+=== r2 docker-cpuset t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 19806.87 MB read/sec, 13204.58 MB write/sec, 1730.75 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r2 docker-cpuset t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [9] stream: memory rate: 15625.47 MB read/sec, 10416.98 MB write/sec, 1365.37 double precision Mflop/sec (instance 1)
+stress-ng: info:  [8] stream: memory rate: 15631.49 MB read/sec, 10420.99 MB write/sec, 1365.90 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r2 nativo-limitado t1
+stress-ng: info:  [123852] setting to a 20 secs run per stressor
+stress-ng: info:  [123852] dispatching hogs: 1 stream
+stress-ng: info:  [123853] stream: using cache size of 24576K
+stress-ng: info:  [123853] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [123853] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [123853] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [123853] stream: memory rate: 20073.44 MB read/sec, 13382.29 MB write/sec, 1754.04 double precision Mflop/sec (instance 0)
+stress-ng: info:  [123852] skipped: 0
+stress-ng: info:  [123852] passed: 1: stream (1)
+stress-ng: info:  [123852] failed: 0
+stress-ng: info:  [123852] metrics untrustworthy: 0
+stress-ng: info:  [123852] successful run completed in 20.02 secs
+### cpu.stat nr_periods 200 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r2 nativo-limitado t2
+stress-ng: info:  [123982] setting to a 20 secs run per stressor
+stress-ng: info:  [123982] dispatching hogs: 2 stream
+stress-ng: info:  [123983] stream: using cache size of 24576K
+stress-ng: info:  [123983] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [123983] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [123983] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [123983] stream: memory rate: 15589.90 MB read/sec, 10393.27 MB write/sec, 1362.27 double precision Mflop/sec (instance 0)
+stress-ng: info:  [123984] stream: memory rate: 15723.08 MB read/sec, 10482.06 MB write/sec, 1373.90 double precision Mflop/sec (instance 1)
+stress-ng: info:  [123982] skipped: 0
+stress-ng: info:  [123982] passed: 2: stream (2)
+stress-ng: info:  [123982] failed: 0
+stress-ng: info:  [123982] metrics untrustworthy: 0
+stress-ng: info:  [123982] successful run completed in 20.01 secs
+### cpu.stat nr_periods 200 nr_throttled 39 throttled_usec 46904 nr_bursts 0 
+=== r3 nativo-cpuset t1
+stress-ng: info:  [124109] setting to a 20 secs run per stressor
+stress-ng: info:  [124109] dispatching hogs: 1 stream
+stress-ng: info:  [124110] stream: using cache size of 24576K
+stress-ng: info:  [124110] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [124110] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [124110] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [124110] stream: memory rate: 20205.67 MB read/sec, 13470.45 MB write/sec, 1765.60 double precision Mflop/sec (instance 0)
+stress-ng: info:  [124109] skipped: 0
+stress-ng: info:  [124109] passed: 1: stream (1)
+stress-ng: info:  [124109] failed: 0
+stress-ng: info:  [124109] metrics untrustworthy: 0
+stress-ng: info:  [124109] successful run completed in 20.02 secs
+### cpu.stat 
+=== r3 nativo-cpuset t2
+stress-ng: info:  [124234] setting to a 20 secs run per stressor
+stress-ng: info:  [124234] dispatching hogs: 2 stream
+stress-ng: info:  [124235] stream: using cache size of 24576K
+stress-ng: info:  [124235] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [124235] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [124235] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [124235] stream: memory rate: 15632.15 MB read/sec, 10421.43 MB write/sec, 1365.96 double precision Mflop/sec (instance 0)
+stress-ng: info:  [124236] stream: memory rate: 15625.46 MB read/sec, 10416.97 MB write/sec, 1365.37 double precision Mflop/sec (instance 1)
+stress-ng: info:  [124234] skipped: 0
+stress-ng: info:  [124234] passed: 2: stream (2)
+stress-ng: info:  [124234] failed: 0
+stress-ng: info:  [124234] metrics untrustworthy: 0
+stress-ng: info:  [124234] successful run completed in 20.01 secs
+### cpu.stat 
+=== r3 docker-cpuset t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 19848.20 MB read/sec, 13232.13 MB write/sec, 1734.36 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r3 docker-cpuset t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [8] stream: memory rate: 15643.02 MB read/sec, 10428.68 MB write/sec, 1366.91 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9] stream: memory rate: 15648.80 MB read/sec, 10432.53 MB write/sec, 1367.41 double precision Mflop/sec (instance 1)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r3 nativo-limitado t1
+stress-ng: info:  [124769] setting to a 20 secs run per stressor
+stress-ng: info:  [124769] dispatching hogs: 1 stream
+stress-ng: info:  [124770] stream: using cache size of 24576K
+stress-ng: info:  [124770] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [124770] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [124770] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [124770] stream: memory rate: 20260.40 MB read/sec, 13506.93 MB write/sec, 1770.38 double precision Mflop/sec (instance 0)
+stress-ng: info:  [124769] skipped: 0
+stress-ng: info:  [124769] passed: 1: stream (1)
+stress-ng: info:  [124769] failed: 0
+stress-ng: info:  [124769] metrics untrustworthy: 0
+stress-ng: info:  [124769] successful run completed in 20.02 secs
+### cpu.stat nr_periods 200 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r3 nativo-limitado t2
+stress-ng: info:  [124897] setting to a 20 secs run per stressor
+stress-ng: info:  [124897] dispatching hogs: 2 stream
+stress-ng: info:  [124898] stream: using cache size of 24576K
+stress-ng: info:  [124898] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [124898] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [124898] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [124898] stream: memory rate: 15621.57 MB read/sec, 10414.38 MB write/sec, 1365.03 double precision Mflop/sec (instance 0)
+stress-ng: info:  [124899] stream: memory rate: 15623.56 MB read/sec, 10415.70 MB write/sec, 1365.21 double precision Mflop/sec (instance 1)
+stress-ng: info:  [124897] skipped: 0
+stress-ng: info:  [124897] passed: 2: stream (2)
+stress-ng: info:  [124897] failed: 0
+stress-ng: info:  [124897] metrics untrustworthy: 0
+stress-ng: info:  [124897] successful run completed in 20.01 secs
+### cpu.stat nr_periods 200 nr_throttled 60 throttled_usec 35313 nr_bursts 0 
+=== r3 docker-2cpu-4g t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 19826.95 MB read/sec, 13217.97 MB write/sec, 1732.51 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 201 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r3 docker-2cpu-4g t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [8] stream: memory rate: 15624.46 MB read/sec, 10416.31 MB write/sec, 1365.29 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9] stream: memory rate: 15614.61 MB read/sec, 10409.74 MB write/sec, 1364.43 double precision Mflop/sec (instance 1)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 45 throttled_usec 45504 nr_bursts 0 
+=== r4 docker-cpuset t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 19844.95 MB read/sec, 13229.97 MB write/sec, 1734.08 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r4 docker-cpuset t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [9] stream: memory rate: 15650.67 MB read/sec, 10433.78 MB write/sec, 1367.58 double precision Mflop/sec (instance 1)
+stress-ng: info:  [8] stream: memory rate: 15645.14 MB read/sec, 10430.09 MB write/sec, 1367.09 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r4 nativo-limitado t1
+stress-ng: info:  [125852] setting to a 20 secs run per stressor
+stress-ng: info:  [125852] dispatching hogs: 1 stream
+stress-ng: info:  [125853] stream: using cache size of 24576K
+stress-ng: info:  [125853] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [125853] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [125853] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [125853] stream: memory rate: 19795.50 MB read/sec, 13197.00 MB write/sec, 1729.76 double precision Mflop/sec (instance 0)
+stress-ng: info:  [125852] skipped: 0
+stress-ng: info:  [125852] passed: 1: stream (1)
+stress-ng: info:  [125852] failed: 0
+stress-ng: info:  [125852] metrics untrustworthy: 0
+stress-ng: info:  [125852] successful run completed in 20.02 secs
+### cpu.stat nr_periods 200 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r4 nativo-limitado t2
+stress-ng: info:  [125980] setting to a 20 secs run per stressor
+stress-ng: info:  [125980] dispatching hogs: 2 stream
+stress-ng: info:  [125981] stream: using cache size of 24576K
+stress-ng: info:  [125981] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [125981] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [125981] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [125982] stream: memory rate: 15631.32 MB read/sec, 10420.88 MB write/sec, 1365.89 double precision Mflop/sec (instance 1)
+stress-ng: info:  [125981] stream: memory rate: 15626.86 MB read/sec, 10417.91 MB write/sec, 1365.50 double precision Mflop/sec (instance 0)
+stress-ng: info:  [125980] skipped: 0
+stress-ng: info:  [125980] passed: 2: stream (2)
+stress-ng: info:  [125980] failed: 0
+stress-ng: info:  [125980] metrics untrustworthy: 0
+stress-ng: info:  [125980] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 53 throttled_usec 28386 nr_bursts 0 
+=== r4 docker-2cpu-4g t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 19833.29 MB read/sec, 13222.19 MB write/sec, 1733.06 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 201 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r4 docker-2cpu-4g t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [8] stream: memory rate: 15672.90 MB read/sec, 10448.60 MB write/sec, 1369.52 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9] stream: memory rate: 15629.20 MB read/sec, 10419.46 MB write/sec, 1365.70 double precision Mflop/sec (instance 1)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 73 throttled_usec 26708 nr_bursts 0 
+=== r4 nativo-cpuset t1
+stress-ng: info:  [126517] setting to a 20 secs run per stressor
+stress-ng: info:  [126517] dispatching hogs: 1 stream
+stress-ng: info:  [126518] stream: using cache size of 24576K
+stress-ng: info:  [126518] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [126518] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [126518] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [126518] stream: memory rate: 19807.31 MB read/sec, 13204.88 MB write/sec, 1730.79 double precision Mflop/sec (instance 0)
+stress-ng: info:  [126517] skipped: 0
+stress-ng: info:  [126517] passed: 1: stream (1)
+stress-ng: info:  [126517] failed: 0
+stress-ng: info:  [126517] metrics untrustworthy: 0
+stress-ng: info:  [126517] successful run completed in 20.02 secs
+### cpu.stat 
+=== r4 nativo-cpuset t2
+stress-ng: info:  [126642] setting to a 20 secs run per stressor
+stress-ng: info:  [126642] dispatching hogs: 2 stream
+stress-ng: info:  [126643] stream: using cache size of 24576K
+stress-ng: info:  [126643] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [126643] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [126643] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [126644] stream: memory rate: 15609.31 MB read/sec, 10406.21 MB write/sec, 1363.96 double precision Mflop/sec (instance 1)
+stress-ng: info:  [126643] stream: memory rate: 15604.14 MB read/sec, 10402.76 MB write/sec, 1363.51 double precision Mflop/sec (instance 0)
+stress-ng: info:  [126642] skipped: 0
+stress-ng: info:  [126642] passed: 2: stream (2)
+stress-ng: info:  [126642] failed: 0
+stress-ng: info:  [126642] metrics untrustworthy: 0
+stress-ng: info:  [126642] successful run completed in 20.01 secs
+### cpu.stat 
+=== r5 nativo-limitado t1
+stress-ng: info:  [126768] setting to a 20 secs run per stressor
+stress-ng: info:  [126768] dispatching hogs: 1 stream
+stress-ng: info:  [126769] stream: using cache size of 24576K
+stress-ng: info:  [126769] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [126769] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [126769] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [126769] stream: memory rate: 19798.60 MB read/sec, 13199.07 MB write/sec, 1730.03 double precision Mflop/sec (instance 0)
+stress-ng: info:  [126768] skipped: 0
+stress-ng: info:  [126768] passed: 1: stream (1)
+stress-ng: info:  [126768] failed: 0
+stress-ng: info:  [126768] metrics untrustworthy: 0
+stress-ng: info:  [126768] successful run completed in 20.02 secs
+### cpu.stat nr_periods 200 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r5 nativo-limitado t2
+stress-ng: info:  [126897] setting to a 20 secs run per stressor
+stress-ng: info:  [126897] dispatching hogs: 2 stream
+stress-ng: info:  [126898] stream: using cache size of 24576K
+stress-ng: info:  [126898] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [126898] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [126898] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [126899] stream: memory rate: 15665.52 MB read/sec, 10443.68 MB write/sec, 1368.87 double precision Mflop/sec (instance 1)
+stress-ng: info:  [126898] stream: memory rate: 15601.85 MB read/sec, 10401.23 MB write/sec, 1363.31 double precision Mflop/sec (instance 0)
+stress-ng: info:  [126897] skipped: 0
+stress-ng: info:  [126897] passed: 2: stream (2)
+stress-ng: info:  [126897] failed: 0
+stress-ng: info:  [126897] metrics untrustworthy: 0
+stress-ng: info:  [126897] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 42 throttled_usec 31384 nr_bursts 0 
+=== r5 docker-2cpu-4g t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 20203.63 MB read/sec, 13469.09 MB write/sec, 1765.42 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 200 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r5 docker-2cpu-4g t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [8] stream: memory rate: 15709.43 MB read/sec, 10472.96 MB write/sec, 1372.71 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9] stream: memory rate: 15618.93 MB read/sec, 10412.62 MB write/sec, 1364.80 double precision Mflop/sec (instance 1)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 201 nr_throttled 52 throttled_usec 36215 nr_bursts 0 
+=== r5 nativo-cpuset t1
+stress-ng: info:  [127434] setting to a 20 secs run per stressor
+stress-ng: info:  [127434] dispatching hogs: 1 stream
+stress-ng: info:  [127435] stream: using cache size of 24576K
+stress-ng: info:  [127435] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [127435] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [127435] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [127435] stream: memory rate: 20194.06 MB read/sec, 13462.71 MB write/sec, 1764.58 double precision Mflop/sec (instance 0)
+stress-ng: info:  [127434] skipped: 0
+stress-ng: info:  [127434] passed: 1: stream (1)
+stress-ng: info:  [127434] failed: 0
+stress-ng: info:  [127434] metrics untrustworthy: 0
+stress-ng: info:  [127434] successful run completed in 20.02 secs
+### cpu.stat 
+=== r5 nativo-cpuset t2
+stress-ng: info:  [127559] setting to a 20 secs run per stressor
+stress-ng: info:  [127559] dispatching hogs: 2 stream
+stress-ng: info:  [127560] stream: using cache size of 24576K
+stress-ng: info:  [127560] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [127560] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [127560] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [127561] stream: memory rate: 15601.84 MB read/sec, 10401.23 MB write/sec, 1363.31 double precision Mflop/sec (instance 1)
+stress-ng: info:  [127560] stream: memory rate: 15608.11 MB read/sec, 10405.40 MB write/sec, 1363.86 double precision Mflop/sec (instance 0)
+stress-ng: info:  [127559] skipped: 0
+stress-ng: info:  [127559] passed: 2: stream (2)
+stress-ng: info:  [127559] failed: 0
+stress-ng: info:  [127559] metrics untrustworthy: 0
+stress-ng: info:  [127559] successful run completed in 20.01 secs
+### cpu.stat 
+=== r5 docker-cpuset t1
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 1 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 73728K per stream instance
+stress-ng: info:  [8] stream: memory rate: 20218.14 MB read/sec, 13478.76 MB write/sec, 1766.69 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 1: stream (1)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.02 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+=== r5 docker-cpuset t2
+stress-ng: info:  [7] setting to a 20 secs run per stressor
+stress-ng: info:  [7] dispatching hogs: 2 stream
+stress-ng: info:  [8] stream: using cache size of 24576K
+stress-ng: info:  [8] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8] stream: using 3 cache sized buffers for stream operations, total 36864K per stream instance
+stress-ng: info:  [8] stream: memory rate: 15627.65 MB read/sec, 10418.43 MB write/sec, 1365.56 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9] stream: memory rate: 15622.00 MB read/sec, 10414.67 MB write/sec, 1365.07 double precision Mflop/sec (instance 1)
+stress-ng: info:  [7] skipped: 0
+stress-ng: info:  [7] passed: 2: stream (2)
+stress-ng: info:  [7] failed: 0
+stress-ng: info:  [7] metrics untrustworthy: 0
+stress-ng: info:  [7] successful run completed in 20.01 secs
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 

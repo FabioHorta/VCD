@@ -1,0 +1,18 @@
+### LABEL=p1-nativo-cpuset date=2026-12-13T04:16:23+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_memory.max=max
+### cpus_allowed=1,3
+### threads_por_core=0,5
+### cpus_usados=cpu1:nucleo=8:max_kHz=4800000 cpu3:nucleo=12:max_kHz=4800000 
+### fs=ext4 /dev/sda3
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 04:16:24
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t1_evps,1490.56,ev/s
+### cpu_2_threads rep 1 04:17:29
+RESULT,p1-nativo-cpuset,1,projeto1,cpu_t2_evps,2986.06,ev/s
+### memoria rep 1 04:18:34
+RESULT,p1-nativo-cpuset,1,projeto1,mem_MiBps,10394.04,MiB/s
+### rep 1 04:19:39
+### cpu.stat 
+### done 2026-12-13T04:19:39+00:00
