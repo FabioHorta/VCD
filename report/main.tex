@@ -35,13 +35,13 @@ Os containers Linux partilham o kernel do anfitrião. Cada máquina virtual (VM)
 \subsection{Containers e Docker}
 O Docker Engine executa processos a partir de imagens em camadas. Os \emph{namespaces} separam recursos como processos e interfaces de rede. Os \emph{cgroups} permitem limitar o tempo de CPU, a memória e o acesso ao disco~\cite{docker}.
 
-A camada gravável do OverlayFS recebe as alterações de cada container. A primeira alteração de um ficheiro da imagem pode exigir a sua cópia para essa camada (\emph{copy-up}). Um volume gerido pelo Docker ou um \emph{bind mount} de uma pasta do anfitrião permite conservar dados após a remoção do container~\cite{storage}. Na rede \emph{bridge}, interfaces virtuais ligam o container a uma ponte Linux. No modo \emph{host}, o container partilha a pilha de rede do anfitrião.
+A camada gravável do OverlayFS recebe as alterações de cada container. A primeira alteração de um ficheiro da imagem pode exigir a sua cópia para essa camada (\emph{copy-up}). Um volume gerido pelo Docker ou um \emph{bind mount} de uma pasta do anfitrião permite conservar dados após a extração do container~\cite{storage}. Na rede \emph{bridge}, interfaces virtuais ligam o container a uma ponte Linux. No modo \emph{host}, o container partilha a pilha de rede do anfitrião.
 
-\subsection{Hipervisores}
-Na classificação de Louro~\cite[cap.~2]{louro2018}, os hipervisores de tipo~1 operam diretamente sobre o hardware (Hyper-V, KVM e Proxmox VE), enquanto os de tipo~2 dependem de um sistema anfitrião (VMware Workstation, VirtualBox e QEMU sem aceleração KVM). Usámos QEMU com aceleração KVM para alojar os novos nós virtuais.
+\subsection{Hypervisors}
+Na classificação de Louro~\cite[cap.~2]{louro2018}, os hypervisors de tipo~1 operam diretamente sobre o hardware (Hyper-V, KVM e Proxmox VE), enquanto os de tipo~2 dependem de um sistema anfitrião (VMware Workstation, VirtualBox e QEMU sem aceleração KVM). Usámos QEMU com aceleração KVM para alojar os novos nós virtuais.
 
 \subsection{Segurança}
-Uma falha no kernel partilhado pode afetar vários containers. Nas VMs, uma falha no kernel convidado tende a ficar confinada à VM, mas o hipervisor e os controladores também podem expor o anfitrião~\cite[sec.~2.9]{louro2018}. Limites de recursos podem conter a exaustão. Reservámos a análise experimental ao desempenho, sem testar segurança.
+Uma falha no kernel partilhado pode afetar vários containers. Nas VMs, uma falha no kernel convidado tende a ficar confinada à VM, mas o hypervisor e os controladores também podem expor o anfitrião~\cite[sec.~2.9]{louro2018}. Limites de recursos podem conter a exaustão. Reservámos a análise experimental ao desempenho, sem testar a segurança.
 
 \subsection{Containers na cloud}
 O Azure Container Instances (ACI) executa grupos de containers com recursos definidos pelo utilizador~\cite{aci}. O custo depende dos recursos pedidos e da duração~\cite{price}.
@@ -374,7 +374,7 @@ Limite & Resultado \\ \midrule
 Na Tabela~\ref{tab:limites}, o débito cresceu aproximadamente com a quota de CPU. Em contenção, os pesos de 1024 e 512 produziram uma razão de utilização de 2,09 para 1. Com limite de 512~MiB e sem swap, a tentativa de alocar 640~MiB originou em média 218 terminações por falta de memória por execução (145--255 em três repetições). O limite de processos reduziu o débito de criação para 18\% da referência. As taxas de leitura e escrita ficaram próximas dos limites de 50 e 200~MiB/s.
 
 \subsection{Arranque e densidade}
-Com as imagens em cache, medimos 20 ciclos completos de criação, execução de \texttt{true} e remoção. A média foi de 232~ms com Alpine e 228~ms com \texttt{vcd-bench}. O tempo exclui a transferência inicial da imagem.
+Com as imagens em cache, medimos 20 ciclos completos de criação, execução de \texttt{true} e extração. A média foi de 232~ms com Alpine e 228~ms com \texttt{vcd-bench}. O tempo exclui a transferência inicial da imagem.
 
 Na Tabela~\ref{tab:densidade}, cada dimensão foi medida uma vez. Com 100 containers Alpine em repouso, observámos 4,6~MiB por instância e 14,83~s de arranque total. A memória média por instância diminuiu com a dimensão do grupo, o que é compatível com a partilha de custos fixos. A memória observada em repouso não é diretamente comparável com os 4~GB configurados nas VMs.
 
@@ -529,6 +529,7 @@ Como trabalho futuro, propomos repetir a migração entre máquinas físicas e m
 \bibitem{install} Docker, \emph{Install Docker Engine on Ubuntu}, \url{https://docs.docker.com/engine/install/ubuntu/}.
 \bibitem{post} Docker, \emph{Linux post-installation steps for Docker Engine}, \url{https://docs.docker.com/engine/install/linux-postinstall/}.
 \bibitem{swarm} Docker, \emph{Drain a node on the swarm}, \url{https://docs.docker.com/engine/swarm/swarm-tutorial/drain-node/}.
+\bibitem{github} Link do GitHub \url{https://github.com/FabioHorta/VCD}.
 \end{thebibliography}
 
 \end{document}
