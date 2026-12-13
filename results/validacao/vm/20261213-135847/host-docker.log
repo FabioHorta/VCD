@@ -1,0 +1,155 @@
+### LABEL=host-docker date=2026-12-13T14:10:06+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 1 14:10:07
+RESULT,host-docker,1,projeto1,cpu_t1_evps,1483.77,ev/s
+### cpu_2_threads rep 1 14:11:12
+RESULT,host-docker,1,projeto1,cpu_t2_evps,2972.41,ev/s
+### memoria rep 1 14:12:17
+RESULT,host-docker,1,projeto1,mem_MiBps,9976.80,MiB/s
+### disco_leitura rep 1 14:13:22
+RESULT,host-docker,1,projeto1,disk_read_MiBps,684.1552639007568,MiB/s
+RESULT,host-docker,1,projeto1,disk_read_lat_ms,1.460861997881,ms
+### rep 1 14:14:28
+### cpu.stat nr_periods 2420 nr_throttled 388 throttled_usec 185405 nr_bursts 0 
+### done 2026-12-13T14:14:28+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,host-docker,1,ram,int_copy_MBps,30343.1,MB/s
+RESULT,host-docker,1,ram,int_scale_MBps,29801.7,MB/s
+RESULT,host-docker,1,ram,int_add_MBps,36871.2,MB/s
+RESULT,host-docker,1,ram,int_triad_MBps,36143.6,MB/s
+RESULT,host-docker,1,ram,float_copy_MBps,30313.9,MB/s
+RESULT,host-docker,1,ram,float_scale_MBps,30204.1,MB/s
+RESULT,host-docker,1,ram,float_add_MBps,37031.0,MB/s
+RESULT,host-docker,1,ram,float_triad_MBps,36890.7,MB/s
+### LABEL=host-docker date=2026-12-13T14:20:07+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 2 14:20:08
+RESULT,host-docker,2,projeto1,cpu_t1_evps,1484.82,ev/s
+### cpu_2_threads rep 2 14:21:13
+RESULT,host-docker,2,projeto1,cpu_t2_evps,2963.51,ev/s
+### memoria rep 2 14:22:18
+RESULT,host-docker,2,projeto1,mem_MiBps,9020.60,MiB/s
+### disco_leitura rep 2 14:23:23
+RESULT,host-docker,2,projeto1,disk_read_MiBps,683.4552755355835,MiB/s
+RESULT,host-docker,2,projeto1,disk_read_lat_ms,1.462364175088,ms
+### rep 2 14:24:28
+### cpu.stat nr_periods 2421 nr_throttled 321 throttled_usec 274036 nr_bursts 0 
+### done 2026-12-13T14:24:28+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,host-docker,2,ram,int_copy_MBps,30202.5,MB/s
+RESULT,host-docker,2,ram,int_scale_MBps,29807.2,MB/s
+RESULT,host-docker,2,ram,int_add_MBps,36693.9,MB/s
+RESULT,host-docker,2,ram,int_triad_MBps,36042.3,MB/s
+RESULT,host-docker,2,ram,float_copy_MBps,30244.5,MB/s
+RESULT,host-docker,2,ram,float_scale_MBps,29966.4,MB/s
+RESULT,host-docker,2,ram,float_add_MBps,37069.0,MB/s
+RESULT,host-docker,2,ram,float_triad_MBps,36600.2,MB/s
+### LABEL=host-docker date=2026-12-13T14:30:07+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 3 14:30:07
+RESULT,host-docker,3,projeto1,cpu_t1_evps,1484,ev/s
+### cpu_2_threads rep 3 14:31:12
+RESULT,host-docker,3,projeto1,cpu_t2_evps,2975.53,ev/s
+### memoria rep 3 14:32:17
+RESULT,host-docker,3,projeto1,mem_MiBps,9331.81,MiB/s
+### disco_leitura rep 3 14:33:22
+RESULT,host-docker,3,projeto1,disk_read_MiBps,679.1720132827759,MiB/s
+RESULT,host-docker,3,projeto1,disk_read_lat_ms,1.471616364874,ms
+### rep 3 14:34:28
+### cpu.stat nr_periods 2420 nr_throttled 308 throttled_usec 248637 nr_bursts 0 
+### done 2026-12-13T14:34:28+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,host-docker,3,ram,int_copy_MBps,29538.7,MB/s
+RESULT,host-docker,3,ram,int_scale_MBps,29796.2,MB/s
+RESULT,host-docker,3,ram,int_add_MBps,36840.7,MB/s
+RESULT,host-docker,3,ram,int_triad_MBps,35337.4,MB/s
+RESULT,host-docker,3,ram,float_copy_MBps,29492.9,MB/s
+RESULT,host-docker,3,ram,float_scale_MBps,29267.4,MB/s
+RESULT,host-docker,3,ram,float_add_MBps,35943.5,MB/s
+RESULT,host-docker,3,ram,float_triad_MBps,35655.8,MB/s
+### LABEL=host-docker date=2026-12-13T14:54:31+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 4 14:54:32
+RESULT,host-docker,4,projeto1,cpu_t1_evps,1480.53,ev/s
+### cpu_2_threads rep 4 14:55:37
+RESULT,host-docker,4,projeto1,cpu_t2_evps,2956.28,ev/s
+### memoria rep 4 14:56:42
+RESULT,host-docker,4,projeto1,mem_MiBps,10244.05,MiB/s
+### disco_leitura rep 4 14:57:47
+RESULT,host-docker,4,projeto1,disk_read_MiBps,679.9386672973633,MiB/s
+RESULT,host-docker,4,projeto1,disk_read_lat_ms,1.469749064907,ms
+### rep 4 14:58:52
+### cpu.stat nr_periods 2420 nr_throttled 17 throttled_usec 10236 nr_bursts 0 
+### done 2026-12-13T14:58:52+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,host-docker,4,ram,int_copy_MBps,30252.5,MB/s
+RESULT,host-docker,4,ram,int_scale_MBps,29587.7,MB/s
+RESULT,host-docker,4,ram,int_add_MBps,37001.2,MB/s
+RESULT,host-docker,4,ram,int_triad_MBps,35629.0,MB/s
+RESULT,host-docker,4,ram,float_copy_MBps,29960.0,MB/s
+RESULT,host-docker,4,ram,float_scale_MBps,29730.6,MB/s
+RESULT,host-docker,4,ram,float_add_MBps,36769.8,MB/s
+RESULT,host-docker,4,ram,float_triad_MBps,36875.3,MB/s
+### LABEL=host-docker date=2026-12-13T15:03:19+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=31728072
+### cgroup_cpu.max=200000 100000
+### cgroup_memory.max=4294967296
+### cgroup_cpuset=0-21
+### cpus_allowed=0-21
+### threads_por_core=0,5
+### fs=overlay overlay
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=iperf 3.20 (cJSON 1.7.15)
+### cpu_1_thread rep 5 15:03:20
+RESULT,host-docker,5,projeto1,cpu_t1_evps,1486.8,ev/s
+### cpu_2_threads rep 5 15:04:25
+RESULT,host-docker,5,projeto1,cpu_t2_evps,2962.21,ev/s
+### memoria rep 5 15:05:30
+RESULT,host-docker,5,projeto1,mem_MiBps,10199.25,MiB/s
+### disco_leitura rep 5 15:06:35
+RESULT,host-docker,5,projeto1,disk_read_MiBps,678.1273956298828,MiB/s
+RESULT,host-docker,5,projeto1,disk_read_lat_ms,1.473708941606,ms
+### rep 5 15:07:41
+### cpu.stat nr_periods 2418 nr_throttled 279 throttled_usec 324460 nr_bursts 0 
+### done 2026-12-13T15:07:41+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,host-docker,5,ram,int_copy_MBps,30364.1,MB/s
+RESULT,host-docker,5,ram,int_scale_MBps,29816.4,MB/s
+RESULT,host-docker,5,ram,int_add_MBps,37134.0,MB/s
+RESULT,host-docker,5,ram,int_triad_MBps,35899.5,MB/s
+RESULT,host-docker,5,ram,float_copy_MBps,30401.3,MB/s
+RESULT,host-docker,5,ram,float_scale_MBps,29921.9,MB/s
+RESULT,host-docker,5,ram,float_add_MBps,36996.2,MB/s
+RESULT,host-docker,5,ram,float_triad_MBps,36963.1,MB/s

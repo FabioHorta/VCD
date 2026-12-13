@@ -1,0 +1,2 @@
+name,seconds,vcpu,gb,cost_usd_run,cost_usd_hour
+aci-ram-2cpu-4g,69,2,4,0.00218,0.1136

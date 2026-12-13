@@ -1,0 +1,2 @@
+name,seconds,vcpu,gb,cost_usd_run,cost_usd_hour
+aci-iozone-2cpu-4g,663,2,4,0.02093,0.1136

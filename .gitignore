@@ -26,3 +26,4 @@ content.pdf
 *.pem
 results/.campanha_d_ficheiros/
 results/validacao/**/carga.log
+results/.vm/

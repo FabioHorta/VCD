@@ -170,7 +170,7 @@ class CampanhaD(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=RAIZ / "results") as d:
             p = self.correr(f'ESTADO={d}; INICIO=$(setores); vigiar -1 {d}/saida fio --name=t --filename={d}/f '
                             '--size=400M --rw=write --bs=1M --direct=1 --rate=20m; echo NAO_PARADO',
-                            MAX_MIB="40", MARGEM_MIB="0")
+                            MAX_MIB="40", MARGEM_MIB="0", DESTINO=d)   # não escrever no registo real
             self.assertIn("operação interrompida", p.stderr)
             self.assertNotIn("NAO_PARADO", p.stdout)
             self.assertLess(int((Path(d) / "escrito_MiB").read_text()), 400)

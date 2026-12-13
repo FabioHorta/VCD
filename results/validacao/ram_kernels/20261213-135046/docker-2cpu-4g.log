@@ -1,0 +1,45 @@
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,docker-2cpu-4g,1,ram,int_copy_MBps,30092.7,MB/s
+RESULT,docker-2cpu-4g,1,ram,int_scale_MBps,29637.7,MB/s
+RESULT,docker-2cpu-4g,1,ram,int_add_MBps,37078.9,MB/s
+RESULT,docker-2cpu-4g,1,ram,int_triad_MBps,35806.7,MB/s
+RESULT,docker-2cpu-4g,1,ram,float_copy_MBps,30142.2,MB/s
+RESULT,docker-2cpu-4g,1,ram,float_scale_MBps,29740.5,MB/s
+RESULT,docker-2cpu-4g,1,ram,float_add_MBps,36410.2,MB/s
+RESULT,docker-2cpu-4g,1,ram,float_triad_MBps,36911.9,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,docker-2cpu-4g,2,ram,int_copy_MBps,30077.3,MB/s
+RESULT,docker-2cpu-4g,2,ram,int_scale_MBps,29760.2,MB/s
+RESULT,docker-2cpu-4g,2,ram,int_add_MBps,36799.8,MB/s
+RESULT,docker-2cpu-4g,2,ram,int_triad_MBps,35968.1,MB/s
+RESULT,docker-2cpu-4g,2,ram,float_copy_MBps,30121.5,MB/s
+RESULT,docker-2cpu-4g,2,ram,float_scale_MBps,29918.3,MB/s
+RESULT,docker-2cpu-4g,2,ram,float_add_MBps,36713.6,MB/s
+RESULT,docker-2cpu-4g,2,ram,float_triad_MBps,36768.9,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,docker-2cpu-4g,3,ram,int_copy_MBps,27726.7,MB/s
+RESULT,docker-2cpu-4g,3,ram,int_scale_MBps,27743.0,MB/s
+RESULT,docker-2cpu-4g,3,ram,int_add_MBps,34401.8,MB/s
+RESULT,docker-2cpu-4g,3,ram,int_triad_MBps,34345.5,MB/s
+RESULT,docker-2cpu-4g,3,ram,float_copy_MBps,28785.9,MB/s
+RESULT,docker-2cpu-4g,3,ram,float_scale_MBps,27963.2,MB/s
+RESULT,docker-2cpu-4g,3,ram,float_add_MBps,34878.6,MB/s
+RESULT,docker-2cpu-4g,3,ram,float_triad_MBps,34892.4,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,docker-2cpu-4g,4,ram,int_copy_MBps,29944.8,MB/s
+RESULT,docker-2cpu-4g,4,ram,int_scale_MBps,29232.3,MB/s
+RESULT,docker-2cpu-4g,4,ram,int_add_MBps,35625.9,MB/s
+RESULT,docker-2cpu-4g,4,ram,int_triad_MBps,35955.4,MB/s
+RESULT,docker-2cpu-4g,4,ram,float_copy_MBps,29662.6,MB/s
+RESULT,docker-2cpu-4g,4,ram,float_scale_MBps,29933.0,MB/s
+RESULT,docker-2cpu-4g,4,ram,float_add_MBps,36810.5,MB/s
+RESULT,docker-2cpu-4g,4,ram,float_triad_MBps,36574.1,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,docker-2cpu-4g,5,ram,int_copy_MBps,30170.3,MB/s
+RESULT,docker-2cpu-4g,5,ram,int_scale_MBps,29698.0,MB/s
+RESULT,docker-2cpu-4g,5,ram,int_add_MBps,36894.5,MB/s
+RESULT,docker-2cpu-4g,5,ram,int_triad_MBps,35963.2,MB/s
+RESULT,docker-2cpu-4g,5,ram,float_copy_MBps,30114.1,MB/s
+RESULT,docker-2cpu-4g,5,ram,float_scale_MBps,29868.1,MB/s
+RESULT,docker-2cpu-4g,5,ram,float_add_MBps,36814.2,MB/s
+RESULT,docker-2cpu-4g,5,ram,float_triad_MBps,36783.2,MB/s

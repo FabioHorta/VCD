@@ -1,0 +1,20 @@
+2026-12-13T13:38:42+00:00 r1 nativo direct temp=48000 load=0.39 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:39:19+00:00 r1 nativo buffered temp=40000 load=0.42 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:39:54+00:00 r1 docker direct temp=37050 load=0.23 iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:40:31+00:00 r1 docker buffered temp=36050 load=0.45 iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:41:05+00:00 r2 docker direct temp=36050 load=0.41 iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:41:42+00:00 r2 docker buffered temp=35050 load=0.34 iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:42:17+00:00 r2 nativo direct temp=35000 load=0.19 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:42:54+00:00 r2 nativo buffered temp=35000 load=0.27 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:43:28+00:00 r3 nativo direct temp=35000 load=0.15 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:44:05+00:00 r3 nativo buffered temp=35000 load=0.28 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:44:40+00:00 r3 docker direct temp=37050 load=0.16 iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:45:17+00:00 r3 docker buffered temp=34050 load=0.20 iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:45:51+00:00 r4 docker direct temp=37000 load=0.12 iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:46:28+00:00 r4 docker buffered temp=35000 load=0.15 iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:47:03+00:00 r4 nativo direct temp=34050 load=0.38 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:47:40+00:00 r4 nativo buffered temp=36000 load=0.29 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:48:14+00:00 r5 nativo direct temp=34050 load=0.16 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:48:51+00:00 r5 nativo buffered temp=34050 load=0.33 ./tools/iozone/usr/bin/iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F ./results/.iozone_ops.E8HUl8/a ./results/.iozone_ops.E8HUl8/b
+2026-12-13T13:49:25+00:00 r5 docker direct temp=34050 load=0.38 iozone -t 2 -s 256m -r 1m -e -c -I -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b
+2026-12-13T13:50:02+00:00 r5 docker buffered temp=37000 load=0.58 iozone -t 2 -s 256m -r 1m -e -c -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -F /data/a /data/b

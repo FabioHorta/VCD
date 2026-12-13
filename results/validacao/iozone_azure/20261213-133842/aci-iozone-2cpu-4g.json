@@ -1,0 +1,102 @@
+{
+  "confidentialComputeProperties": null,
+  "containerGroupProfile": null,
+  "containers": [
+    {
+      "command": [
+        "/bin/bash",
+        "-c",
+        "echo $S | base64 -d | bash"
+      ],
+      "configMap": {
+        "keyValuePairs": {}
+      },
+      "environmentVariables": [
+        {
+          "name": "S",
+          "secureValue": null,
+          "value": "ZXhwb3J0IExDX0FMTD1DIERFQklBTl9GUk9OVEVORD1ub25pbnRlcmFjdGl2ZQphcHQtZ2V0IHVwZGF0ZSAtcXEgPi9kZXYvbnVsbCAmJiBhcHQtZ2V0IGluc3RhbGwgLXkgLXFxIGlvem9uZTMgPi9kZXYvbnVsbCB8fCB7IGVjaG8gIkVSUk86IGluc3RhbGFyIGlvem9uZTMiOyBleGl0IDE7IH0KZWNobyAiIyMjIGtlcm5lbD0kKHVuYW1lIC1yKSBjcHU9JChncmVwIC1tMSAnbW9kZWwgbmFtZScgL3Byb2MvY3B1aW5mbyB8IGN1dCAtZDogLWYyKSBucHJvYz0kKG5wcm9jKSIKbWtkaXIgLXAgL2RhdGEKZm9yIHIgaW4gJChzZXEgNSk7IGRvCiAgZm9yIG1vZG8gaW4gZGlyZWN0IGJ1ZmZlcmVkOyBkbwogICAgZXh0cmE9OyBbICRtb2RvID0gZGlyZWN0IF0gJiYgZXh0cmE9LUkKICAgIGNtZD0iaW96b25lIC10IDIgLXMgMjU2bSAtciAxbSAtZSAtYyAkZXh0cmEgLWkgMCAtaSAxIC1pIDIgLWkgMyAtaSA1IC1pIDggLUYgL2RhdGEvYSAvZGF0YS9iIgogICAgZWNobyAiPT09IHIkciAkbW9kbyAkY21kIgogICAgJGNtZCAyPiYxCiAgZG9uZQpkb25lCmVjaG8gIj09PSBmaW0iCg=="
+        }
+      ],
+      "image": "docker.io/fabiohorta10/vcd-bench:1.1",
+      "instanceView": {
+        "currentState": {
+          "detailStatus": "Completed",
+          "exitCode": 0,
+          "finishTime": "2026-12-13T13:49:29.547000+00:00",
+          "startTime": "2026-12-13T13:39:19.740000+00:00",
+          "state": "Terminated"
+        },
+        "events": [
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:38:51+00:00",
+            "lastTimestamp": "2026-12-13T13:38:51+00:00",
+            "message": "pulling image \"docker.io/fabiohorta10/vcd-bench@sha256:2f6f9dc51753f1a38b587b55bffcee0a3bce199f66aa06f88fcbb2f0fcf6e930\"",
+            "name": "Pulling",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:39:06+00:00",
+            "lastTimestamp": "2026-12-13T13:39:06+00:00",
+            "message": "Successfully pulled image \"docker.io/fabiohorta10/vcd-bench@sha256:2f6f9dc51753f1a38b587b55bffcee0a3bce199f66aa06f88fcbb2f0fcf6e930\"",
+            "name": "Pulled",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:39:19+00:00",
+            "lastTimestamp": "2026-12-13T13:39:19+00:00",
+            "message": "Started container",
+            "name": "Started",
+            "type": "Normal"
+          }
+        ],
+        "previousState": null,
+        "restartCount": 0
+      },
+      "livenessProbe": null,
+      "name": "aci-iozone-2cpu-4g",
+      "ports": [],
+      "readinessProbe": null,
+      "resources": {
+        "limits": null,
+        "requests": {
+          "cpu": 2.0,
+          "gpu": null,
+          "memoryInGb": 4.0
+        }
+      },
+      "securityContext": null,
+      "volumeMounts": null
+    }
+  ],
+  "diagnostics": null,
+  "dnsConfig": null,
+  "encryptionProperties": null,
+  "extensions": null,
+  "id": "/subscriptions/<removida>/resourceGroups/vcd-rg/providers/Microsoft.ContainerInstance/containerGroups/aci-iozone-2cpu-4g",
+  "identity": null,
+  "imageRegistryCredentials": null,
+  "initContainers": [],
+  "instanceView": {
+    "events": [],
+    "state": "Succeeded"
+  },
+  "isCreatedFromStandbyPool": false,
+  "location": "spaincentral",
+  "name": "aci-iozone-2cpu-4g",
+  "osType": "Linux",
+  "priority": null,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "vcd-rg",
+  "restartPolicy": "Never",
+  "sku": "Standard",
+  "standbyPoolProfile": null,
+  "subnetIds": null,
+  "tags": {},
+  "type": "Microsoft.ContainerInstance/containerGroups",
+  "volumes": null,
+  "zones": null
+}

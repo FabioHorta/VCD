@@ -1,0 +1,209 @@
+### LABEL=vm-nativo date=2026-12-13T13:58:48+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=4004524
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### cpus_allowed=0-1
+### threads_por_core=0
+### cpus_usados=cpu0:nucleo=0:max_kHz= cpu1:nucleo=1:max_kHz= 
+### fs=ext4 /dev/vda1
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=
+### cpu_1_thread rep 1 13:58:49
+RESULT,vm-nativo,1,projeto1,cpu_t1_evps,1482.41,ev/s
+### cpu_2_threads rep 1 13:59:54
+RESULT,vm-nativo,1,projeto1,cpu_t2_evps,2969.89,ev/s
+### memoria rep 1 14:00:59
+RESULT,vm-nativo,1,projeto1,mem_MiBps,8834.85,MiB/s
+### disco_leitura rep 1 14:02:04
+RESULT,vm-nativo,1,projeto1,disk_read_MiBps,640.022665977478,MiB/s
+RESULT,vm-nativo,1,projeto1,disk_read_lat_ms,1.561539783761,ms
+### rep 1 14:03:09
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T14:03:09+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,vm-nativo,1,ram,int_copy_MBps,30177.7,MB/s
+RESULT,vm-nativo,1,ram,int_scale_MBps,29648.1,MB/s
+RESULT,vm-nativo,1,ram,int_add_MBps,36785.0,MB/s
+RESULT,vm-nativo,1,ram,int_triad_MBps,35666.4,MB/s
+RESULT,vm-nativo,1,ram,float_copy_MBps,30203.9,MB/s
+RESULT,vm-nativo,1,ram,float_scale_MBps,30040.3,MB/s
+RESULT,vm-nativo,1,ram,float_add_MBps,36653.9,MB/s
+RESULT,vm-nativo,1,ram,float_triad_MBps,36643.3,MB/s
+RESULT,vm-nativo,1,storage,iozone_direct_initial_writers_kBps,805450.12,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_rewriters_kBps,950629.81,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_readers_kBps,1010760.66,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_re_readers_kBps,1032941.25,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_reverse_readers_kBps,1014731.06,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_stride_readers_kBps,1014692.34,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_random_readers_kBps,1013741.56,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_mixed_workload_kBps,995870.47,kB/s
+RESULT,vm-nativo,1,storage,iozone_direct_random_writers_kBps,469507.27,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_initial_writers_kBps,874763.19,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_rewriters_kBps,918444.56,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_readers_kBps,14053741.00,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_re_readers_kBps,14603910.00,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_reverse_readers_kBps,22339518.00,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_stride_readers_kBps,22087350.00,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_random_readers_kBps,21951531.00,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_mixed_workload_kBps,11275484.31,kB/s
+RESULT,vm-nativo,1,storage,iozone_buffered_random_writers_kBps,916143.69,kB/s
+### LABEL=vm-nativo date=2026-12-13T14:24:31+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=4004524
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### cpus_allowed=0-1
+### threads_por_core=0
+### cpus_usados=cpu0:nucleo=0:max_kHz= cpu1:nucleo=1:max_kHz= 
+### fs=ext4 /dev/vda1
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=
+### cpu_1_thread rep 2 14:24:32
+RESULT,vm-nativo,2,projeto1,cpu_t1_evps,1484.55,ev/s
+### cpu_2_threads rep 2 14:25:37
+RESULT,vm-nativo,2,projeto1,cpu_t2_evps,2977.67,ev/s
+### memoria rep 2 14:26:42
+RESULT,vm-nativo,2,projeto1,mem_MiBps,8945.22,MiB/s
+### disco_leitura rep 2 14:27:47
+RESULT,vm-nativo,2,projeto1,disk_read_MiBps,648.0783967971802,MiB/s
+RESULT,vm-nativo,2,projeto1,disk_read_lat_ms,1.542105331096,ms
+### rep 2 14:28:52
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T14:28:52+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,vm-nativo,2,ram,int_copy_MBps,30207.9,MB/s
+RESULT,vm-nativo,2,ram,int_scale_MBps,29764.3,MB/s
+RESULT,vm-nativo,2,ram,int_add_MBps,36745.6,MB/s
+RESULT,vm-nativo,2,ram,int_triad_MBps,35888.6,MB/s
+RESULT,vm-nativo,2,ram,float_copy_MBps,30264.5,MB/s
+RESULT,vm-nativo,2,ram,float_scale_MBps,30062.6,MB/s
+RESULT,vm-nativo,2,ram,float_add_MBps,36734.3,MB/s
+RESULT,vm-nativo,2,ram,float_triad_MBps,36507.6,MB/s
+RESULT,vm-nativo,2,storage,iozone_direct_initial_writers_kBps,791239.31,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_rewriters_kBps,946597.84,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_readers_kBps,1013479.09,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_re_readers_kBps,1014908.34,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_reverse_readers_kBps,1014071.72,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_stride_readers_kBps,1037745.47,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_random_readers_kBps,1013902.75,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_mixed_workload_kBps,854092.22,kB/s
+RESULT,vm-nativo,2,storage,iozone_direct_random_writers_kBps,946536.44,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_initial_writers_kBps,878694.03,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_rewriters_kBps,938162.78,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_readers_kBps,13239111.00,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_re_readers_kBps,14854821.50,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_reverse_readers_kBps,22307183.00,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_stride_readers_kBps,21602471.00,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_random_readers_kBps,22375004.00,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_mixed_workload_kBps,11349396.50,kB/s
+RESULT,vm-nativo,2,storage,iozone_buffered_random_writers_kBps,903807.31,kB/s
+### LABEL=vm-nativo date=2026-12-13T14:34:31+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=4004524
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### cpus_allowed=0-1
+### threads_por_core=0
+### cpus_usados=cpu0:nucleo=0:max_kHz= cpu1:nucleo=1:max_kHz= 
+### fs=ext4 /dev/vda1
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=
+### cpu_1_thread rep 3 14:34:31
+RESULT,vm-nativo,3,projeto1,cpu_t1_evps,1481.16,ev/s
+### cpu_2_threads rep 3 14:35:36
+RESULT,vm-nativo,3,projeto1,cpu_t2_evps,2978.72,ev/s
+### memoria rep 3 14:36:41
+RESULT,vm-nativo,3,projeto1,mem_MiBps,7210.69,MiB/s
+### disco_leitura rep 3 14:37:46
+RESULT,vm-nativo,3,projeto1,disk_read_MiBps,650.5558233261108,MiB/s
+RESULT,vm-nativo,3,projeto1,disk_read_lat_ms,1.536259571476,ms
+### rep 3 14:38:52
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T14:38:52+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,vm-nativo,3,ram,int_copy_MBps,30089.2,MB/s
+RESULT,vm-nativo,3,ram,int_scale_MBps,29642.4,MB/s
+RESULT,vm-nativo,3,ram,int_add_MBps,36867.9,MB/s
+RESULT,vm-nativo,3,ram,int_triad_MBps,35802.7,MB/s
+RESULT,vm-nativo,3,ram,float_copy_MBps,30276.2,MB/s
+RESULT,vm-nativo,3,ram,float_scale_MBps,30186.3,MB/s
+RESULT,vm-nativo,3,ram,float_add_MBps,36737.5,MB/s
+RESULT,vm-nativo,3,ram,float_triad_MBps,36730.2,MB/s
+RESULT,vm-nativo,3,storage,iozone_direct_initial_writers_kBps,777890.56,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_rewriters_kBps,947037.53,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_readers_kBps,1008731.22,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_re_readers_kBps,1014353.12,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_reverse_readers_kBps,1014288.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_stride_readers_kBps,1013089.72,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_random_readers_kBps,1013547.72,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_mixed_workload_kBps,979408.28,kB/s
+RESULT,vm-nativo,3,storage,iozone_direct_random_writers_kBps,938921.31,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_initial_writers_kBps,870515.56,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_rewriters_kBps,916023.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_readers_kBps,13950310.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_re_readers_kBps,19518496.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_reverse_readers_kBps,20548983.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_stride_readers_kBps,18668649.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_random_readers_kBps,22084201.00,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_mixed_workload_kBps,10677993.50,kB/s
+RESULT,vm-nativo,3,storage,iozone_buffered_random_writers_kBps,909003.97,kB/s
+### LABEL=vm-nativo date=2026-12-13T14:45:43+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=4004524
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### cpus_allowed=0-1
+### threads_por_core=0
+### cpus_usados=cpu0:nucleo=0:max_kHz= cpu1:nucleo=1:max_kHz= 
+### fs=ext4 /dev/vda1
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=
+### cpu_1_thread rep 4 14:45:44
+RESULT,vm-nativo,4,projeto1,cpu_t1_evps,1485.37,ev/s
+### cpu_2_threads rep 4 14:46:49
+RESULT,vm-nativo,4,projeto1,cpu_t2_evps,2979.02,ev/s
+### memoria rep 4 14:47:54
+RESULT,vm-nativo,4,projeto1,mem_MiBps,8223.65,MiB/s
+### disco_leitura rep 4 14:48:59
+RESULT,vm-nativo,4,projeto1,disk_read_MiBps,646.9892168045044,MiB/s
+RESULT,vm-nativo,4,projeto1,disk_read_lat_ms,1.544615760021,ms
+### rep 4 14:50:04
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T14:50:04+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,vm-nativo,4,ram,int_copy_MBps,29983.5,MB/s
+RESULT,vm-nativo,4,ram,int_scale_MBps,29762.1,MB/s
+RESULT,vm-nativo,4,ram,int_add_MBps,36576.8,MB/s
+RESULT,vm-nativo,4,ram,int_triad_MBps,35910.3,MB/s
+RESULT,vm-nativo,4,ram,float_copy_MBps,29974.1,MB/s
+RESULT,vm-nativo,4,ram,float_scale_MBps,29360.5,MB/s
+RESULT,vm-nativo,4,ram,float_add_MBps,36831.6,MB/s
+RESULT,vm-nativo,4,ram,float_triad_MBps,36218.1,MB/s
+### LABEL=vm-nativo date=2026-12-13T15:07:43+00:00 kernel=7.0.0-44-generic
+### cpu=Intel(R) Core(TM) Ultra 7 155H nproc=2
+### mem_total_kb=4004524
+### cgroup_cpu.max=max 100000
+### cgroup_memory.max=max
+### cpus_allowed=0-1
+### threads_por_core=0
+### cpus_usados=cpu0:nucleo=0:max_kHz= cpu1:nucleo=1:max_kHz= 
+### fs=ext4 /dev/vda1
+### sysbench=sysbench 1.0.20 fio=fio-3.41 iperf3=
+### cpu_1_thread rep 5 15:07:44
+RESULT,vm-nativo,5,projeto1,cpu_t1_evps,1485.64,ev/s
+### cpu_2_threads rep 5 15:08:49
+RESULT,vm-nativo,5,projeto1,cpu_t2_evps,2972.84,ev/s
+### memoria rep 5 15:09:54
+RESULT,vm-nativo,5,projeto1,mem_MiBps,8779.18,MiB/s
+### disco_leitura rep 5 15:10:59
+RESULT,vm-nativo,5,projeto1,disk_read_MiBps,644.1725969314575,MiB/s
+RESULT,vm-nativo,5,projeto1,disk_read_lat_ms,1.551499403586,ms
+### rep 5 15:12:04
+### cpu.stat nr_periods 0 nr_throttled 0 throttled_usec 0 nr_bursts 0 
+### done 2026-12-13T15:12:04+00:00
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,vm-nativo,5,ram,int_copy_MBps,30205.3,MB/s
+RESULT,vm-nativo,5,ram,int_scale_MBps,29688.8,MB/s
+RESULT,vm-nativo,5,ram,int_add_MBps,36638.9,MB/s
+RESULT,vm-nativo,5,ram,int_triad_MBps,35896.0,MB/s
+RESULT,vm-nativo,5,ram,float_copy_MBps,30236.7,MB/s
+RESULT,vm-nativo,5,ram,float_scale_MBps,29871.9,MB/s
+RESULT,vm-nativo,5,ram,float_add_MBps,36663.3,MB/s
+RESULT,vm-nativo,5,ram,float_triad_MBps,36176.3,MB/s

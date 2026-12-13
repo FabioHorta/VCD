@@ -1,0 +1,110 @@
+{
+  "confidentialComputeProperties": null,
+  "containerGroupProfile": null,
+  "containers": [
+    {
+      "command": [
+        "/bin/bash",
+        "-c",
+        "echo $S | base64 -d | bash"
+      ],
+      "configMap": {
+        "keyValuePairs": {}
+      },
+      "environmentVariables": [
+        {
+          "name": "S",
+          "secureValue": null,
+          "value": "ZXhwb3J0IERFQklBTl9GUk9OVEVORD1ub25pbnRlcmFjdGl2ZQphcHQtZ2V0IHVwZGF0ZSAtcXEgPi9kZXYvbnVsbCAmJiBhcHQtZ2V0IGluc3RhbGwgLXkgLXFxIGdjYyBsaWJjNi1kZXYgPi9kZXYvbnVsbCB8fCB7IGVjaG8gIkVSUk86IGluc3RhbGFyIGdjYyI7IGV4aXQgMTsgfQplY2hvICIjIyMga2VybmVsPSQodW5hbWUgLXIpIGNwdT0kKGdyZXAgLW0xICdtb2RlbCBuYW1lJyAvcHJvYy9jcHVpbmZvIHwgY3V0IC1kOiAtZjIpICQoZ2NjIC0tdmVyc2lvbiB8IGhlYWQgLTEpIgplY2hvIEx5b2dSTU9wWW1sMGJ5QmtaU0J0WlczRHMzSnBZU0JqYjIwZ1lYTWdiM0JsY21IRHA4TzFaWE1nUTI5d2VTd2dVMk5oYkdVc0lFRmtaQ0JsSUZSeWFXRmtMQ0JsYlNCcGJuUmxhWEp2Y3lBb05qUWdZbWwwY3lrZ1pTQmxiU0IydzYxeVozVnNZUW9nS2lCbWJIVjBkV0Z1ZEdVZ0tHUnZkV0pzWlNrNklHRnpJSEYxWlNCaElHUnBjM05sY25SaHc2ZkRvMjhnWkdVZ2NtVm1aWExEcW01amFXRWdiV1ZrYVhVZ1kyOXRJRzhnVWtGTmMzQmxaV1FnS0VsT1ZHMWxiU0JsSUVaTVQwRlViV1Z0S1M0S0lDb2dUc09EVHlERHFTQnZJRkpCVFhOd1pXVmtJRzVsYlNCdklGTlVVa1ZCVFNCdlptbGphV0ZzT2lERHFTQjFiV0VnYVcxd2JHVnRaVzUwWWNPbnc2TnZJSEJ5dzdOd2NtbGhMQ0J3WVhKaElHTnZiWEJoY21GeUlHRnRZbWxsYm5SbGN5QmxiblJ5WlNCemFTNEtJQ29nUTI5dGNHbHNZWEk2SUNCblkyTWdMVTh5SUMxbWJtOHRkSEpsWlMxMlpXTjBiM0pwZW1VZ0xXWnZjR1Z1YlhBZ0xYTjBZWFJwWXlCeVlXMXJaWEp1Wld4ekxtTWdMVzhnY21GdGEyVnlibVZzY3dvZ0tpQlZjMjg2SUNBZ0lDQWdJRTlOVUY5T1ZVMWZWRWhTUlVGRVV6MHlJQzR2Y21GdGEyVnlibVZzY3lBOGJHRmlaV3crSUR4eVpYQmxkR25EcDhPMVpYTStJRnROYVVJZ2NHOXlJSFpsZEc5eVhTQmJjR0Z6YzJGblpXNXpYUW9nS2lCRFlXUmhJSEpsY0dWMGFjT253Nk52SUdaaGVpQjFiV0VnY0dGemMyRm5aVzBnWkdVZ1lYRjFaV05wYldWdWRHOGdLR1JsYzJOaGNuUmhaR0VwSUdVZ1pHVndiMmx6SUdGeklIQmhjM05oWjJWdWN5QnRaV1JwWkdGek95QmxiV2wwWlNCaENpQXFJRzNEcVdScFlTQmtieUJrdzZsaWFYUnZJR1Z0SUUxQ0wzTWdLREVnVFVJZ1BTQXhaVFlnWW5sMFpYTXBJRzUxYldFZ2JHbHVhR0VnVWtWVFZVeFVMZ29nS2k4S0kybHVZMngxWkdVZ1BHOXRjQzVvUGdvamFXNWpiSFZrWlNBOGMzUmthVzUwTG1nK0NpTnBibU5zZFdSbElEeHpkR1JwYnk1b1Bnb2phVzVqYkhWa1pTQThjM1JrYkdsaUxtZytDZ29qWkdWbWFXNWxJRTFGUkVsU0tIUnBjRzhzSUc1dmJXVXNJR0o1ZEdWekxDQmpiM0p3YnlrZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ1hBb2dJQ0FnWkc4Z2V5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnWEFvZ0lDQWdJQ0FnSUdSdmRXSnNaU0IwTUNBOUlHOXRjRjluWlhSZmQzUnBiV1VvS1RzZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdYQW9nSUNBZ0lDQWdJRjlRY21GbmJXRW9JbTl0Y0NCd1lYSmhiR3hsYkNCbWIzSWdjMk5vWldSMWJHVW9jM1JoZEdsaktTSXBJR1p2Y2lBb2MybDZaVjkwSUdrZ1BTQXdPeUJwSUR3Z2Jqc2dhU3NyS1NCamIzSndienNnWEFvZ0lDQWdJQ0FnSUdsbUlDaHdJRDRnTUNrZ2MyOXRZVnQwYVhCdlhWdHViMjFsWFNBclBTQW9ZbmwwWlhNcElDOGdLRzl0Y0Y5blpYUmZkM1JwYldVb0tTQXRJSFF3S1NBdklERmxOanNnSUNBZ0lDQWdYQW9nSUNBZ2ZTQjNhR2xzWlNBb01Da0tDbWx1ZENCdFlXbHVLR2x1ZENCaGNtZGpMQ0JqYUdGeUlDb3FZWEpuZGlrZ2V3b2dJQ0FnYVdZZ0tHRnlaMk1nUENBektTQjdJR1p3Y21sdWRHWW9jM1JrWlhKeUxDQWlkWE52T2lBbGN5QThiR0ZpWld3K0lEeHlaWEJ6UGlCYlRXbENYU0JiY0dGemMyRm5aVzV6WFZ4dUlpd2dZWEpuZGxzd1hTazdJSEpsZEhWeWJpQXlPeUI5Q2lBZ0lDQmpiMjV6ZENCamFHRnlJQ3BzWVdKbGJDQTlJR0Z5WjNaYk1WMDdDaUFnSUNCcGJuUWdjbVZ3Y3lBOUlHRjBiMmtvWVhKbmRsc3lYU2s3Q2lBZ0lDQnphWHBsWDNRZ2JXbGlJRDBnWVhKbll5QStJRE1nUHlCemRISjBiM1ZzS0dGeVozWmJNMTBzSURBc0lERXdLU0E2SURJMU5qc0tJQ0FnSUdsdWRDQndZWE56WVdkbGJuTWdQU0JoY21kaklENGdOQ0EvSUdGMGIya29ZWEpuZGxzMFhTa2dPaUF4TURzS0lDQWdJSE5wZW1WZmRDQnVJRDBnYldsaUlDb2dNVEF5TkNBcUlERXdNalFnTHlBNE93b2dJQ0FnYVdZZ0tISmxjSE1nUENBeElIeDhJSEJoYzNOaFoyVnVjeUE4SURFZ2ZId2diaUE5UFNBd0tTQjdJR1p3Y21sdWRHWW9jM1JrWlhKeUxDQWlZWEpuZFcxbGJuUnZjeUJwYm5iRG9XeHBaRzl6WEc0aUtUc2djbVYwZFhKdUlESTdJSDBLQ2lBZ0lDQnBiblEyTkY5MElDcHBZU0E5SUcxaGJHeHZZeWh1SUNvZ09Da3NJQ3BwWWlBOUlHMWhiR3h2WXlodUlDb2dPQ2tzSUNwcFl5QTlJRzFoYkd4dll5aHVJQ29nT0NrN0NpQWdJQ0JrYjNWaWJHVWdLbVpoSUQwZ2JXRnNiRzlqS0c0Z0tpQTRLU3dnS21aaUlEMGdiV0ZzYkc5aktHNGdLaUE0S1N3Z0ttWmpJRDBnYldGc2JHOWpLRzRnS2lBNEtUc0tJQ0FnSUdsbUlDZ2hhV0VnZkh3Z0lXbGlJSHg4SUNGcFl5QjhmQ0FoWm1FZ2ZId2dJV1ppSUh4OElDRm1ZeWtnZXlCbWNISnBiblJtS0hOMFpHVnljaXdnSW5ObGJTQnRaVzNEczNKcFlWeHVJaWs3SUhKbGRIVnliaUF4T3lCOUNpTndjbUZuYldFZ2IyMXdJSEJoY21Gc2JHVnNJR1p2Y2lCelkyaGxaSFZzWlNoemRHRjBhV01wQ2lBZ0lDQm1iM0lnS0hOcGVtVmZkQ0JwSUQwZ01Ec2dhU0E4SUc0N0lHa3JLeWtnZXlCcFlWdHBYU0E5SURFN0lHbGlXMmxkSUQwZ01qc2dhV05iYVYwZ1BTQXdPeUJtWVZ0cFhTQTlJREV1TURzZ1ptSmJhVjBnUFNBeUxqQTdJR1pqVzJsZElEMGdNQzR3T3lCOUNnb2dJQ0FnYzNSaGRHbGpJR052Ym5OMElHTm9ZWElnS25ScGNHOXpXMTBnUFNCN0ltbHVkQ0lzSUNKbWJHOWhkQ0o5TENBcWJtOXRaWE5iWFNBOUlIc2lZMjl3ZVNJc0lDSnpZMkZzWlNJc0lDSmhaR1FpTENBaWRISnBZV1FpZlRzS0lDQWdJSFp2YkdGMGFXeGxJR2x1ZERZMFgzUWdhV3NnUFNBek93b2dJQ0FnZG05c1lYUnBiR1VnWkc5MVlteGxJR1pySUQwZ015NHdPd29nSUNBZ2NISnBiblJtS0NJakl5TWdjbUZ0YTJWeWJtVnNjeUIwYUhKbFlXUnpQU1ZrSUUxcFFsOXdiM0pmZG1WMGIzSTlKWHAxSUhCaGMzTmhaMlZ1Y3owbFpGeHVJaXdnYjIxd1gyZGxkRjl0WVhoZmRHaHlaV0ZrY3lncExDQnRhV0lzSUhCaGMzTmhaMlZ1Y3lrN0NpQWdJQ0JtYjNJZ0tHbHVkQ0J5SUQwZ01Uc2djaUE4UFNCeVpYQnpPeUJ5S3lzcElIc0tJQ0FnSUNBZ0lDQmtiM1ZpYkdVZ2MyOXRZVnN5WFZzMFhTQTlJSHQ3TUgxOU93b2dJQ0FnSUNBZ0lHbHVkRFkwWDNRZ2F5QTlJR2xyT3dvZ0lDQWdJQ0FnSUdSdmRXSnNaU0J4SUQwZ1ptczdDaUFnSUNBZ0lDQWdabTl5SUNocGJuUWdjQ0E5SURBN0lIQWdQRDBnY0dGemMyRm5aVzV6T3lCd0t5c3BJSHNLSUNBZ0lDQWdJQ0FnSUNBZ1RVVkVTVklvTUN3Z01Dd2dNaTR3SUNvZ09DQXFJRzRzSUdsalcybGRJRDBnYVdGYmFWMHBPd29nSUNBZ0lDQWdJQ0FnSUNCTlJVUkpVaWd3TENBeExDQXlMakFnS2lBNElDb2diaXdnYVdKYmFWMGdQU0JySUNvZ2FXTmJhVjBwT3dvZ0lDQWdJQ0FnSUNBZ0lDQk5SVVJKVWlnd0xDQXlMQ0F6TGpBZ0tpQTRJQ29nYml3Z2FXTmJhVjBnUFNCcFlWdHBYU0FySUdsaVcybGRLVHNLSUNBZ0lDQWdJQ0FnSUNBZ1RVVkVTVklvTUN3Z015d2dNeTR3SUNvZ09DQXFJRzRzSUdsaFcybGRJRDBnYVdKYmFWMGdLeUJySUNvZ2FXTmJhVjBwT3dvZ0lDQWdJQ0FnSUNBZ0lDQk5SVVJKVWlneExDQXdMQ0F5TGpBZ0tpQTRJQ29nYml3Z1ptTmJhVjBnUFNCbVlWdHBYU2s3Q2lBZ0lDQWdJQ0FnSUNBZ0lFMUZSRWxTS0RFc0lERXNJREl1TUNBcUlEZ2dLaUJ1TENCbVlsdHBYU0E5SUhFZ0tpQm1ZMXRwWFNrN0NpQWdJQ0FnSUNBZ0lDQWdJRTFGUkVsU0tERXNJRElzSURNdU1DQXFJRGdnS2lCdUxDQm1ZMXRwWFNBOUlHWmhXMmxkSUNzZ1ptSmJhVjBwT3dvZ0lDQWdJQ0FnSUNBZ0lDQk5SVVJKVWlneExDQXpMQ0F6TGpBZ0tpQTRJQ29nYml3Z1ptRmJhVjBnUFNCbVlsdHBYU0FySUhFZ0tpQm1ZMXRwWFNrN0NpQWdJQ0FnSUNBZ0lDQWdJQzhxSUhKbGNNTzFaU0J2Y3lCMllXeHZjbVZ6SUhCaGNtRWdic09qYnlCb1lYWmxjaUJ2ZG1WeVpteHZkeUJoYnlCc2IyNW5ieUJrWVhNZ2NHRnpjMkZuWlc1eklDb3ZDaU53Y21GbmJXRWdiMjF3SUhCaGNtRnNiR1ZzSUdadmNpQnpZMmhsWkhWc1pTaHpkR0YwYVdNcENpQWdJQ0FnSUNBZ0lDQWdJR1p2Y2lBb2MybDZaVjkwSUdrZ1BTQXdPeUJwSUR3Z2Jqc2dhU3NyS1NCN0lHbGhXMmxkSUQwZ01Uc2dabUZiYVYwZ1BTQXhMakE3SUgwS0lDQWdJQ0FnSUNCOUNpQWdJQ0FnSUNBZ1ptOXlJQ2hwYm5RZ2RDQTlJREE3SUhRZ1BDQXlPeUIwS3lzcENpQWdJQ0FnSUNBZ0lDQWdJR1p2Y2lBb2FXNTBJRzBnUFNBd095QnRJRHdnTkRzZ2JTc3JLUW9nSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdjSEpwYm5SbUtDSlNSVk5WVEZRc0pYTXNKV1FzY21GdExDVnpYeVZ6WDAxQ2NITXNKUzR4Wml4TlFpOXpYRzRpTENCc1lXSmxiQ3dnY2l3Z2RHbHdiM05iZEYwc0lHNXZiV1Z6VzIxZExDQnpiMjFoVzNSZFcyMWRJQzhnY0dGemMyRm5aVzV6S1RzS0lDQWdJQ0FnSUNCbVpteDFjMmdvYzNSa2IzVjBLVHNLSUNBZ0lIMEtJQ0FnSUM4cUlIVnpZWElnYjNNZ2NtVnpkV3gwWVdSdmN5QnBiWEJsWkdVZ2J5QmpiMjF3YVd4aFpHOXlJR1JsSUdWc2FXMXBibUZ5SUc5eklHTnBZMnh2Y3lBcUx3b2dJQ0FnWm5CeWFXNTBaaWh6ZEdSbGNuSXNJQ0oyWlhKcFptbGpZY09udzZOdk9pQWxiR3hrSUNVdU1HWmNiaUlzSUNoc2IyNW5JR3h2Ym1jcEtHbGhXMjRnTHlBeVhTQXJJR2xpVzI0Z0x5QXlYU0FySUdsalcyNGdMeUF5WFNrc0lHWmhXMjRnTHlBeVhTQXJJR1ppVzI0Z0x5QXlYU0FySUdaalcyNGdMeUF5WFNrN0NpQWdJQ0J5WlhSMWNtNGdNRHNLZlFvPSB8IGJhc2U2NCAtZCA+IC90bXAvci5jCmdjYyAtTzIgLWZuby10cmVlLXZlY3Rvcml6ZSAtZm9wZW5tcCAtc3RhdGljIC90bXAvci5jIC1vIC90bXAvciAmJiBPTVBfTlVNX1RIUkVBRFM9MiAvdG1wL3IgYWNpIDUgJiYgZWNobyAiPT09IGZpbSIK"
+        }
+      ],
+      "image": "docker.io/fabiohorta10/vcd-bench:1.1",
+      "instanceView": {
+        "currentState": {
+          "detailStatus": "Completed",
+          "exitCode": 0,
+          "finishTime": "2026-12-13T13:51:04.357000+00:00",
+          "startTime": "2026-12-13T13:50:31.833000+00:00",
+          "state": "Terminated"
+        },
+        "events": [
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:50:11+00:00",
+            "lastTimestamp": "2026-12-13T13:50:11+00:00",
+            "message": "pulling image \"docker.io/fabiohorta10/vcd-bench@sha256:2f6f9dc51753f1a38b587b55bffcee0a3bce199f66aa06f88fcbb2f0fcf6e930\"",
+            "name": "Pulling",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:50:21+00:00",
+            "lastTimestamp": "2026-12-13T13:50:21+00:00",
+            "message": "Successfully pulled image \"docker.io/fabiohorta10/vcd-bench@sha256:2f6f9dc51753f1a38b587b55bffcee0a3bce199f66aa06f88fcbb2f0fcf6e930\"",
+            "name": "Pulled",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:50:31+00:00",
+            "lastTimestamp": "2026-12-13T13:50:31+00:00",
+            "message": "Started container",
+            "name": "Started",
+            "type": "Normal"
+          },
+          {
+            "count": 1,
+            "firstTimestamp": "2026-12-13T13:51:04+00:00",
+            "lastTimestamp": "2026-12-13T13:51:04+00:00",
+            "message": "Container aci-ram-2cpu-4g terminated with ExitCode 0.",
+            "name": "Killing",
+            "type": "Normal"
+          }
+        ],
+        "previousState": null,
+        "restartCount": 0
+      },
+      "livenessProbe": null,
+      "name": "aci-ram-2cpu-4g",
+      "ports": [],
+      "readinessProbe": null,
+      "resources": {
+        "limits": null,
+        "requests": {
+          "cpu": 2.0,
+          "gpu": null,
+          "memoryInGb": 4.0
+        }
+      },
+      "securityContext": null,
+      "volumeMounts": null
+    }
+  ],
+  "diagnostics": null,
+  "dnsConfig": null,
+  "encryptionProperties": null,
+  "extensions": null,
+  "id": "/subscriptions/<removida>/resourceGroups/vcd-rg/providers/Microsoft.ContainerInstance/containerGroups/aci-ram-2cpu-4g",
+  "identity": null,
+  "imageRegistryCredentials": null,
+  "initContainers": [],
+  "instanceView": {
+    "events": [],
+    "state": "Succeeded"
+  },
+  "isCreatedFromStandbyPool": false,
+  "location": "spaincentral",
+  "name": "aci-ram-2cpu-4g",
+  "osType": "Linux",
+  "priority": null,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "vcd-rg",
+  "restartPolicy": "Never",
+  "sku": "Standard",
+  "standbyPoolProfile": null,
+  "subnetIds": null,
+  "tags": {},
+  "type": "Microsoft.ContainerInstance/containerGroups",
+  "volumes": null,
+  "zones": null
+}

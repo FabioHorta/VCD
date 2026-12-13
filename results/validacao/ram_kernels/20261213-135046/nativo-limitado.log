@@ -1,0 +1,45 @@
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,nativo-limitado,1,ram,int_copy_MBps,30057.7,MB/s
+RESULT,nativo-limitado,1,ram,int_scale_MBps,29630.4,MB/s
+RESULT,nativo-limitado,1,ram,int_add_MBps,37122.3,MB/s
+RESULT,nativo-limitado,1,ram,int_triad_MBps,35938.9,MB/s
+RESULT,nativo-limitado,1,ram,float_copy_MBps,30138.6,MB/s
+RESULT,nativo-limitado,1,ram,float_scale_MBps,29954.4,MB/s
+RESULT,nativo-limitado,1,ram,float_add_MBps,36689.8,MB/s
+RESULT,nativo-limitado,1,ram,float_triad_MBps,36843.4,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,nativo-limitado,2,ram,int_copy_MBps,30199.0,MB/s
+RESULT,nativo-limitado,2,ram,int_scale_MBps,29583.7,MB/s
+RESULT,nativo-limitado,2,ram,int_add_MBps,36839.0,MB/s
+RESULT,nativo-limitado,2,ram,int_triad_MBps,36128.2,MB/s
+RESULT,nativo-limitado,2,ram,float_copy_MBps,30207.6,MB/s
+RESULT,nativo-limitado,2,ram,float_scale_MBps,29964.6,MB/s
+RESULT,nativo-limitado,2,ram,float_add_MBps,36911.6,MB/s
+RESULT,nativo-limitado,2,ram,float_triad_MBps,36684.2,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,nativo-limitado,3,ram,int_copy_MBps,30063.6,MB/s
+RESULT,nativo-limitado,3,ram,int_scale_MBps,29753.5,MB/s
+RESULT,nativo-limitado,3,ram,int_add_MBps,36792.2,MB/s
+RESULT,nativo-limitado,3,ram,int_triad_MBps,36204.0,MB/s
+RESULT,nativo-limitado,3,ram,float_copy_MBps,30227.7,MB/s
+RESULT,nativo-limitado,3,ram,float_scale_MBps,29950.1,MB/s
+RESULT,nativo-limitado,3,ram,float_add_MBps,36996.4,MB/s
+RESULT,nativo-limitado,3,ram,float_triad_MBps,36572.2,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,nativo-limitado,4,ram,int_copy_MBps,29191.5,MB/s
+RESULT,nativo-limitado,4,ram,int_scale_MBps,29407.6,MB/s
+RESULT,nativo-limitado,4,ram,int_add_MBps,35839.5,MB/s
+RESULT,nativo-limitado,4,ram,int_triad_MBps,34990.7,MB/s
+RESULT,nativo-limitado,4,ram,float_copy_MBps,29499.5,MB/s
+RESULT,nativo-limitado,4,ram,float_scale_MBps,28527.1,MB/s
+RESULT,nativo-limitado,4,ram,float_add_MBps,35842.4,MB/s
+RESULT,nativo-limitado,4,ram,float_triad_MBps,35404.2,MB/s
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,nativo-limitado,5,ram,int_copy_MBps,30177.9,MB/s
+RESULT,nativo-limitado,5,ram,int_scale_MBps,29813.4,MB/s
+RESULT,nativo-limitado,5,ram,int_add_MBps,36770.9,MB/s
+RESULT,nativo-limitado,5,ram,int_triad_MBps,36085.4,MB/s
+RESULT,nativo-limitado,5,ram,float_copy_MBps,30102.4,MB/s
+RESULT,nativo-limitado,5,ram,float_scale_MBps,29833.5,MB/s
+RESULT,nativo-limitado,5,ram,float_add_MBps,36813.4,MB/s
+RESULT,nativo-limitado,5,ram,float_triad_MBps,36530.0,MB/s

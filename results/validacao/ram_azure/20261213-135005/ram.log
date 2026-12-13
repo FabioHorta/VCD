@@ -1,0 +1,47 @@
+### kernel=6.1.158.2-microsoft-standard cpu= AMD EPYC 7763 64-Core Processor gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+/usr/bin/x86_64-linux-gnu-ld.bfd: /usr/lib/gcc/x86_64-linux-gnu/15/libgomp.a(target.o): in function `gomp_target_init.part.0':
+(.text+0x96c): warning: Using 'dlopen' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+### ramkernels threads=2 MiB_por_vetor=256 passagens=10
+RESULT,aci,1,ram,int_copy_MBps,27169.9,MB/s
+RESULT,aci,1,ram,int_scale_MBps,27109.3,MB/s
+RESULT,aci,1,ram,int_add_MBps,28341.3,MB/s
+RESULT,aci,1,ram,int_triad_MBps,28726.8,MB/s
+RESULT,aci,1,ram,float_copy_MBps,27587.8,MB/s
+RESULT,aci,1,ram,float_scale_MBps,27551.6,MB/s
+RESULT,aci,1,ram,float_add_MBps,28878.2,MB/s
+RESULT,aci,1,ram,float_triad_MBps,28018.3,MB/s
+RESULT,aci,2,ram,int_copy_MBps,25988.6,MB/s
+RESULT,aci,2,ram,int_scale_MBps,27262.4,MB/s
+RESULT,aci,2,ram,int_add_MBps,29420.9,MB/s
+RESULT,aci,2,ram,int_triad_MBps,27883.5,MB/s
+RESULT,aci,2,ram,float_copy_MBps,27602.0,MB/s
+RESULT,aci,2,ram,float_scale_MBps,27452.6,MB/s
+RESULT,aci,2,ram,float_add_MBps,27103.0,MB/s
+RESULT,aci,2,ram,float_triad_MBps,28877.7,MB/s
+RESULT,aci,3,ram,int_copy_MBps,26729.7,MB/s
+RESULT,aci,3,ram,int_scale_MBps,27885.6,MB/s
+RESULT,aci,3,ram,int_add_MBps,27759.9,MB/s
+RESULT,aci,3,ram,int_triad_MBps,29008.5,MB/s
+RESULT,aci,3,ram,float_copy_MBps,27792.4,MB/s
+RESULT,aci,3,ram,float_scale_MBps,27892.5,MB/s
+RESULT,aci,3,ram,float_add_MBps,28292.1,MB/s
+RESULT,aci,3,ram,float_triad_MBps,28636.6,MB/s
+RESULT,aci,4,ram,int_copy_MBps,27364.3,MB/s
+RESULT,aci,4,ram,int_scale_MBps,26673.2,MB/s
+RESULT,aci,4,ram,int_add_MBps,27430.8,MB/s
+RESULT,aci,4,ram,int_triad_MBps,29388.0,MB/s
+RESULT,aci,4,ram,float_copy_MBps,26382.0,MB/s
+RESULT,aci,4,ram,float_scale_MBps,26492.0,MB/s
+RESULT,aci,4,ram,float_add_MBps,26366.7,MB/s
+RESULT,aci,4,ram,float_triad_MBps,28071.1,MB/s
+verificação: 8 8
+RESULT,aci,5,ram,int_copy_MBps,27299.9,MB/s
+RESULT,aci,5,ram,int_scale_MBps,25688.9,MB/s
+RESULT,aci,5,ram,int_add_MBps,28963.8,MB/s
+RESULT,aci,5,ram,int_triad_MBps,27977.9,MB/s
+RESULT,aci,5,ram,float_copy_MBps,27793.7,MB/s
+RESULT,aci,5,ram,float_scale_MBps,27733.8,MB/s
+RESULT,aci,5,ram,float_add_MBps,28259.1,MB/s
+RESULT,aci,5,ram,float_triad_MBps,28523.6,MB/s
+=== fim
+
