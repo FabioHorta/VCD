@@ -164,11 +164,9 @@ docs/         documentação detalhada e vídeo de demonstração
 
 | Documento | Conteúdo |
 |---|---|
-| [docs/auditoria-tecnica.md](docs/auditoria-tecnica.md) | problemas encontrados, gravidade, correções e perguntas prováveis na defesa |
 | [docs/validacao-cientifica.md](docs/validacao-cientifica.md) | comparação com documentação, artigos e a dissertação de base |
 | [docs/comparacao-resultados.md](docs/comparacao-resultados.md) | 16 tabelas geradas a partir dos logs |
 | [docs/limitacoes-experimentais.md](docs/limitacoes-experimentais.md) | o que estes dados não permitem concluir |
-| [docs/testes-a-repetir.md](docs/testes-a-repetir.md) | medições em falta e comandos exatos |
 
 ```bash
 python3 scripts/analise.py                  # regenera estatísticas e tabelas

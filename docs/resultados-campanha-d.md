@@ -12,7 +12,7 @@ Executada em 13/12/2026 (03:18 às 06:17), `IOZONE64=1`, kernel 7.0.0-44, 368 Gi
 | Atualizações automáticas (06:10–06:14), com kernel novo | excluídas as leituras IOzone 64 GiB afetadas (direto n = 2, buffered n = 1) |
 | RAM com 2 instâncias: 94–95 °C e throttling térmico | afeta de forma semelhante as quatro configurações; valores obtidos no limite térmico |
 | Linha «ERRO: orçamento» das 13:17 em `progresso.log`, depois de «Feito» | escrita por um teste unitário (já corrigido); não é da campanha |
-| Tentativas de energia interrompidas | guardadas em `energia-incompleto-*`, não usadas |
+| Tentativas de energia interrompidas | não usadas e não incluídas no repositório |
 
 Na etapa de CPU: perfil `performance`, até 93 °C, throttling térmico residual. A quota travou o processo nas
 duas configurações limitadas (`cpu.stat`), como esperado.
